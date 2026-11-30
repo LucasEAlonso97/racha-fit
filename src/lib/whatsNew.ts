@@ -10,9 +10,9 @@
 
 export const WHATS_NEW = [
   {
-    emoji: '🗂️',
-    title: 'Todo con pestañas',
-    text: 'Inicio y Perfil ahora tienen un menú arriba, como Progreso: tocás una pestaña y ves solo eso.',
+    emoji: '⚖️',
+    title: 'Tu peso, solo para vos',
+    text: 'En Progreso › Peso podés anotar tu peso y ver cómo cambia. Es privado: nadie del grupo lo ve.',
   },
 ]
 

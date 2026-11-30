@@ -2,6 +2,12 @@
 
 Todas las versiones de Racha. La más nueva arriba.
 
+## 3.3.0 — Noviembre 2026
+
+- ⚖️ **Peso privado:** nueva pestaña Peso en Progreso. Cargás tu peso con la fecha, ves el último, la diferencia con hace un mes y desde el inicio, un gráfico de 90 días y el historial (se puede borrar).
+- Es 100% privado: la base solo deja ver y cambiar tus propios registros. No aparece en el grupo, ranking ni feed.
+- Requiere correr `supabase/migrations/20261130120000_peso_privado.sql`.
+
 ## 3.2.0 — Noviembre 2026
 
 - 🗂️ **Inicio con pestañas:** Semana · Hoy · Movimientos · Novedades. Cada sección se ve sola y abierta.
