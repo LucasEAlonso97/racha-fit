@@ -6,6 +6,7 @@ import Achievements from '../components/Achievements'
 import PeriodSummary from '../components/PeriodSummary'
 import PersonalStats from '../components/PersonalStats'
 import SegmentedTabs from '../components/SegmentedTabs'
+import WeightPanel from '../components/WeightPanel'
 import WeeklyProgressChart from '../components/WeeklyProgressChart'
 import WrappedBanner from '../components/WrappedBanner'
 import YearHeatmap from '../components/YearHeatmap'
@@ -25,6 +26,7 @@ export type ProgressTab =
   | 'calendar'
   | 'achievements'
   | 'stats'
+  | 'weight'
 
 type Props = {
   activities: ActivitiesByDate
@@ -50,7 +52,8 @@ type Props = {
  * ========================================
  *
  * Todo lo que es "cómo vengo yo":
- * calendario, logros y estadísticas.
+ * calendario, logros, estadísticas y
+ * peso (privado).
  */
 function Progreso({
   activities,
@@ -96,6 +99,10 @@ function Progreso({
               id: 'stats',
               label: 'Números',
             },
+            {
+              id: 'weight',
+              label: 'Peso',
+            },
           ]}
           active={tab}
           onChange={onChangeTab}
@@ -124,6 +131,15 @@ function Progreso({
             giftsEnabled={giftsEnabled}
             claimed={claimedAchievements}
             onClaim={onClaimAchievement}
+          />
+        </div>
+      )}
+
+      {tab === 'weight' && (
+        <div className="mx-auto w-full max-w-md px-5 pt-5">
+          <WeightPanel
+            userId={currentUser.id}
+            today={chartToday}
           />
         </div>
       )}
