@@ -2,6 +2,12 @@
 
 Todas las versiones de Racha. La más nueva arriba.
 
+## 3.3.1 — Diciembre 2026
+
+- Sumar actividad: el número de minutos queda alineado con "min" (en el celu se veía chico y más abajo).
+- Grupo: "Armá un desafío" ya no queda pegado al ranking y tiene el mismo ancho.
+- Pestañas con más de 3 opciones: el numerito (por ejemplo en Logros) ya no sale cortado.
+
 ## 3.3.0 — Noviembre 2026
 
 - ⚖️ **Peso privado:** nueva pestaña Peso en Progreso. Cargás tu peso con la fecha, ves el último, la diferencia con hace un mes y desde el inicio, un gráfico de 90 días y el historial (se puede borrar).

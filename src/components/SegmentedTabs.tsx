@@ -33,7 +33,7 @@ function SegmentedTabs<T extends string>({
       data-no-swipe
       className={
         many
-          ? '-mx-5 flex gap-1.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none]'
+          ? '-mx-5 flex gap-1.5 overflow-x-auto px-5 pt-2.5 pb-1 [scrollbar-width:none]'
           : 'grid rounded-2xl bg-zinc-100 p-1'
       }
       style={
@@ -84,7 +84,7 @@ function SegmentedTabs<T extends string>({
 
             {(tab.badge ?? 0) > 0 && (
               <span
-                className={`absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-orange-500 px-1 text-xs font-bold text-white ${
+                className={`absolute -right-1 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-orange-500 px-1 text-xs font-bold text-white ${
                   many ? 'ring-2 ring-[#fffaf7]' : ''
                 }`}
               >
