@@ -70,6 +70,20 @@
       name="apple-mobile-web-app-title"
       content="Racha"
     />
+    <!--
+      Tema oscuro antes de que cargue la app
+      (sin parpadeo blanco). Ver src/lib/theme.ts.
+    -->
+    <script>
+      try {
+        var t = localStorage.getItem('racha-theme') || 'system'
+        if (t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark')
+          var m = document.querySelector('meta[name="theme-color"]')
+          if (m) m.setAttribute('content', '#14111a')
+        }
+      } catch (e) {}
+    </script>
   </head>
 
   <body>

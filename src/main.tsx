@@ -2,6 +2,10 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
 import './index.css'
+import {
+  applyTheme,
+  watchSystemTheme,
+} from './lib/theme'
 
 import App from './App'
 import FeedbackHost from './components/FeedbackHost'
@@ -34,6 +38,9 @@ if (sentryDsn) {
       initMonitoring(sentryDsn),
   )
 }
+
+applyTheme()
+watchSystemTheme()
 
 createRoot(
   document.getElementById('root')!,

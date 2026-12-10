@@ -945,7 +945,7 @@ function ActivityModal({
               </button>
 
               <div className="text-center">
-                <div className="flex items-end justify-center gap-1">
+                <div className="flex items-center justify-center gap-1.5">
                   <input
                     type="number"
                     min={1}
@@ -975,10 +975,10 @@ function ActivityModal({
                       saving ||
                       deleting
                     }
-                    className="w-24 bg-transparent text-center text-4xl font-black text-zinc-800 outline-none"
+                    className="h-12 w-20 bg-transparent p-0 text-right !text-4xl leading-none font-black text-zinc-800 outline-none"
                   />
 
-                  <span className="mb-1 font-bold text-zinc-500">
+                  <span className="text-lg leading-none font-bold text-zinc-500">
                     min
                   </span>
                 </div>

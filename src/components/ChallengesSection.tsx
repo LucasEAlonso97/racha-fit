@@ -158,7 +158,7 @@ function ChallengesSection({
     ]?.length ?? 0) > 0
 
   return (
-    <section className="mx-auto w-full max-w-md px-5 pt-4">
+    <section className="mb-5">
       {visible.length === 0 ? (
         <button
           type="button"

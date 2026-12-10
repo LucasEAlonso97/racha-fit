@@ -10,9 +10,9 @@
 
 export const WHATS_NEW = [
   {
-    emoji: '⚖️',
-    title: 'Tu peso, solo para vos',
-    text: 'En Progreso › Peso podés anotar tu peso y ver cómo cambia. Es privado: nadie del grupo lo ve.',
+    emoji: '🌙',
+    title: 'Modo oscuro',
+    text: 'En Perfil › Cuenta › Tema podés elegir Claro, Oscuro o Automático (como tu celu).',
   },
 ]
 
