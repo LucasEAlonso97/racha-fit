@@ -2,7 +2,9 @@
 
 Todas las versiones de Racha. La más nueva arriba.
 
-## 3.3.1 — Diciembre 2026
+## 3.4.0 — Diciembre 2026
+
+- 🌙 **Modo oscuro:** en Perfil › Cuenta › Tema elegís Claro, Oscuro o Automático (sigue al celu). Se recuerda en cada dispositivo y no hay parpadeo blanco al abrir.
 
 - Sumar actividad: el número de minutos queda alineado con "min" (en el celu se veía chico y más abajo).
 - Grupo: "Armá un desafío" ya no queda pegado al ranking y tiene el mismo ancho.

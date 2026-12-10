@@ -30,6 +30,7 @@ import UserAvatar from '../components/UserAvatar'
 import ConsistencyProgress from '../components/ConsistencyProgress'
 import FeedbackModal from '../components/FeedbackModal'
 import InfoTip from '../components/InfoTip'
+import ThemePicker from '../components/ThemePicker'
 import SegmentedTabs from '../components/SegmentedTabs'
 
 type ProfileTab =
@@ -1390,6 +1391,8 @@ function Perfil({
         <p className="mb-4 text-xs font-bold tracking-wider text-zinc-500">
           CUENTA
         </p>
+
+        <ThemePicker />
 
         <NotificationSettings
           userId={
