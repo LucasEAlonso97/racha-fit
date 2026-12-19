@@ -163,27 +163,13 @@ function ChallengesSection({
         <button
           type="button"
           onClick={() => setCreating(true)}
-          className="flex w-full items-center gap-4 rounded-[28px] border-2 border-dashed border-violet-200 bg-white p-4 text-left transition active:scale-[0.99]"
+          className="flex items-center gap-2 rounded-full bg-violet-50 px-4 py-2.5 text-sm font-bold text-violet-600 transition active:scale-[0.98]"
         >
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-violet-50 text-2xl">
-            🏁
-          </div>
-
-          <div className="flex-1">
-            <p className="font-bold text-zinc-800">
-              Armá un desafío
-            </p>
-
-            <p className="text-sm text-zinc-500">
-              Ej: 20 días en el mes,
-              todos juntos.
-            </p>
-          </div>
-
           <Plus
-            size={20}
-            className="text-violet-400"
+            size={16}
+            aria-hidden="true"
           />
+          Armá un desafío
         </button>
       ) : (
         <div className="space-y-3">

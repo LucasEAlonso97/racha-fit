@@ -32,7 +32,6 @@ type Props = {
   activities: ActivitiesByDate
   users: User[]
   currentUser: User
-  groupName: string
   today: Date
   tab: ProgressTab
   onChangeTab: (tab: ProgressTab) => void
@@ -59,7 +58,6 @@ function Progreso({
   activities,
   users,
   currentUser,
-  groupName,
   today,
   tab,
   onChangeTab,
@@ -73,6 +71,12 @@ function Progreso({
    * Fecha fija mientras la pantalla está
    * abierta (para el gráfico).
    */
+  // Números: qué bloque se ve.
+  const [statsView, setStatsView] =
+    useState<
+      'summary' | 'chart' | 'year' | 'group'
+    >('summary')
+
   const [chartToday] = useState(
     () => new Date(),
   )
@@ -146,37 +150,64 @@ function Progreso({
 
       {tab === 'stats' && (
         <div className="mx-auto w-full max-w-md px-5 pt-5">
+          {/* Solo en diciembre y enero. */}
           <WrappedBanner
             today={chartToday}
-            place="profile"
+            place="home"
+            slim
           />
 
-          <PersonalStats
-            activities={activities}
-            userId={currentUser.id}
-            groupName={groupName}
-          />
+          {/*
+            * Un bloque por vez: menos datos
+            * juntos en pantalla.
+            */}
+          <div className="mb-4">
+            <SegmentedTabs
+              grid
+              tabs={[
+                { id: 'summary', label: 'Resumen' },
+                { id: 'chart', label: 'Gráfico' },
+                { id: 'year', label: 'Año' },
+                { id: 'group', label: 'Grupo' },
+              ]}
+              active={statsView}
+              onChange={setStatsView}
+            />
+          </div>
 
-          <WeeklyProgressChart
-            activities={activities}
-            user={currentUser}
-            today={chartToday}
-          />
+          {statsView === 'summary' && (
+            <PersonalStats
+              activities={activities}
+              userId={currentUser.id}
+            />
+          )}
 
-          <YearHeatmap
-            activities={activities}
-            userId={currentUser.id}
-            today={chartToday}
-          />
+          {statsView === 'chart' && (
+            <WeeklyProgressChart
+              activities={activities}
+              user={currentUser}
+              today={chartToday}
+            />
+          )}
 
-          <PeriodSummary
-            activities={activities}
-            users={users}
-            currentUserId={
-              currentUser.id
-            }
-            today={today}
-          />
+          {statsView === 'year' && (
+            <YearHeatmap
+              activities={activities}
+              userId={currentUser.id}
+              today={chartToday}
+            />
+          )}
+
+          {statsView === 'group' && (
+            <PeriodSummary
+              activities={activities}
+              users={users}
+              currentUserId={
+                currentUser.id
+              }
+              today={today}
+            />
+          )}
         </div>
       )}
     </>

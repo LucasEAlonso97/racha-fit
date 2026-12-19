@@ -5,6 +5,7 @@ import {
 } from 'react'
 
 import {
+  ChevronDown,
   Lock,
   Trash2,
 } from 'lucide-react'
@@ -83,6 +84,10 @@ function WeightPanel({
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [showAll, setShowAll] = useState(false)
+  // Historial plegado: arriba alcanza con
+  // el último peso y el gráfico.
+  const [historyOpen, setHistoryOpen] =
+    useState(false)
 
   useEffect(() => {
     let alive = true
@@ -472,10 +477,29 @@ function WeightPanel({
       {/* HISTORIAL */}
       {recent.length > 0 && (
         <section className="rounded-[28px] bg-white p-5 shadow-sm">
-          <h2 className="text-sm font-black tracking-wider text-zinc-500">
-            HISTORIAL
-          </h2>
+          <button
+            type="button"
+            aria-expanded={historyOpen}
+            onClick={() =>
+              setHistoryOpen((open) => !open)
+            }
+            className="flex w-full items-center justify-between text-left"
+          >
+            <span className="text-sm font-black tracking-wider text-zinc-500">
+              HISTORIAL ({recent.length})
+            </span>
 
+            <ChevronDown
+              size={18}
+              aria-hidden="true"
+              className={`text-zinc-400 transition ${
+                historyOpen ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+
+          {historyOpen && (
+          <>
           <ul className="mt-2 divide-y divide-zinc-100">
             {visible.map((entry) => (
               <li
@@ -521,6 +545,8 @@ function WeightPanel({
                 ? 'Ver menos'
                 : `Ver ${recent.length - LIST_COLLAPSED} más`}
             </button>
+          )}
+          </>
           )}
         </section>
       )}

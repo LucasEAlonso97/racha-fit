@@ -125,7 +125,10 @@ function Achievements({
       }
     >,
   ) => {
-    celebrate(result.crown ? '👑' : '🃏')
+    celebrate(
+      result.crown ? '👑' : '🃏',
+      '¡Regalo reclamado!',
+    )
 
     showToast(
       result.crown
@@ -191,7 +194,10 @@ function Achievements({
     }
 
     if (wildcards > 0) {
-      celebrate(crowns > 0 ? '👑' : '🃏')
+      celebrate(
+        crowns > 0 ? '👑' : '🃏',
+        '¡Regalos reclamados!',
+      )
 
       showToast(
         `¡+${wildcards} ${wildcards === 1 ? 'comodín' : 'comodines'}${

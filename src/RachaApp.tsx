@@ -976,7 +976,6 @@ function RachaApp({
               activities={activities}
               users={users}
               currentUser={currentUser}
-              groupName={activeGroup.name}
               today={today}
               tab={progressTab}
               onChangeTab={setProgressTab}

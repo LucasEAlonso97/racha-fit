@@ -11,12 +11,15 @@ import {
   subscribeBurst,
 } from '../lib/celebrate'
 
-const PARTICLES = 18
-const DURATION_MS = 1400
+const SPARKS = 10
+const DURATION_MS = 950
 
 /*
- * Lluvia de emojis que salen desde abajo
- * al guardar la actividad del día.
+ * Festejo al guardar la actividad del día:
+ * el emoji grande aparece en el centro con
+ * un mensaje corto y unas chispas salen
+ * hacia los costados. Corto y sin tapar
+ * nada (no bloquea toques).
  * Montado una sola vez, en main.tsx.
  */
 function CelebrationBurst() {
@@ -40,24 +43,24 @@ function CelebrationBurst() {
     }
   }, [burst])
 
-  /*
-   * Posiciones al azar pero fijas para
-   * cada festejo.
-   */
-  const particles = useMemo(
+  /* Chispas en círculo, siempre iguales. */
+  const sparks = useMemo(
     () =>
       burst
         ? Array.from(
-            {
-              length: PARTICLES,
+            { length: SPARKS },
+            (_, index) => {
+              const angle =
+                (index / SPARKS) * Math.PI * 2
+              const distance =
+                90 + (index % 3) * 22
+
+              return {
+                x: Math.cos(angle) * distance,
+                y: Math.sin(angle) * distance,
+                size: 16 + (index % 3) * 5,
+              }
             },
-            (_, index) => ({
-              left: 5 + ((index * 53) % 90),
-              delay: (index % 6) * 60,
-              size: 22 + ((index * 7) % 18),
-              drift: ((index % 5) - 2) * 18,
-              rise: 45 + ((index * 13) % 35),
-            }),
           )
         : [],
     [burst],
@@ -69,28 +72,38 @@ function CelebrationBurst() {
 
   return (
     <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[95] overflow-hidden motion-reduce:hidden"
+      aria-live="polite"
+      className="pointer-events-none fixed inset-0 z-[95] flex items-center justify-center motion-reduce:hidden"
     >
-      {particles.map(
-        (particle, index) => (
+      <div className="relative flex flex-col items-center">
+        {sparks.map((spark, index) => (
           <span
             key={`${burst.id}-${index}`}
-            className="celebration-particle absolute bottom-0"
+            aria-hidden="true"
+            className="celebration-spark absolute left-1/2 top-12"
             style={
               {
-                left: `${particle.left}%`,
-                fontSize: `${particle.size}px`,
-                animationDelay: `${particle.delay}ms`,
-                '--drift': `${particle.drift}px`,
-                '--rise': `-${particle.rise}vh`,
+                fontSize: `${spark.size}px`,
+                '--x': `${spark.x}px`,
+                '--y': `${spark.y}px`,
               } as CSSProperties
             }
           >
             {burst.emoji}
           </span>
-        ),
-      )}
+        ))}
+
+        <span
+          aria-hidden="true"
+          className="celebration-pop flex h-24 w-24 items-center justify-center rounded-full bg-white text-6xl shadow-xl shadow-orange-200"
+        >
+          {burst.emoji}
+        </span>
+
+        <span className="celebration-label mt-3 rounded-full bg-violet-600 px-4 py-1.5 text-sm font-black text-white shadow-lg">
+          {burst.message}
+        </span>
+      </div>
     </div>
   )
 }

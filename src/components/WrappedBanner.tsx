@@ -20,11 +20,15 @@ type Props = {
    * año muestra "hasta ahora").
    */
   place: 'home' | 'profile'
+
+  // Tira finita (Progreso › Números).
+  slim?: boolean
 }
 
 function WrappedBanner({
   today,
   place,
+  slim = false,
 }: Props) {
   const inSeason =
     isWrappedSeason(today)
@@ -35,6 +39,26 @@ function WrappedBanner({
 
   const year =
     getWrappedYear(today)
+
+  if (slim) {
+    return (
+      <button
+        type="button"
+        onClick={() => openWrapped(year)}
+        className="mb-4 flex w-full items-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 via-fuchsia-500 to-orange-400 px-4 py-2.5 text-left text-sm font-bold text-white transition active:scale-[0.98]"
+      >
+        <span aria-hidden="true">🎁</span>
+        <span className="min-w-0 flex-1 truncate">
+          Racha Wrapped: tu {year}
+        </span>
+        <ChevronRight
+          size={18}
+          aria-hidden="true"
+          className="shrink-0"
+        />
+      </button>
+    )
+  }
 
   return (
     <button
