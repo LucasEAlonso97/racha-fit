@@ -66,7 +66,7 @@ function Grupo({
             },
             {
               id: 'tournament',
-              label: 'Torneo',
+              label: 'Desafíos',
             },
           ]}
           active={tab}
@@ -74,30 +74,33 @@ function Grupo({
         />
       </div>
 
+      {/*
+        * Desafíos: los retos del grupo y el
+        * torneo juntos, en una sola pestaña.
+        */}
       {tab === 'tournament' ? (
-        <Torneos
-          group={group}
-          users={users}
-          currentUserId={currentUserId}
-          embedded
-        />
+        <>
+          <div className="mx-auto w-full max-w-md px-5 pt-5">
+            {challenges}
+          </div>
+
+          <Torneos
+            group={group}
+            users={users}
+            currentUserId={currentUserId}
+            embedded
+          />
+        </>
       ) : (
         <div className="mx-auto w-full max-w-md px-5 pt-5">
-          {tab === 'ranking' && (
-            <>
-              {challenges}
-
-              <RankingPanel
-                activities={activities}
-                users={users}
-                currentUserId={
-                  currentUserId
-                }
-                today={today}
-              />
-            </>
-          )}
-
+          <RankingPanel
+            activities={activities}
+            users={users}
+            currentUserId={
+              currentUserId
+            }
+            today={today}
+          />
         </div>
       )}
     </>

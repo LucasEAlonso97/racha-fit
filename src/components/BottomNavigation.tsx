@@ -110,6 +110,11 @@ function NavTab({
             {badge}
           </span>
         )}
+
+        {/* -1 = puntito sin número (por ejemplo, novedades de la app) */}
+        {badge < 0 && (
+          <span className="absolute -right-1 -top-0.5 h-2.5 w-2.5 rounded-full bg-orange-500 ring-2 ring-white" />
+        )}
       </span>
 
       <span
