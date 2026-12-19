@@ -27,6 +27,41 @@ type Props = {
   userId: string
 }
 
+/*
+ * Avisos del grupo que cada uno puede
+ * apagar (migración 20261219120000).
+ */
+type NoticeKey =
+  | 'notify_group_activity'
+  | 'notify_social'
+  | 'notify_joined'
+
+const NOTICES: {
+  key: NoticeKey
+  label: string
+}[] = [
+  {
+    key: 'notify_group_activity',
+    label: 'Cuando alguien del grupo se mueve',
+  },
+  {
+    key: 'notify_social',
+    label: 'Reacciones, comentarios y empujoncitos',
+  },
+  {
+    key: 'notify_joined',
+    label: 'Cuando alguien se suma al grupo',
+  },
+]
+
+type NoticePrefs = Record<NoticeKey, boolean>
+
+const DEFAULT_NOTICES: NoticePrefs = {
+  notify_group_activity: true,
+  notify_social: true,
+  notify_joined: true,
+}
+
 const DEFAULT_TIME_1 =
   '13:00'
 
@@ -148,6 +183,13 @@ function NotificationSettings({
       null,
     )
 
+  const [notices, setNotices] =
+    useState<NoticePrefs>(DEFAULT_NOTICES)
+
+  // false = falta correr la migración
+  const [noticesAvailable, setNoticesAvailable] =
+    useState(true)
+
   const supported =
     supportsPushNotifications()
 
@@ -177,32 +219,53 @@ function NotificationSettings({
               userId,
             )
 
-          const {
-            data,
-            error:
-              preferencesError,
-          } =
-            await supabase
-              .from(
-                'notification_preferences',
-              )
+          type PrefsRow = {
+            first_notification_time: string | null
+            second_notification_time: string | null
+          } & Partial<Record<NoticeKey, boolean | null>>
+
+          let data: PrefsRow | null = null
+          let withNotices = true
+
+          const full = await supabase
+            .from('notification_preferences')
+            .select(
+              'first_notification_time, second_notification_time, notify_group_activity, notify_social, notify_joined',
+            )
+            .eq('user_id', userId)
+            .maybeSingle()
+
+          if (full.error) {
+            // Sin las columnas nuevas todavía.
+            withNotices = false
+
+            const basic = await supabase
+              .from('notification_preferences')
               .select(
-                `
-                first_notification_time,
-                second_notification_time,
-                timezone
-              `,
+                'first_notification_time, second_notification_time',
               )
-              .eq(
-                'user_id',
-                userId,
-              )
+              .eq('user_id', userId)
               .maybeSingle()
 
-          if (
-            preferencesError
-          ) {
-            throw preferencesError
+            if (basic.error) {
+              throw basic.error
+            }
+
+            data = basic.data as PrefsRow | null
+          } else {
+            data = full.data as PrefsRow | null
+          }
+
+          if (!cancelled) {
+            setNoticesAvailable(withNotices)
+            setNotices({
+              notify_group_activity:
+                data?.notify_group_activity !== false,
+              notify_social:
+                data?.notify_social !== false,
+              notify_joined:
+                data?.notify_joined !== false,
+            })
           }
 
           const loadedTime1 =
@@ -464,6 +527,45 @@ function NotificationSettings({
 
   /*
    * ========================================
+   * INTERRUPTORES DE AVISOS
+   * ========================================
+   */
+
+  const toggleNotice =
+    async (key: NoticeKey) => {
+      const next = !notices[key]
+      const previous = notices
+
+      setNotices({ ...notices, [key]: next })
+      setError(null)
+
+      const timezone =
+        Intl.DateTimeFormat().resolvedOptions().timeZone ||
+        'America/Argentina/Buenos_Aires'
+
+      const { error: saveError } = await supabase
+        .from('notification_preferences')
+        .upsert(
+          {
+            user_id: userId,
+            first_notification_time: savedTime1,
+            second_notification_time: savedTime2,
+            timezone,
+            [key]: next,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: 'user_id' },
+        )
+
+      if (saveError) {
+        console.error('Error guardando aviso:', saveError)
+        setNotices(previous)
+        setError('No pudimos guardar ese cambio.')
+      }
+    }
+
+  /*
+   * ========================================
    * ¿CAMBIÓ?
    * ========================================
    */
@@ -604,141 +706,115 @@ function NotificationSettings({
       )}
 
       {/* ================================= */}
-      {/* HORARIOS */}
+      {/* RECORDATORIO */}
       {/* ================================= */}
 
       <div className="mt-5 border-t border-zinc-100 pt-5">
-        <div className="flex items-center gap-2">
-          <Clock3
-            size={
-              18
-            }
-            className="text-violet-500"
+        <label className="flex items-center justify-between gap-3">
+          <span className="flex items-center gap-2 font-bold text-zinc-800">
+            <Clock3
+              size={18}
+              className="text-violet-500"
+              aria-hidden="true"
+            />
+            Recordatorio del día
+          </span>
+
+          <input
+            type="time"
+            value={time1}
+            onChange={(event) => {
+              setTime1(event.target.value)
+              setTimesSaved(false)
+            }}
+            className="time-input block w-36 min-w-0 appearance-none rounded-2xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 text-center text-base font-bold text-zinc-800 outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
           />
+        </label>
 
-          <p className="text-xs font-bold tracking-wider text-zinc-500">
-            TUS HORARIOS
-          </p>
-        </div>
-
-        <p className="mt-2 text-sm text-zinc-500">
-          Dos momentos del día en los
-          que Racha puede aparecer para
-          darte un empujoncito.
+        <p className="mt-2 text-xs text-zinc-500">
+          Y a las {time2} te avisamos si tu
+          racha está en peligro.
         </p>
 
-        <div className="mt-4 grid grid-cols-2 gap-3">
-          {/* RECORDATORIO 1 */}
-
-          <label className="block min-w-0">
-            <span className="mb-2 block text-xs font-bold text-zinc-500">
-              Recordatorio 1
-            </span>
-
-            <input
-              type="time"
-              value={
-                time1
-              }
-              onChange={(
-                event,
-              ) => {
-                setTime1(
-                  event.target.value,
-                )
-
-                setTimesSaved(
-                  false,
-                )
-              }}
-              className="time-input block w-full min-w-0 max-w-full appearance-none rounded-2xl border border-zinc-200 bg-zinc-50 px-3 py-3 text-center text-base font-bold text-zinc-800 outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
-            />
-          </label>
-
-          {/* RECORDATORIO 2 */}
-
-          <label className="block min-w-0">
-            <span className="mb-2 block text-xs font-bold text-zinc-500">
-              Recordatorio 2
-            </span>
-
-            <input
-              type="time"
-              value={
-                time2
-              }
-              onChange={(
-                event,
-              ) => {
-                setTime2(
-                  event.target.value,
-                )
-
-                setTimesSaved(
-                  false,
-                )
-              }}
-              className="time-input block w-full min-w-0 max-w-full appearance-none rounded-2xl border border-zinc-200 bg-zinc-50 px-3 py-3 text-center text-base font-bold text-zinc-800 outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
-            />
-          </label>
-        </div>
-
-        <div className="mt-3 rounded-2xl bg-violet-50 px-4 py-3">
-          <p className="text-xs font-semibold leading-relaxed text-violet-600">
-            🔔 {time1} · {time2}
-          </p>
-        </div>
-
-        {/* GUARDAR */}
-
-        {timesChanged ? (
+        {timesChanged && (
           <button
             type="button"
-            onClick={() =>
-              void saveTimes()
-            }
-            disabled={
-              savingTimes
-            }
-            className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-violet-100 py-3 font-bold text-violet-600 transition active:scale-[0.98] disabled:opacity-50"
+            onClick={() => void saveTimes()}
+            disabled={savingTimes}
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-violet-100 py-3 font-bold text-violet-600 transition active:scale-[0.98] disabled:opacity-50"
           >
             {savingTimes ? (
-              <>
-                <LoaderCircle
-                  size={
-                    17
-                  }
-                  className="animate-spin"
-                />
-
-                Guardando...
-              </>
+              <LoaderCircle
+                size={17}
+                className="animate-spin"
+              />
             ) : (
-              <>
-                <Save
-                  size={
-                    17
-                  }
-                />
-
-                Guardar horarios
-              </>
+              <Save size={17} />
             )}
+            {savingTimes
+              ? 'Guardando...'
+              : 'Guardar horario'}
           </button>
-        ) : (
-          <div className="mt-4 flex items-center justify-center gap-2 rounded-2xl bg-zinc-50 py-3 text-sm font-bold text-zinc-500">
-            <Check
-              size={
-                16
-              }
-            />
+        )}
 
-            {timesSaved
-              ? 'Horarios actualizados'
-              : 'Horarios guardados'}
-          </div>
+        {timesSaved && !timesChanged && (
+          <p className="mt-3 flex items-center justify-center gap-1 text-sm font-bold text-emerald-600">
+            <Check size={16} />
+            Horario guardado
+          </p>
         )}
       </div>
+
+      {/* ================================= */}
+      {/* AVISOS DEL GRUPO */}
+      {/* ================================= */}
+
+      {noticesAvailable && (
+        <div className="mt-5 border-t border-zinc-100 pt-5">
+          <p className="mb-2 text-xs font-bold tracking-wider text-zinc-500">
+            AVISARME
+          </p>
+
+          <ul className="divide-y divide-zinc-100">
+            {NOTICES.map((notice) => (
+              <li key={notice.key}>
+                <label className="flex min-h-12 cursor-pointer items-center justify-between gap-3 py-2">
+                  <span className="text-sm font-semibold text-zinc-700">
+                    {notice.label}
+                  </span>
+
+                  <input
+                    type="checkbox"
+                    role="switch"
+                    checked={notices[notice.key]}
+                    onChange={() =>
+                      void toggleNotice(notice.key)
+                    }
+                    className="peer sr-only"
+                  />
+
+                  <span
+                    aria-hidden="true"
+                    className={`relative h-7 w-12 shrink-0 rounded-full transition peer-focus-visible:ring-4 peer-focus-visible:ring-violet-200 ${
+                      notices[notice.key]
+                        ? 'bg-violet-500'
+                        : 'bg-zinc-300'
+                    }`}
+                  >
+                    <span
+                      className={`absolute top-1 h-5 w-5 rounded-full bg-[#ffffff] shadow transition-all ${
+                        notices[notice.key]
+                          ? 'left-6'
+                          : 'left-1'
+                      }`}
+                    />
+                  </span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {!supported && (
         <p className="mt-3 text-xs font-semibold leading-relaxed text-orange-500">

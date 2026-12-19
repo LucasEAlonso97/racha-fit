@@ -233,12 +233,6 @@ function RankingPanel({
               Rachas personales
             </h2>
 
-            <p className="mt-1 text-xs font-semibold text-zinc-500">
-              Siguen existiendo, pero
-              ya no son el objetivo
-              principal.
-            </p>
-
             <div className="mt-5 space-y-4">
               {ranking.map(
                 (

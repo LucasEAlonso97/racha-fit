@@ -115,7 +115,6 @@ const FEED_COLLAPSED = 1
 
 type HomeTab =
   | 'week'
-  | 'today'
   | 'feed'
   | 'news'
 
@@ -298,17 +297,6 @@ function Home({
     todayActivities[
       currentUserId
     ] ?? []
-
-  const myTotalMinutes =
-    myActivities.reduce(
-      (
-        total,
-        activity,
-      ) =>
-        total +
-        activity.duration,
-      0,
-    )
 
   const todayOtherUsers =
     users.filter(
@@ -555,17 +543,51 @@ streakEligibleFrom:
             </h1>
           </div>
 
-          <UserAvatar
-            user={
-              currentUser
-            }
-            size="lg"
-          />
-        </div>
+          <div className="flex shrink-0 items-center gap-2">
+            {/* Novedades: reacciones, comentarios, empujoncitos */}
+            <button
+              type="button"
+              aria-label={
+                socialUnreadCount > 0
+                  ? `Novedades: ${socialUnreadCount} sin ver`
+                  : 'Novedades'
+              }
+              aria-pressed={homeTab === 'news'}
+              onClick={() =>
+                changeHomeTab(
+                  homeTab === 'news'
+                    ? 'week'
+                    : 'news',
+                )
+              }
+              className={`relative flex h-12 w-12 items-center justify-center rounded-full shadow-sm transition active:scale-95 ${
+                homeTab === 'news'
+                  ? 'bg-violet-500 text-white'
+                  : 'bg-white text-zinc-700'
+              }`}
+            >
+              <Bell
+                size={22}
+                aria-hidden="true"
+              />
 
-        <p className="text-zinc-500">
-          Un día más cuenta 🏋️‍♀️
-        </p>
+              {socialUnreadCount > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-orange-500 px-1 text-xs font-bold text-white">
+                  {socialUnreadCount > 9
+                    ? '9+'
+                    : socialUnreadCount}
+                </span>
+              )}
+            </button>
+
+            <UserAvatar
+              user={
+                currentUser
+              }
+              size="lg"
+            />
+          </div>
+        </div>
       </header>
 
       {/*
@@ -604,13 +626,7 @@ streakEligibleFrom:
         <SegmentedTabs
           tabs={[
             { id: 'week', label: 'Semana' },
-            { id: 'today', label: 'Hoy' },
             { id: 'feed', label: 'Movimientos' },
-            {
-              id: 'news',
-              label: 'Novedades',
-              badge: socialUnreadCount,
-            },
           ]}
           active={homeTab}
           onChange={changeHomeTab}
@@ -703,237 +719,6 @@ streakEligibleFrom:
             }
           </span>
         </div>
-      </section>
-
-      </>
-      )}
-
-      {homeTab === 'today' && (
-      <>
-      {/* ================================= */}
-      {/* HOY */}
-      {/* ================================= */}
-
-      <section className="mb-5 rounded-[28px] bg-white p-5 shadow-sm">
-        <div>
-          <p className="text-xs font-bold tracking-wider text-zinc-500">
-            HOY
-          </p>
-
-          <h2 className="mt-1 text-lg font-black text-zinc-800">
-            {todayOtherUsers.length === 0
-              ? 'Nadie más se movió todavía'
-              : todayOtherUsers.length === 1
-                ? '1 más se movió hoy'
-                : `${todayOtherUsers.length} más se movieron hoy`}
-          </h2>
-        </div>
-
-        {(
-        <div className="mt-4">
-
-        {/* ================================= */}
-        {/* OTROS USUARIOS */}
-        {/* ================================= */}
-
-        {todayOtherUsers.length >
-        0 ? (
-          <div className="space-y-4">
-            {todayOtherUsers.map(
-              (
-                user,
-              ) => {
-                const userActivities =
-                  todayActivities[
-                    user.id
-                  ] ?? []
-
-                const totalMinutes =
-                  userActivities.reduce(
-                    (
-                      total,
-                      activity,
-                    ) =>
-                      total +
-                      activity.duration,
-                    0,
-                  )
-
-                const firstActivity =
-                  userActivities[
-                    0
-                  ]
-
-                return (
-                  <button
-                    key={
-                      user.id
-                    }
-                    type="button"
-                    onClick={() =>
-                      onSelectDate(
-                        todayKey,
-                      )
-                    }
-                    className="flex w-full items-center gap-4 rounded-2xl bg-zinc-50 p-3 text-left transition active:scale-[0.99]"
-                  >
-                    <UserAvatar
-                      user={
-                        user
-                      }
-                      size="lg"
-                    />
-
-                    <div className="min-w-0 flex-1">
-                      <p className="font-bold text-zinc-800">
-                        {
-                          user.name
-                        }{' '}
-                        ya se movió
-                      </p>
-
-                      <p className="mt-1 text-sm text-zinc-500">
-                        {userActivities.length ===
-                        1 ? (
-                          <>
-                            {firstActivity &&
-                              getActivityEmoji(
-                                firstActivity.type,
-                              )}{' '}
-                            {
-                              firstActivity?.type
-                            }{' '}
-                            ·{' '}
-                            {
-                              firstActivity?.duration
-                            }{' '}
-                            min
-                          </>
-                        ) : (
-                          <>
-                            💪{' '}
-                            {
-                              userActivities.length
-                            }{' '}
-                            actividades
-                            {' · '}
-                            {
-                              totalMinutes
-                            }{' '}
-                            min
-                          </>
-                        )}
-                      </p>
-                    </div>
-
-                    <span className="text-xl">
-                      ✓
-                    </span>
-                  </button>
-                )
-              },
-            )}
-          </div>
-        ) : (
-          <div className="rounded-2xl bg-zinc-50 p-4 text-sm text-zinc-500">
-            Todavía nadie más del
-            grupo sumó actividad hoy
-            👀
-          </div>
-        )}
-
-        {/* ================================= */}
-        {/* MI ACTIVIDAD */}
-        {/* ================================= */}
-
-        {myActivities.length >
-        0 ? (
-          <div className="mt-5">
-            <button
-              type="button"
-              onClick={() =>
-                onSelectDate(
-                  todayKey,
-                )
-              }
-              className="w-full rounded-2xl bg-green-50 p-4 text-left transition active:scale-[0.99]"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="font-bold text-green-700">
-                    ✓ Vos también
-                    sumaste hoy
-                  </p>
-
-                  <p className="mt-1 text-sm text-green-600">
-                    {
-                      myActivities.length
-                    }{' '}
-                    {myActivities.length ===
-                    1
-                      ? 'actividad'
-                      : 'actividades'}
-                    {' · '}
-                    {
-                      myTotalMinutes
-                    }{' '}
-                    min
-                  </p>
-                </div>
-
-                <span className="text-xl">
-                  💪
-                </span>
-              </div>
-
-              <div className="mt-3 flex flex-wrap gap-2">
-                {myActivities.map(
-                  (
-                    activity,
-                    index,
-                  ) => (
-                    <span
-                      key={
-                        activity.id ??
-                        `${activity.type}-${index}`
-                      }
-                      className="rounded-full bg-white/80 px-3 py-1 text-xs font-bold text-green-700"
-                    >
-                      {getActivityEmoji(
-                        activity.type,
-                      )}{' '}
-                      {
-                        activity.type
-                      }
-                    </span>
-                  ),
-                )}
-              </div>
-            </button>
-
-            <button
-              type="button"
-              onClick={
-                onAddActivity
-              }
-              className="mt-3 w-full rounded-2xl bg-violet-100 py-3 font-bold text-violet-600 transition active:scale-[0.98]"
-            >
-              + Agregar otra actividad
-            </button>
-          </div>
-        ) : (
-          <button
-            type="button"
-            onClick={
-              onAddActivity
-            }
-            className="mt-5 w-full rounded-2xl bg-violet-500 py-3.5 font-bold text-white shadow-lg shadow-violet-100 transition active:scale-[0.98]"
-          >
-            Sumar mi actividad
-          </button>
-        )}
-        </div>
-        )}
       </section>
 
       </>

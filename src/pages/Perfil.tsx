@@ -14,6 +14,7 @@ import {
   BarChart3,
   LogOut,
   MessageCircleHeart,
+  Sparkles,
   Mail,
   Pencil,
   Plus,
@@ -30,14 +31,14 @@ import UserAvatar from '../components/UserAvatar'
 import ConsistencyProgress from '../components/ConsistencyProgress'
 import FeedbackModal from '../components/FeedbackModal'
 import InfoTip from '../components/InfoTip'
+import { shouldShowRewards } from '../utils/rewards'
+import { formatDateKey } from '../utils/date'
 import ThemePicker from '../components/ThemePicker'
 import SegmentedTabs from '../components/SegmentedTabs'
 
 type ProfileTab =
   | 'me'
   | 'goal'
-  | 'wild'
-  | 'groups'
   | 'account'
 
 import {
@@ -66,6 +67,8 @@ import type {
 } from '../types'
 
 type Props = {
+  whatsNewUnseen: boolean
+  onOpenWhatsNew: () => void
   currentUser: User
   profile: Profile
   email: string
@@ -142,6 +145,8 @@ const weeklyGoalOptions = [
 ]
 
 function Perfil({
+  whatsNewUnseen,
+  onOpenWhatsNew,
   currentUser,
   profile,
   email,
@@ -165,6 +170,14 @@ function Perfil({
    */
   const [feedbackOpen, setFeedbackOpen] =
     useState(false)
+
+  // Comodines recién después de la primera semana.
+  const showRewards = shouldShowRewards(
+    activities,
+    currentUser.id,
+    formatDateKey(new Date()),
+    wildcardBalance,
+  )
 
   const [profileTab, setProfileTab] =
     useState<ProfileTab>('me')
@@ -758,8 +771,6 @@ function Perfil({
           tabs={[
             { id: 'me', label: 'Perfil' },
             { id: 'goal', label: 'Meta' },
-            { id: 'wild', label: 'Comodines' },
-            { id: 'groups', label: 'Grupos' },
             { id: 'account', label: 'Cuenta' },
           ]}
           active={profileTab}
@@ -986,7 +997,7 @@ function Perfil({
       </>
       )}
 
-      {profileTab === 'wild' && (
+      {profileTab === 'me' && showRewards && (
       <>
       {/* ================================= */}
       {/* COMODINES */}
@@ -1054,12 +1065,6 @@ function Perfil({
           <h2 className="mt-1 text-lg font-black text-zinc-800">
             Tu avatar
           </h2>
-
-          <p className="mt-1 text-sm text-zinc-500">
-            Este es el dibujito
-            que aparece en el
-            calendario.
-          </p>
 
           <div className="mt-5 grid grid-cols-3 gap-3">
             {avatarOptions.map(
@@ -1249,7 +1254,7 @@ function Perfil({
       </>
       )}
 
-      {profileTab === 'groups' && (
+      {profileTab === 'account' && (
       <>
       {/* ================================= */}
       {/* GRUPO ACTIVO */}
@@ -1371,11 +1376,6 @@ function Perfil({
 
           Administrar grupo
         </button>
-
-        <p className="mt-3 text-center text-xs font-semibold text-zinc-500">
-          Podés cambiar entre tus
-          grupos desde arriba
-        </p>
       </section>
 
       </>
@@ -1411,6 +1411,18 @@ function Perfil({
             size={18}
           />
           Sugerir o reportar algo
+        </button>
+
+        <button
+          type="button"
+          onClick={onOpenWhatsNew}
+          className="relative mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-50 py-3.5 font-bold text-zinc-700 transition active:scale-[0.98]"
+        >
+          <Sparkles size={18} />
+          Qué hay de nuevo
+          {whatsNewUnseen && (
+            <span className="h-2.5 w-2.5 rounded-full bg-orange-500" />
+          )}
         </button>
 
         {isAdmin && (

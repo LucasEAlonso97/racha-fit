@@ -2,6 +2,24 @@
 
 Todas las versiones de Racha. La más nueva arriba.
 
+## 3.5.0 — Diciembre 2026
+
+**Avisos del grupo** (requiere correr `supabase/migrations/20261219120000_avisos_del_grupo.sql` y actualizar la función `send-scheduled-notifications`):
+- 🔔 Push cuando alguien del grupo se mueve (máximo 2 por día, juntos en uno solo si son varios, nunca de noche).
+- 🔔 Push cuando te reaccionan, te comentan o te mandan un empujoncito.
+- 🔔 Push cuando alguien se suma a tu grupo.
+- Cada uno los apaga en Perfil › Cuenta › Avisarme.
+- Un solo recordatorio del día; el de la noche ahora es solo "tu racha está en peligro" (si ya cargaste, no llega).
+
+**Más simple:**
+- Inicio: 2 pestañas (Semana y Movimientos). Novedades pasa a una campanita arriba.
+- Grupo: Torneo y "Armá un desafío" juntos en la pestaña Desafíos; Ranking queda limpio.
+- Perfil: 3 pestañas (Perfil, Meta, Cuenta). Comodines va en Perfil y Grupos en Cuenta.
+- Comodines aparecen recién después de tu primera semana.
+- Logros sin páginas: regalos y conseguidos arriba, los que faltan plegados.
+- "Qué hay de nuevo" ya no tapa la pantalla: puntito en Perfil y botón en Cuenta.
+- Menos textos explicativos.
+
 ## 3.4.0 — Diciembre 2026
 
 - 🌙 **Modo oscuro:** en Perfil › Cuenta › Tema elegís Claro, Oscuro o Automático (sigue al celu). Se recuerda en cada dispositivo y no hay parpadeo blanco al abrir.

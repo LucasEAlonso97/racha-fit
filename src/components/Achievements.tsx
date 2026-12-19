@@ -1,6 +1,4 @@
 import {
-  ChevronLeft,
-  ChevronRight,
   Gift,
   LoaderCircle,
   Trophy,
@@ -48,7 +46,8 @@ type Props = {
   ) => Promise<ClaimResult>
 }
 
-const achievementsPerPage = 6
+/* Cuántos conseguidos se ven antes de "Ver todos". */
+const UNLOCKED_COLLAPSED = 4
 
 function Achievements({
   activities,
@@ -57,10 +56,11 @@ function Achievements({
   claimed,
   onClaim,
 }: Props) {
-  const [
-    currentPage,
-    setCurrentPage,
-  ] = useState(0)
+  const [showAllUnlocked, setShowAllUnlocked] =
+    useState(false)
+
+  const [showLocked, setShowLocked] =
+    useState(false)
 
   const [claiming, setClaiming] =
     useState<string | null>(null)
@@ -79,8 +79,13 @@ function Achievements({
       currentUserId,
     )
 
+    const byState = [
+      ...list.filter((item) => item.unlocked),
+      ...list.filter((item) => !item.unlocked),
+    ]
+
     if (!giftsEnabled) {
-      return list
+      return byState
     }
 
     const claimable = new Set(
@@ -91,10 +96,10 @@ function Achievements({
     )
 
     return [
-      ...list.filter((item) =>
+      ...byState.filter((item) =>
         claimable.has(item.id),
       ),
-      ...list.filter(
+      ...byState.filter(
         (item) => !claimable.has(item.id),
       ),
     ]
@@ -207,52 +212,42 @@ function Achievements({
 
   /*
    * ========================================
-   * PAGINACIÓN
+   * SIN PÁGINAS
    * ========================================
+   *
+   * Arriba los que tienen regalo, después
+   * los conseguidos (4 y "Ver todos") y al
+   * final, plegados, los que faltan.
    */
 
-  const totalPages =
-    Math.ceil(
-      achievements.length /
-        achievementsPerPage,
-    )
+  const unlockedList = achievements.filter(
+    (achievement) => achievement.unlocked,
+  )
 
-  const visibleAchievements =
-    achievements.slice(
-      currentPage *
-        achievementsPerPage,
-      currentPage *
-        achievementsPerPage +
-        achievementsPerPage,
-    )
+  const lockedList = achievements.filter(
+    (achievement) => !achievement.unlocked,
+  )
 
-  const unlockedCount =
-    achievements.filter(
-      (achievement) =>
-        achievement.unlocked,
-    ).length
+  const unlockedCount = unlockedList.length
 
-  const goPrevious =
-    () => {
-      setCurrentPage(
-        (page) =>
-          Math.max(
-            page - 1,
-            0,
-          ),
-      )
-    }
+  const visibleAchievements = [
+    ...(showAllUnlocked
+      ? unlockedList
+      : unlockedList.slice(
+          0,
+          UNLOCKED_COLLAPSED,
+        )),
+    ...(showLocked ? lockedList : []),
+  ]
 
-  const goNext =
-    () => {
-      setCurrentPage(
-        (page) =>
-          Math.min(
-            page + 1,
-            totalPages - 1,
-          ),
-      )
-    }
+  const hiddenUnlocked =
+    unlockedList.length -
+    (showAllUnlocked
+      ? unlockedList.length
+      : Math.min(
+          unlockedList.length,
+          UNLOCKED_COLLAPSED,
+        ))
 
   /*
    * ========================================
@@ -289,50 +284,6 @@ function Achievements({
           </div>
         </div>
 
-        {/* NAVEGACIÓN */}
-
-        <div className="mt-4 flex items-center justify-between">
-          <p className="text-xs font-bold text-zinc-500">
-            Página{' '}
-            {currentPage + 1} de{' '}
-            {totalPages}
-          </p>
-
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={
-                goPrevious
-              }
-              disabled={
-                currentPage === 0
-              }
-              aria-label="Logros anteriores"
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-100 text-zinc-600 transition active:scale-95 disabled:text-zinc-300 disabled:opacity-40"
-            >
-              <ChevronLeft
-                size={20}
-              />
-            </button>
-
-            <button
-              type="button"
-              onClick={
-                goNext
-              }
-              disabled={
-                currentPage ===
-                totalPages - 1
-              }
-              aria-label="Siguientes logros"
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-100 text-violet-600 transition active:scale-95 disabled:bg-zinc-100 disabled:text-zinc-300 disabled:opacity-40"
-            >
-              <ChevronRight
-                size={20}
-              />
-            </button>
-          </div>
-        </div>
       </div>
 
       {/* REGALOS PARA RECLAMAR */}
@@ -539,33 +490,34 @@ function Achievements({
         )}
       </div>
 
-      {/* INDICADOR DE PÁGINAS */}
+      {/* VER MÁS */}
 
-      <div className="mt-5 flex justify-center gap-2">
-        {Array.from({
-          length:
-            totalPages,
-        }).map(
-          (_, index) => (
-            <button
-              key={index}
-              type="button"
-              aria-label={`Ir a página ${
-                index + 1
-              }`}
-              onClick={() =>
-                setCurrentPage(
-                  index,
-                )
-              }
-              className={`h-2 rounded-full transition-all ${
-                currentPage ===
-                index
-                  ? 'w-6 bg-violet-500'
-                  : 'w-2 bg-violet-200'
-              }`}
-            />
-          ),
+      <div className="mt-4 flex flex-col gap-2">
+        {hiddenUnlocked > 0 && (
+          <button
+            type="button"
+            onClick={() =>
+              setShowAllUnlocked(true)
+            }
+            className="w-full rounded-2xl bg-violet-50 py-3 text-sm font-bold text-violet-600 transition active:scale-[0.98]"
+          >
+            Ver todos los que conseguiste ({unlockedCount})
+          </button>
+        )}
+
+        {lockedList.length > 0 && (
+          <button
+            type="button"
+            aria-expanded={showLocked}
+            onClick={() =>
+              setShowLocked((open) => !open)
+            }
+            className="w-full rounded-2xl bg-zinc-50 py-3 text-sm font-bold text-zinc-600 transition active:scale-[0.98]"
+          >
+            {showLocked
+              ? 'Ocultar los que faltan'
+              : `Ver los ${lockedList.length} que te faltan`}
+          </button>
         )}
       </div>
     </section>

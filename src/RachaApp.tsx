@@ -40,6 +40,7 @@ import BottomNavigation from './components/BottomNavigation'
 import ChallengesSection from './components/ChallengesSection'
 import DayDetailModal from './components/DayDetailModal'
 import GroupHeader from './components/GroupHeader'
+import { shouldShowRewards } from './utils/rewards'
 import MegaphoneBanner from './components/MegaphoneBanner'
 import MilestoneCelebration from './components/MilestoneCelebration'
 import SocialPanelsHost from './components/SocialPanelsHost'
@@ -379,11 +380,20 @@ function RachaApp({
       },
     )
 
-  const [showWhatsNew, setShowWhatsNew] =
+  /*
+   * "Qué hay de nuevo" ya no se abre solo:
+   * aparece un puntito en Perfil y se abre
+   * desde Perfil › Cuenta.
+   */
+  const [whatsNewUnseen, setWhatsNewUnseen] =
     useState(shouldShowWhatsNew)
+
+  const [showWhatsNew, setShowWhatsNew] =
+    useState(false)
 
   const closeWhatsNew = () => {
     markWhatsNewSeen()
+    setWhatsNewUnseen(false)
     setShowWhatsNew(false)
   }
 
@@ -755,6 +765,7 @@ function RachaApp({
              * necesita ver "novedades".
              */
             markWhatsNewSeen()
+            setWhatsNewUnseen(false)
             setShowWhatsNew(false)
 
             await profileActions.completeOnboarding()
@@ -865,7 +876,17 @@ function RachaApp({
         groups={groups}
         activeGroup={activeGroup}
         onSelectGroup={selectGroup}
-        wildcardBalance={wildcardBalance}
+        wildcardBalance={
+          currentUserId &&
+          shouldShowRewards(
+            activities,
+            currentUserId,
+            todayKey,
+            wildcardBalance,
+          )
+            ? wildcardBalance
+            : null
+        }
         onOpenWildcards={() =>
           setView('profile')
         }
@@ -978,6 +999,10 @@ function RachaApp({
         {view === 'profile' &&
           currentUser && (
             <Perfil
+              whatsNewUnseen={whatsNewUnseen}
+              onOpenWhatsNew={() =>
+                setShowWhatsNew(true)
+              }
               currentUser={currentUser}
               profile={profile}
               email={
@@ -1024,6 +1049,7 @@ function RachaApp({
         onChangeView={changeView}
         badges={{
           progress: claimableAchievements,
+          profile: whatsNewUnseen ? -1 : 0,
         }}
         onAddActivity={() =>
           openActivityModal(todayKey)
