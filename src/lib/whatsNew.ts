@@ -10,14 +10,9 @@
 
 export const WHATS_NEW = [
   {
-    emoji: '🔔',
-    title: 'Avisos del grupo',
-    text: 'Te avisamos cuando alguien del grupo se mueve, te reacciona, te comenta o te manda un empujoncito. Los elegís en Perfil › Cuenta.',
-  },
-  {
-    emoji: '✨',
-    title: 'Más simple',
-    text: 'Menos pestañas: Inicio tiene Semana y Movimientos, las novedades están en la campanita y Perfil tiene 3 secciones.',
+    emoji: '🧘',
+    title: 'Menos cosas a la vez',
+    text: 'Números muestra un bloque por vez, los Desafíos van al grano y Movimientos se ve en una línea: tocás para ver más.',
   },
 ]
 

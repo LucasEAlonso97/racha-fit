@@ -14,7 +14,6 @@ type StatsRange =
 type Props = {
   activities: ActivitiesByDate
   userId: string
-  groupName: string
 }
 
 /*
@@ -30,7 +29,6 @@ type Props = {
 function PersonalStats({
   activities,
   userId,
-  groupName,
 }: Props) {
   const [
     statsRange,
@@ -238,23 +236,7 @@ function PersonalStats({
       {/* ================================= */}
 
       <section className="mb-5 rounded-[28px] bg-white p-5 shadow-sm">
-        <div className="flex items-start justify-between">
-          <div className="min-w-0">
-            <p className="text-xs font-bold tracking-wider text-zinc-500">
-              TUS NÚMEROS
-            </p>
-
-            <h2 className="mt-1 truncate text-lg font-black text-zinc-800">
-              En {groupName}
-            </h2>
-          </div>
-
-          <div className="ml-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-violet-50 text-xl">
-            📊
-          </div>
-        </div>
-
-        <div className="mt-5 grid grid-cols-3 rounded-2xl bg-zinc-100 p-1">
+        <div className="grid grid-cols-3 rounded-2xl bg-zinc-100 p-1">
           <button
             type="button"
             onClick={() =>

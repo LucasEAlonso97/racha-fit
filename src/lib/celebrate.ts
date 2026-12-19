@@ -3,7 +3,8 @@
  * FESTEJOS CHIQUITOS
  * ========================================
  *
- *   celebrate()   -> lluvia de fueguitos +
+ *   celebrate()   -> fueguito grande en el
+ *                    centro + chispas +
  *                    vibración (al cargar
  *                    la actividad del día)
  *   tapFeedback() -> vibración cortita (al
@@ -18,6 +19,7 @@
 export type Burst = {
   id: number
   emoji: string
+  message: string
 }
 
 let burst: Burst | null = null
@@ -38,12 +40,14 @@ function vibrate(
 
 export function celebrate(
   emoji = '🔥',
+  message = '¡Día sumado!',
 ) {
   vibrate([25, 50, 45])
 
   burst = {
     id: nextId++,
     emoji,
+    message,
   }
 
   listeners.forEach((listener) =>

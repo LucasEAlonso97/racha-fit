@@ -541,6 +541,11 @@ function TournamentHistory({
   const [showAll, setShowAll] =
     useState(false)
 
+  // Plegado: lo anterior no compite con
+  // lo que está pasando ahora.
+  const [expanded, setExpanded] =
+    useState(false)
+
   const [openId, setOpenId] = useState<
     string | null
   >(null)
@@ -549,9 +554,20 @@ function TournamentHistory({
     ? history
     : history.slice(0, HISTORY_PREVIEW)
 
+  if (!loading && history.length === 0) {
+    return null
+  }
+
   return (
     <section className="mt-6 rounded-[28px] bg-white p-5 shadow-sm">
-      <div className="flex items-center gap-3">
+      <button
+        type="button"
+        aria-expanded={expanded}
+        onClick={() =>
+          setExpanded((open) => !open)
+        }
+        className="flex w-full items-center gap-3 text-left"
+      >
         <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-100 text-violet-600">
           <History
             size={21}
@@ -573,9 +589,17 @@ function TournamentHistory({
             {history.length}
           </span>
         )}
-      </div>
 
-      {loading ? (
+        <ChevronDown
+          size={20}
+          aria-hidden="true"
+          className={`shrink-0 text-zinc-400 transition ${
+            expanded ? 'rotate-180' : ''
+          }`}
+        />
+      </button>
+
+      {expanded && (loading ? (
         <div className="mt-5 rounded-2xl bg-zinc-50 px-4 py-5 text-center">
           <p className="text-xs font-bold text-zinc-500">
             Cargando historial...
@@ -757,7 +781,7 @@ function TournamentHistory({
             }
           />
         </div>
-      )}
+      ))}
     </section>
   )
 }
@@ -957,6 +981,10 @@ function Torneos({
     setHistoryLoading,
   ] =
     useState(true)
+
+  // Reglas y premio del torneo en curso.
+  const [detailsOpen, setDetailsOpen] =
+    useState(false)
 
   /*
    * ========================================
@@ -2003,92 +2031,6 @@ function Torneos({
           </div>
         </section>
 
-        <section className="mt-5 rounded-[28px] bg-white p-5 shadow-sm">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-100 text-xl">
-              🎯
-            </div>
-
-            <div>
-              <p className="text-xs font-bold tracking-wider text-violet-500">
-                CÓMO SUMÁS PUNTOS
-              </p>
-
-              <h3 className="text-lg font-black text-zinc-800">
-                Reglas del torneo
-              </h3>
-            </div>
-          </div>
-
-          <div className="mt-4 space-y-2">
-            {getScoringRules(
-              tournament.challenge.scoring_type,
-            ).map(
-              rule => (
-                <div
-                  key={rule}
-                  className="flex items-start gap-3 rounded-2xl bg-zinc-50 px-4 py-3"
-                >
-                  <div className="mt-[6px] h-2 w-2 shrink-0 rounded-full bg-violet-500" />
-
-                  <p className="text-sm font-semibold text-zinc-600">
-                    {rule}
-                  </p>
-                </div>
-              ),
-            )}
-          </div>
-
-          <div className="mt-3 rounded-2xl bg-amber-50 px-4 py-3">
-            <p className="text-xs font-semibold text-amber-700">
-              🃏 Los días recuperados
-              con comodín no suman
-              puntos en Torneos.
-            </p>
-          </div>
-        </section>
-
-        <section className="mt-5 rounded-[28px] bg-amber-50 p-5 shadow-sm">
-          <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-2xl">
-              {
-                tournament
-                  .prize
-                  .emoji
-              }
-            </div>
-
-            <div>
-              <div className="flex items-center gap-2">
-                <Gift
-                  size={14}
-                  className="text-amber-600"
-                />
-
-                <p className="text-xs font-bold text-amber-600">
-                  PREMIO
-                </p>
-              </div>
-
-              <h3 className="mt-1 text-lg font-black text-zinc-800">
-                {
-                  tournament
-                    .prize
-                    .title
-                }
-              </h3>
-
-              <p className="mt-1 text-sm font-semibold text-zinc-500">
-                {
-                  tournament
-                    .prize
-                    .description
-                }
-              </p>
-            </div>
-          </div>
-        </section>
-
         {tournament.mode ===
         'two_vs_two' ? (
           <section className="mt-5 rounded-[28px] bg-white p-5 shadow-sm">
@@ -2335,7 +2277,119 @@ function Torneos({
           </section>
         )}
 
-        <section className="mt-4 rounded-2xl bg-violet-50 px-4 py-3">
+        {/*
+          * Reglas, premio y detalles: plegados
+          * para que arriba se vea solo cómo va.
+          */}
+        <button
+          type="button"
+          aria-expanded={detailsOpen}
+          onClick={() =>
+            setDetailsOpen((open) => !open)
+          }
+          className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-white py-3.5 text-sm font-bold text-violet-600 shadow-sm transition active:scale-[0.98]"
+        >
+          {detailsOpen
+            ? 'Ocultar reglas y premio'
+            : 'Ver reglas y premio'}
+          <ChevronDown
+            size={18}
+            aria-hidden="true"
+            className={`transition ${
+              detailsOpen ? 'rotate-180' : ''
+            }`}
+          />
+        </button>
+
+        {detailsOpen && (
+          <>
+        <section className="mt-5 rounded-[28px] bg-white p-5 shadow-sm">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-100 text-xl">
+              🎯
+            </div>
+
+            <div>
+              <p className="text-xs font-bold tracking-wider text-violet-500">
+                CÓMO SUMÁS PUNTOS
+              </p>
+
+              <h3 className="text-lg font-black text-zinc-800">
+                Reglas del torneo
+              </h3>
+            </div>
+          </div>
+
+          <div className="mt-4 space-y-2">
+            {getScoringRules(
+              tournament.challenge.scoring_type,
+            ).map(
+              rule => (
+                <div
+                  key={rule}
+                  className="flex items-start gap-3 rounded-2xl bg-zinc-50 px-4 py-3"
+                >
+                  <div className="mt-[6px] h-2 w-2 shrink-0 rounded-full bg-violet-500" />
+
+                  <p className="text-sm font-semibold text-zinc-600">
+                    {rule}
+                  </p>
+                </div>
+              ),
+            )}
+          </div>
+
+          <div className="mt-3 rounded-2xl bg-amber-50 px-4 py-3">
+            <p className="text-xs font-semibold text-amber-700">
+              🃏 Los días recuperados
+              con comodín no suman
+              puntos en Torneos.
+            </p>
+          </div>
+        </section>
+
+        <section className="mt-5 rounded-[28px] bg-amber-50 p-5 shadow-sm">
+          <div className="flex items-start gap-4">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-2xl">
+              {
+                tournament
+                  .prize
+                  .emoji
+              }
+            </div>
+
+            <div>
+              <div className="flex items-center gap-2">
+                <Gift
+                  size={14}
+                  className="text-amber-600"
+                />
+
+                <p className="text-xs font-bold text-amber-600">
+                  PREMIO
+                </p>
+              </div>
+
+              <h3 className="mt-1 text-lg font-black text-zinc-800">
+                {
+                  tournament
+                    .prize
+                    .title
+                }
+              </h3>
+
+              <p className="mt-1 text-sm font-semibold text-zinc-500">
+                {
+                  tournament
+                    .prize
+                    .description
+                }
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="mt-5 rounded-2xl bg-violet-50 px-4 py-3">
           <p className="text-xs font-semibold text-violet-700">
             Los puntos se actualizan
             automáticamente con las
@@ -2353,6 +2407,9 @@ function Torneos({
             }
           </span>
         </p>
+
+          </>
+        )}
 
         <TournamentHistory
           history={history}
@@ -2621,65 +2678,6 @@ function Torneos({
             {error}
           </p>
         )}
-      </section>
-
-      <section className="mt-5 rounded-[28px] bg-zinc-900 p-5 text-white shadow-sm">
-        <p className="text-xs font-bold tracking-wider text-violet-300">
-          ¿QUÉ SE SORTEA?
-        </p>
-
-        <div className="mt-4 space-y-4">
-          <div className="flex items-center gap-3">
-            <span className="text-xl">
-              🎯
-            </span>
-
-            <div>
-              <p className="text-sm font-bold">
-                Desafío
-              </p>
-
-              <p className="text-xs text-zinc-500">
-                Define cómo se ganan
-                los puntos.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <span className="text-xl">
-              ⚔️
-            </span>
-
-            <div>
-              <p className="text-sm font-bold">
-                Modalidad
-              </p>
-
-              <p className="text-xs text-zinc-500">
-                Todos contra todos o
-                2 vs 2 si son cuatro.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <span className="text-xl">
-              🎁
-            </span>
-
-            <div>
-              <p className="text-sm font-bold">
-                Premio
-              </p>
-
-              <p className="text-xs text-zinc-500">
-                El campeón se lleva
-                algo de verdad.
-              </p>
-            </div>
-          </div>
-        </div>
       </section>
 
       <TournamentHistory

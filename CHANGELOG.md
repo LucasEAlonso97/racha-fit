@@ -2,6 +2,16 @@
 
 Todas las versiones de Racha. La más nueva arriba.
 
+## 3.6.0 — Diciembre 2026
+
+**Menos estímulo, más claro:**
+- Progreso › Números: un bloque por vez (Resumen · Gráfico · Año · Grupo). Racha Wrapped como tira finita, solo en diciembre y enero (también en Inicio).
+- Grupo › Desafíos: arriba solo el desafío y cómo va cada uno; reglas y premio en "Ver reglas y premio". "Armá un desafío" es un botón chico, el historial de torneos queda plegado (y no aparece si está vacío) y se sacó "¿Qué se sortea?".
+- Movimientos: cada actividad en una línea (quién, qué, cuánto, 📷/reacciones/comentarios); al tocarla se ve la foto, la nota, las reacciones y para comentar.
+- Inicio › Semana: primero tu meta (más compacta), después el grupo plegado; se sacó el mensaje final.
+- Peso: historial plegado.
+- Festejo al cargar: fueguito grande con "¡Día sumado!" y chispas, más corto (menos de 1 segundo).
+
 ## 3.5.0 — Diciembre 2026
 
 **Avisos del grupo** (requiere correr `supabase/migrations/20261219120000_avisos_del_grupo.sql` y actualizar la función `send-scheduled-notifications`):

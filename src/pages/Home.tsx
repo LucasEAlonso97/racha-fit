@@ -10,8 +10,6 @@ import {
   ChevronUp,
   Images,
   LoaderCircle,
-  RotateCcw,
-  Trophy,
 } from 'lucide-react'
 
 import ActivityPhoto from '../components/ActivityPhoto'
@@ -192,6 +190,10 @@ function Home({
    * Pestaña elegida en el inicio. Cada
    * sección vive en su pestaña, abierta.
    */
+  // Movimientos: cuál está desplegado.
+  const [openFeedKey, setOpenFeedKey] =
+    useState<string | null>(null)
+
   const [homeTab, setHomeTab] =
     useState<HomeTab>('week')
 
@@ -280,37 +282,6 @@ function Home({
       weeklyGoal -
         weekActivityCount,
       0,
-    )
-
-  /*
-   * ========================================
-   * ACTIVIDADES DE HOY
-   * ========================================
-   */
-
-  const todayActivities =
-    activities[
-      todayKey
-    ] ?? {}
-
-  const myActivities =
-    todayActivities[
-      currentUserId
-    ] ?? []
-
-  const todayOtherUsers =
-    users.filter(
-      (
-        user,
-      ) =>
-        user.id !==
-          currentUserId &&
-        (
-          todayActivities[
-            user.id
-          ] ?? []
-        ).length >
-          0,
     )
 
   /*
@@ -615,6 +586,7 @@ streakEligibleFrom:
         <WrappedBanner
           today={today}
           place="home"
+          slim
         />
       )}
 
@@ -636,34 +608,11 @@ streakEligibleFrom:
       {homeTab === 'week' && (
       <>
       {/* ================================= */}
-      {/* RACHA DEL GRUPO */}
-      {/* ================================= */}
-
-      <GroupStreakCard
-        groupId={
-          groupId
-        }
-        activities={
-          activities
-        }
-        users={
-          users
-        }
-        currentUserId={
-          currentUserId
-        }
-        today={
-          today
-        }
-        defaultExpanded
-      />
-
-      {/* ================================= */}
       {/* META PERSONAL */}
       {/* ================================= */}
 
       <section className="mb-5 rounded-[28px] bg-white p-5 shadow-sm">
-        <div className="mb-4 flex items-center justify-between">
+        <div className="mb-3">
           <div>
             <p className="text-xs font-bold tracking-wider text-zinc-500">
               TU META ESTA SEMANA
@@ -681,14 +630,6 @@ streakEligibleFrom:
             </h2>
           </div>
 
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-yellow-100">
-            <Trophy
-              size={
-                25
-              }
-              className="text-yellow-600"
-            />
-          </div>
         </div>
 
         <div className="h-3 overflow-hidden rounded-full bg-violet-100">
@@ -712,17 +653,34 @@ streakEligibleFrom:
                 : `Te faltan ${weeklyRemaining} días`}
           </p>
 
-          <span className="shrink-0 rounded-full bg-violet-50 px-3 py-1 text-xs font-bold text-violet-500">
-            META{' '}
-            {
-              weeklyGoal
-            }
-          </span>
         </div>
       </section>
 
+      {/* ================================= */}
+      {/* RACHA DEL GRUPO */}
+      {/* ================================= */}
+
+      <GroupStreakCard
+        groupId={
+          groupId
+        }
+        activities={
+          activities
+        }
+        users={
+          users
+        }
+        currentUserId={
+          currentUserId
+        }
+        today={
+          today
+        }
+      />
+
       </>
       )}
+
 
       {homeTab === 'news' && (
       <>
@@ -1139,15 +1097,27 @@ streakEligibleFrom:
                   user.id ===
                   currentUserId
 
+                const feedKey =
+                  activity.id ??
+                  `${dateKey}-${user.id}-${activity.type}-${index}`
+
+                const expanded =
+                  openFeedKey === feedKey
+
                 return (
                   <article
                     key={
                       activity.id ??
                       `${dateKey}-${user.id}-${activity.type}-${index}`
                     }
-                    className="rounded-[22px] bg-zinc-50 p-4"
+                    className="rounded-[22px] bg-zinc-50 p-3"
                   >
-                    <div className="flex items-start gap-3">
+                    {/*
+                      * Compacto: una línea. Al tocarla
+                      * se ve la foto, la nota, las
+                      * reacciones y los comentarios.
+                      */}
+                    <div className="flex items-center gap-3">
                       <button
                         type="button"
                         aria-label={`Ver perfil de ${user.name}`}
@@ -1159,144 +1129,142 @@ streakEligibleFrom:
                         className="shrink-0 transition active:scale-95"
                       >
                         <UserAvatar
-                          user={
-                            user
-                          }
-                          size="md"
+                          user={user}
+                          size="sm"
                         />
                       </button>
 
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                          <p className="font-bold text-zinc-800">
+                      <button
+                        type="button"
+                        aria-expanded={expanded}
+                        onClick={() =>
+                          setOpenFeedKey(
+                            expanded
+                              ? null
+                              : feedKey,
+                          )
+                        }
+                        className="flex min-w-0 flex-1 items-center gap-2 text-left"
+                      >
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-bold text-zinc-800">
                             {isMe
                               ? 'Vos'
-                              : user.name}
+                              : user.name}{' '}
+                            <span className="font-semibold text-zinc-600">
+                              · {getActivityEmoji(activity.type)}{' '}
+                              {activity.type} ·{' '}
+                              {activity.duration} min
+                            </span>
                           </p>
 
-                          <Nickname
-                            userId={
-                              user.id
-                            }
-                          />
+                          <p className="flex items-center gap-2 text-xs font-semibold text-zinc-500">
+                            <span className="capitalize">
+                              {getDateLabel(dateKey)}
+                            </span>
 
-                          <span className="text-xs font-bold capitalize text-zinc-500">
-                            {
-                              getDateLabel(
-                                dateKey,
-                              )
-                            }
-                          </span>
+                            {activity.photo_url && (
+                              <span aria-label="Tiene foto">📷</span>
+                            )}
+
+                            {(activity.reactions?.length ?? 0) > 0 && (
+                              <span>
+                                {activity.reactions![0].emoji}{' '}
+                                {activity.reactions!.length}
+                              </span>
+                            )}
+
+                            {(activity.comments?.length ?? 0) > 0 && (
+                              <span>
+                                💬 {activity.comments!.length}
+                              </span>
+                            )}
+
+                            {activity.recovered_with_wildcard && (
+                              <span className="text-amber-700">
+                                Día recuperado
+                              </span>
+                            )}
+                          </p>
                         </div>
 
-                        <p className="mt-1 text-sm font-semibold text-zinc-600">
-                          {getActivityEmoji(
-                            activity.type,
-                          )}{' '}
-                          {
-                            activity.type
-                          }{' '}
-                          ·{' '}
-                          {
-                            activity.duration
-                          }{' '}
-                          min
-                        </p>
+                        <ChevronDown
+                          size={18}
+                          aria-hidden="true"
+                          className={`shrink-0 text-zinc-400 transition ${
+                            expanded ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+                    </div>
+
+                    {activity.pending && (
+                      <div className="mt-2">
+                        <PendingBadge />
+                      </div>
+                    )}
+
+                    {expanded && (
+                      <div className="mt-2">
+                        <Nickname
+                          userId={user.id}
+                        />
 
                         <ActivityMoodNote
                           mood={activity.mood}
                           note={activity.note}
                         />
 
-                        {activity.pending && (
-                          <PendingBadge />
+                        {activity.photo_url && (
+                          <ActivityPhoto
+                            url={
+                              activity.photo_url
+                            }
+                            alt={`${activity.type} de ${user.name}`}
+                          />
                         )}
 
-                        {activity.recovered_with_wildcard && (
-                          <div className="mt-2 flex w-fit items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-700">
-                            <RotateCcw
-                              size={
-                                10
+                        {activity.id &&
+                          !activity.pending && (
+                          <div className="mt-1">
+                            <ReactionBar
+                              reactions={
+                                activity.reactions ??
+                                []
                               }
-                              strokeWidth={
-                                3
+                              currentUserId={
+                                currentUserId
+                              }
+                              onReact={(
+                                emoji,
+                              ) =>
+                                onReactActivity(
+                                  activity.id!,
+                                  emoji,
+                                )
                               }
                             />
-
-                            Día
-                            recuperado
                           </div>
                         )}
-                      </div>
 
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onSelectDate(
-                            dateKey,
-                          )
-                        }
-                        className="shrink-0 rounded-xl bg-white px-3 py-2 text-xs font-bold text-violet-600 shadow-sm"
-                      >
-                        Ver
-                      </button>
-                    </div>
-
-                    {activity.photo_url && (
-                      <ActivityPhoto
-                        url={
-                          activity.photo_url
-                        }
-                        alt={`${activity.type} de ${user.name}`}
-                      />
-                    )}
-
-                    {activity.id &&
-                      !activity.pending && (
-                      <div className="mt-1">
-                        <ReactionBar
-                          reactions={
-                            activity.reactions ??
-                            []
-                          }
-                          currentUserId={
-                            currentUserId
-                          }
-                          onReact={(
-                            emoji,
-                          ) =>
-                            onReactActivity(
-                              activity.id!,
-                              emoji,
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onSelectDate(
+                              dateKey,
                             )
                           }
-                        />
+                          className="mt-2 rounded-xl bg-white px-3 py-2 text-xs font-bold text-violet-600 shadow-sm"
+                        >
+                          {(activity.comments?.length ?? 0) > 0
+                            ? `Ver ${activity.comments!.length} ${
+                                activity.comments!.length === 1
+                                  ? 'comentario'
+                                  : 'comentarios'
+                              }`
+                            : 'Comentar'}
+                        </button>
                       </div>
-                    )}
-
-                    {(activity.comments
-                      ?.length ?? 0) >
-                      0 && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onSelectDate(
-                            dateKey,
-                          )
-                        }
-                        className="mt-2 text-xs font-bold text-zinc-500 hover:text-violet-500"
-                      >
-                        💬{' '}
-                        {
-                          activity
-                            .comments!
-                            .length
-                        }{' '}
-                        {activity.comments!
-                          .length === 1
-                          ? 'comentario'
-                          : 'comentarios'}
-                      </button>
                     )}
                   </article>
                 )
@@ -1340,35 +1308,6 @@ streakEligibleFrom:
       </>
       )}
 
-      {homeTab === 'week' && (
-      <>
-      {/* ================================= */}
-      {/* MENSAJE FINAL */}
-      {/* ================================= */}
-
-      <section className="rounded-[28px] bg-pink-100 px-5 py-4">
-        <p className="font-bold text-pink-600">
-          🔥 Que no se corte
-        </p>
-
-        <p className="mt-1 text-sm text-pink-500">
-          {myActivities.length >
-          0
-            ? weekActivityCount >=
-              weeklyGoal
-              ? 'Tu parte ya está hecha. Ahora que llegue toda la banda.'
-              : myActivities.length >
-                  1
-                ? `Hoy ya metiste ${myActivities.length} actividades. Dejá de farmear tanta aura jajaj.`
-                : 'Ya sumaste tu día. Uno menos para salvar la semana.'
-            : todayOtherUsers.length >
-                0
-              ? 'Ellos ya se movieron. ¿Vos qué onda?'
-              : 'Todavía nadie arrancó hoy. Podés ser el primero.'}
-        </p>
-      </section>
-      </>
-      )}
     </div>
   )
 }

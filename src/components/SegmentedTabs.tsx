@@ -13,19 +13,26 @@ type Props<T extends string> = {
   tabs: SegmentedTab<T>[]
   active: T
   onChange: (id: T) => void
+
+  /*
+   * Siempre en grilla pareja (para menús
+   * secundarios, aunque sean 4).
+   */
+  grid?: boolean
 }
 
 function SegmentedTabs<T extends string>({
   tabs,
   active,
   onChange,
+  grid = false,
 }: Props<T>) {
   /*
    * Hasta 3 pestañas: parejas, en grilla.
    * Más de 3: en fila, con scroll de costado
    * si no entran.
    */
-  const many = tabs.length > 3
+  const many = !grid && tabs.length > 3
 
   return (
     <div
