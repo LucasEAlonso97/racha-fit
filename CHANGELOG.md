@@ -2,6 +2,14 @@
 
 Todas las versiones de Racha. La más nueva arriba.
 
+## 3.8.0 — Diciembre 2026
+
+Requiere correr `supabase/migrations/20261227120000_mascota_pausa_proposito.sql` y actualizar la función `send-scheduled-notifications`.
+
+- 🦭 **Mascota del grupo:** cada grupo elige entre Saturnino (elefante marino), Carpi (carpincho), Yagua (yaguareté) o Pingo (pingüino de Magallanes) y le pone nombre. Vive en Inicio › Semana, crece (cría → joven → adulto) con cada día que alguien se mueve, cambia de ánimo según cómo viene el grupo (dormido, triste, contento, eufórico) y te habla si la tocás. Festejo cuando crece. Ilustraciones propias en SVG.
+- 🏖️ **Modo pausa:** vacaciones o lesión, hasta 14 días seguidos y 30 por año (Perfil › Meta). La racha no se corta, no hay aviso de racha en peligro ni recordatorios, y en el ranking aparecés al final con tu cartelito.
+- ✍️ **Propósito 2027:** una frase en Perfil; el grupo la ve en tu perfil y te alienta con 💪 (te llega un aviso). En enero, si no lo escribiste, aparece una tira en Inicio.
+
 ## 3.7.0 — Diciembre 2026
 
 - 👥 **Cargar en varios grupos:** al sumar la actividad de hoy aparece "También cargar en" con tus otros grupos (y "Todos"). Recuerda la última elección. Solo para hoy (un día pasado gastaría un comodín por grupo).

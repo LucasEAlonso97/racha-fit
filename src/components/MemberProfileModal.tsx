@@ -47,6 +47,8 @@ import type {
   User,
 } from '../types'
 
+import YearlyGoalCard from './YearlyGoalCard'
+
 type Props = {
   groupId: string
   user: User
@@ -273,6 +275,14 @@ function MemberProfileModal({
             label={`este mes · ${stats.monthDays} ${stats.monthDays === 1 ? 'día' : 'días'}`}
           />
         </div>
+        {/* Propósito del año (con 💪 para alentar) */}
+        <YearlyGoalCard
+          userId={user.id}
+          currentUserId={currentUserId}
+          readOnly={!isMe}
+          name={user.name}
+        />
+
 
         {/* VITRINA DE TROFEOS */}
 

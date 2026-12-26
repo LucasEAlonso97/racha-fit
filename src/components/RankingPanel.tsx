@@ -21,6 +21,15 @@ import {
   openMemberProfile,
 } from '../lib/socialPanels'
 
+import { usePauses } from '../lib/pauses'
+import {
+  formatPauseDate,
+  getActivePause,
+  PAUSE_EMOJI,
+  PAUSE_LABEL,
+} from '../lib/pauseRegistry'
+import { formatDateKey } from '../utils/date'
+
 type Props = {
   activities: ActivitiesByDate
   users: User[]
@@ -43,6 +52,10 @@ function RankingPanel({
   currentUserId,
   today,
 }: Props) {
+  // En pausa: al final, con su cartelito.
+  const pauses = usePauses()
+  const todayKey = formatDateKey(today)
+
   /*
    * ========================================
    * RANKING SEMANAL
@@ -76,6 +89,12 @@ function RankingPanel({
               activities,
               user.id,
             ),
+
+          pause: getActivePause(
+            pauses,
+            user.id,
+            todayKey,
+          ),
         }),
       )
       .sort(
@@ -83,6 +102,10 @@ function RankingPanel({
           a,
           b,
         ) => {
+          if (Boolean(a.pause) !== Boolean(b.pause)) {
+            return a.pause ? 1 : -1
+          }
+
           if (
             b.weekDays !==
             a.weekDays
@@ -150,10 +173,12 @@ function RankingPanel({
                       }`}
                     >
                       <div className="w-8 text-center text-xl">
-                        {medals[
-                          index
-                        ] ??
-                          `${index + 1}.`}
+                        {item.pause
+                          ? PAUSE_EMOJI[item.pause.kind]
+                          : medals[
+                              index
+                            ] ??
+                            `${index + 1}.`}
                       </div>
 
                       <button
@@ -183,7 +208,7 @@ function RankingPanel({
                               : item.user.name}
                           </p>
 
-                          {completed && (
+                          {completed && !item.pause && (
                             <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-bold text-green-600">
                               META ✓
                             </span>
@@ -198,14 +223,9 @@ function RankingPanel({
                         />
 
                         <p className="mt-0.5 text-xs text-zinc-500">
-                          {
-                            item.weekDays
-                          }
-                          /
-                          {
-                            goal
-                          }{' '}
-                          días esta semana
+                          {item.pause
+                            ? `${PAUSE_LABEL[item.pause.kind]} hasta el ${formatPauseDate(item.pause.ends_on)}`
+                            : `${item.weekDays}/${goal} días esta semana`}
                         </p>
                       </div>
 

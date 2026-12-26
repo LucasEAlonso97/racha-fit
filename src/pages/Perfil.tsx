@@ -34,6 +34,8 @@ import InfoTip from '../components/InfoTip'
 import { shouldShowRewards } from '../utils/rewards'
 import { formatDateKey } from '../utils/date'
 import ThemePicker from '../components/ThemePicker'
+import PauseSettings from '../components/PauseSettings'
+import YearlyGoalCard from '../components/YearlyGoalCard'
 import SegmentedTabs from '../components/SegmentedTabs'
 
 type ProfileTab =
@@ -995,6 +997,19 @@ function Perfil({
       </section>
 
       </>
+      )}
+
+      {/* Propósito del año */}
+      {profileTab === 'me' && (
+        <YearlyGoalCard
+          userId={currentUser.id}
+          currentUserId={currentUser.id}
+        />
+      )}
+
+      {/* Modo pausa: vacaciones o lesión */}
+      {profileTab === 'goal' && (
+        <PauseSettings userId={currentUser.id} />
       )}
 
       {profileTab === 'me' && showRewards && (
