@@ -145,6 +145,22 @@ export async function deleteActivityPhoto(
       .split('?')[0],
   )
 
+  /*
+   * La misma foto puede estar en otros
+   * grupos (cargar en varios a la vez):
+   * si alguna actividad la sigue usando,
+   * no se borra.
+   */
+  const { data: stillUsed } = await supabase
+    .from('activities')
+    .select('id')
+    .eq('photo_url', photoUrl)
+    .limit(1)
+
+  if ((stillUsed?.length ?? 0) > 0) {
+    return
+  }
+
   const { error } = await supabase.storage
     .from(BUCKET)
     .remove([path])

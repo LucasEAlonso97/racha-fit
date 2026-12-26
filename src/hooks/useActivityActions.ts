@@ -394,6 +394,7 @@ export function useActivityActions({
     photo: PhotoChange = {
       kind: 'keep',
     },
+    extraGroupIds: string[] = [],
   ) => {
     if (!activeGroup) {
       return false
@@ -485,11 +486,83 @@ export function useActivityActions({
       celebrate()
     }
 
+    /*
+     * También en otros grupos (solo hoy: un
+     * día pasado gastaría un comodín por
+     * grupo). Es una copia por grupo; la
+     * foto se comparte.
+     */
+    if (
+      dateKey === todayKey &&
+      extraGroupIds.length > 0
+    ) {
+      void copyToOtherGroups(
+        dateKey,
+        activity,
+        photoUrl,
+        extraGroupIds,
+      )
+    }
+
     if (dateKey < todayKey) {
       await refreshWildcards()
     }
 
     return true
+  }
+
+  const copyToOtherGroups = async (
+    dateKey: string,
+    activity: Activity,
+    photoUrl: string | null,
+    groupIds: string[],
+  ) => {
+    const results = await Promise.all(
+      groupIds.map((groupId) =>
+        supabase.from('activities').insert({
+          user_id: currentUserId,
+          group_id: groupId,
+          activity_date: dateKey,
+          ...sportPayload(activity),
+          duration: activity.duration,
+          ...moodPayload(activity),
+          ...(photoUrl
+            ? {
+                photo_url: photoUrl,
+              }
+            : {}),
+        }),
+      ),
+    )
+
+    const failed = results.filter(
+      (result) => result.error,
+    )
+
+    failed.forEach((result) =>
+      console.error(
+        'Error copiando actividad a otro grupo:',
+        result.error,
+      ),
+    )
+
+    const done =
+      results.length - failed.length
+
+    if (failed.length > 0) {
+      showToast(
+        done > 0
+          ? `Se cargó en ${done} de ${results.length} grupos más. Probá cargarla en los otros desde ese grupo.`
+          : 'No se pudo cargar en los otros grupos.',
+      )
+    } else {
+      showToast(
+        done === 1
+          ? 'También se cargó en el otro grupo.'
+          : `También se cargó en ${done} grupos más.`,
+        'success',
+      )
+    }
   }
 
   /*

@@ -680,6 +680,7 @@ function RachaApp({
   const saveActivity = async (
     activity: Activity,
     photo: PhotoChange,
+    extraGroupIds: string[] = [],
   ) => {
     const {
       editingDate,
@@ -697,6 +698,7 @@ function RachaApp({
           editingDate,
           activity,
           photo,
+          extraGroupIds,
         )
 
     if (saved) {
@@ -1103,6 +1105,15 @@ function RachaApp({
         onClose={activityModal.close}
         onSave={saveActivity}
         onDelete={deleteActivity}
+        otherGroups={groups
+          .filter(
+            (group) =>
+              group.id !== activeGroup.id,
+          )
+          .map((group) => ({
+            id: group.id,
+            name: group.name,
+          }))}
       />
 
       {showWhatsNew && (
