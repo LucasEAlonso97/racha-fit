@@ -22,6 +22,14 @@ import StreakDangerBanner from '../components/StreakDangerBanner'
 import InstallBanner from '../components/InstallBanner'
 import ShowMoreButton from '../components/ShowMoreButton'
 import SegmentedTabs from '../components/SegmentedTabs'
+import GroupPetCard from '../components/pets/GroupPetCard'
+import YearlyGoalPrompt from '../components/YearlyGoalPrompt'
+import { usePauses } from '../lib/pauses'
+import {
+  formatPauseDate,
+  getActivePause,
+  PAUSE_EMOJI,
+} from '../lib/pauseRegistry'
 
 import {
   getStreakDanger,
@@ -64,6 +72,8 @@ import type {
 } from '../types'
 
 type Props = {
+  // Ir a Perfil (por ejemplo, a escribir el propósito).
+  onOpenProfile?: () => void
   groupId: string
 
   wildcardBalance: number | null
@@ -117,6 +127,7 @@ type HomeTab =
   | 'news'
 
 function Home({
+  onOpenProfile,
   groupId,
   wildcardBalance,
   activities,
@@ -191,6 +202,14 @@ function Home({
    * sección vive en su pestaña, abierta.
    */
   // Movimientos: cuál está desplegado.
+  // Modo pausa (vacaciones o lesión).
+  const pauses = usePauses()
+  const myPause = getActivePause(
+    pauses,
+    currentUserId,
+    formatDateKey(today),
+  )
+
   const [openFeedKey, setOpenFeedKey] =
     useState<string | null>(null)
 
@@ -607,6 +626,21 @@ streakEligibleFrom:
 
       {homeTab === 'week' && (
       <>
+      {onOpenProfile && (
+        <YearlyGoalPrompt
+          userId={currentUserId}
+          onOpen={onOpenProfile}
+        />
+      )}
+
+      {/* Mascota del grupo */}
+      <GroupPetCard
+        groupId={groupId}
+        activities={activities}
+        users={users}
+        today={today}
+      />
+
       {/* ================================= */}
       {/* META PERSONAL */}
       {/* ================================= */}
@@ -644,7 +678,9 @@ streakEligibleFrom:
 
         <div className="mt-3 flex items-center justify-between gap-3">
           <p className="text-sm font-semibold text-violet-600">
-            {weekActivityCount >=
+            {myPause
+              ? `${PAUSE_EMOJI[myPause.kind]} En pausa hasta el ${formatPauseDate(myPause.ends_on)}: tu racha está a salvo`
+              : weekActivityCount >=
             weeklyGoal
               ? 'Tu parte ya está hecha ✓'
               : weeklyRemaining ===

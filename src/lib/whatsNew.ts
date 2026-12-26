@@ -10,9 +10,19 @@
 
 export const WHATS_NEW = [
   {
-    emoji: '👥',
-    title: 'Cargá en varios grupos',
-    text: 'Al sumar tu actividad de hoy, elegí en qué otros grupos querés que cuente (o en todos).',
+    emoji: '🦭',
+    title: 'Mascota del grupo',
+    text: 'Elegí entre Saturnino, Carpi, Yagua o Pingo. Crece cuando el grupo se mueve y se pone triste si nadie entrena.',
+  },
+  {
+    emoji: '🏖️',
+    title: 'Modo pausa',
+    text: '¿Vacaciones o lesión? Activalo en Perfil › Meta y tu racha no se corta.',
+  },
+  {
+    emoji: '✍️',
+    title: 'Tu propósito 2027',
+    text: 'Escribilo en Perfil. Tu grupo lo ve y te puede alentar 💪.',
   },
 ]
 

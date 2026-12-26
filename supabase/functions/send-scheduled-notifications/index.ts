@@ -8,6 +8,7 @@
  *  1. RECORDATORIO DEL DÍA (horario elegido por cada uno).
  *  2. AVISO DE "TU RACHA ESTÁ EN PELIGRO" (20:30 por defecto): solo si
  *     todavía no cargaste nada hoy.
+ *  (Ni 1 ni 2 si estás en modo pausa.)
  *  3. AVISOS DEL GRUPO: manda lo que la base anotó en push_outbox
  *     (alguien se movió, te reaccionaron, comentaron, te mandaron un
  *     empujoncito, alguien se sumó al grupo). Ver la migración
@@ -74,7 +75,7 @@ type PushSubscriptionRow = {
 type OutboxRow = {
   id: number
   recipient_user_id: string
-  kind: 'group_activity' | 'reaction' | 'comment' | 'nudge' | 'joined'
+  kind: 'group_activity' | 'reaction' | 'comment' | 'nudge' | 'joined' | 'cheer'
   actor_name: string | null
   title: string
   body: string
@@ -320,6 +321,30 @@ async function sendPushes(
 
 /*
  * ========================================
+ * MODO PAUSA
+ * ========================================
+ *
+ * Si la tabla todavía no existe (falta la
+ * migración), se toma como "no está en
+ * pausa".
+ */
+
+async function isPaused(userId: string, date: string) {
+  const { data, error } = await supabase
+    .from('user_pauses')
+    .select('id')
+    .eq('user_id', userId)
+    .lte('starts_on', date)
+    .gte('ends_on', date)
+    .limit(1)
+
+  if (error) return false
+
+  return (data?.length ?? 0) > 0
+}
+
+/*
+ * ========================================
  * RECORDATORIOS PROGRAMADOS
  * ========================================
  */
@@ -343,6 +368,11 @@ async function processUser(preference: NotificationPreference) {
   if (isInsideWindow(local.minutes, secondTime)) slot = 2
 
   if (!slot) {
+    return { sent: 0, skipped: true }
+  }
+
+  // En pausa (vacaciones o lesión): sin recordatorios.
+  if (await isPaused(preference.user_id, local.date)) {
     return { sent: 0, skipped: true }
   }
 

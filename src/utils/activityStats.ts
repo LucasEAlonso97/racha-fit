@@ -9,6 +9,8 @@ import {
   parseDateKey,
 } from './date'
 
+import { isPausedOn } from '../lib/pauseRegistry'
+
 function hasActivity(
   activities: ActivitiesByDate,
   dateKey: string,
@@ -80,7 +82,12 @@ export function getCurrentStreak(
 
   let streak = 0
 
-  while (true) {
+  /*
+   * Los días en pausa (vacaciones o lesión)
+   * no cortan la racha ni suman: se saltean.
+   * Tope de vueltas por las dudas.
+   */
+  for (let guard = 0; guard < 1500; guard++) {
     const key =
       formatDateKey(
         cursor,
@@ -93,6 +100,11 @@ export function getCurrentStreak(
         userId,
       )
     ) {
+      if (isPausedOn(userId, key)) {
+        cursor = addDays(cursor, -1)
+        continue
+      }
+
       break
     }
 

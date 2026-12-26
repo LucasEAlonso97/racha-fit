@@ -12,6 +12,8 @@ import {
   formatDateKey,
 } from './date'
 
+import { isPausedOn } from '../lib/pauseRegistry'
+
 /*
  * Racha en peligro: desde qué hora se avisa.
  */
@@ -30,6 +32,11 @@ export function getStreakDanger(
   }
 
   const todayKey = formatDateKey(now)
+
+  // En pausa: no hay peligro.
+  if (isPausedOn(user.id, todayKey)) {
+    return null
+  }
 
   if (
     (activities[todayKey]?.[user.id] ?? [])

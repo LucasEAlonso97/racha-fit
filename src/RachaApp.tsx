@@ -41,6 +41,7 @@ import ChallengesSection from './components/ChallengesSection'
 import DayDetailModal from './components/DayDetailModal'
 import GroupHeader from './components/GroupHeader'
 import { shouldShowRewards } from './utils/rewards'
+import { loadPauses, usePauses } from './lib/pauses'
 import MegaphoneBanner from './components/MegaphoneBanner'
 import MilestoneCelebration from './components/MilestoneCelebration'
 import SocialPanelsHost from './components/SocialPanelsHost'
@@ -463,6 +464,26 @@ function RachaApp({
   const currentUser = users.find(
     (user) => user.id === currentUserId,
   )
+
+  /*
+   * PAUSAS de la gente del grupo (para la
+   * racha, el ranking y la mascota).
+   * Re-render cuando cambian.
+   */
+  usePauses()
+
+  const memberIdsKey = users
+    .map((user) => user.id)
+    .sort()
+    .join(',')
+
+  useEffect(() => {
+    if (!memberIdsKey) {
+      return
+    }
+
+    void loadPauses(memberIdsKey.split(','))
+  }, [memberIdsKey])
 
   /*
    * USO DIARIO: anota que abriste la app hoy
@@ -904,6 +925,7 @@ function RachaApp({
 
       {view === 'home' && (
         <Home
+          onOpenProfile={() => setView('profile')}
           groupId={activeGroup.id}
           wildcardBalance={wildcardBalance}
           activities={activities}
