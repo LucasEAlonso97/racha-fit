@@ -20,6 +20,7 @@ import {
 
 import {
   Camera,
+  Check,
   Plus,
   LoaderCircle,
   Trash2,
@@ -67,7 +68,18 @@ type Props = {
   onSave: (
     activity: Activity,
     photo: PhotoChange,
+    extraGroupIds: string[],
   ) => void | Promise<void>
+
+  /*
+   * Los otros grupos de la persona: al
+   * cargar la actividad de hoy puede
+   * sumarla también en ellos.
+   */
+  otherGroups?: {
+    id: string
+    name: string
+  }[]
 
   onDelete:
     () => void | Promise<void>
@@ -122,6 +134,7 @@ function ActivityModal({
   onClose,
   onSave,
   onDelete,
+  otherGroups = [],
   lastActivity = null,
   customSports = [],
   favoriteSports = [],
@@ -199,6 +212,33 @@ function ActivityModal({
 
   const [customDuration, setCustomDuration] =
     useState(false)
+
+  /*
+   * Otros grupos donde sumarla (se recuerda
+   * la última elección en este celu).
+   */
+  const [extraGroupIds, setExtraGroupIds] =
+    useState<string[]>(() =>
+      readExtraGroups(otherGroups),
+    )
+
+  const canAddToOtherGroups =
+    !activity?.id &&
+    dateKey === todayKey &&
+    otherGroups.length > 0
+
+  const toggleExtraGroup = (id: string) =>
+    setExtraGroupIds((current) =>
+      current.includes(id)
+        ? current.filter((x) => x !== id)
+        : [...current, id],
+    )
+
+  const allExtraSelected =
+    otherGroups.length > 0 &&
+    otherGroups.every((group) =>
+      extraGroupIds.includes(group.id),
+    )
 
   const [showDetails, setShowDetails] =
     useState(false)
@@ -377,6 +417,12 @@ function ActivityModal({
     if (!open) {
       return
     }
+
+    // Los grupos pueden haber cargado
+    // después de montar el modal.
+    setExtraGroupIds(
+      readExtraGroups(otherGroups),
+    )
 
     /*
      * Al cargar algo nuevo se propone lo de
@@ -561,6 +607,15 @@ function ActivityModal({
               note.trim() || null,
           },
           photo,
+          canAddToOtherGroups
+            ? saveExtraGroups(
+                extraGroupIds.filter((id) =>
+                  otherGroups.some(
+                    (group) => group.id === id,
+                  ),
+                ),
+              )
+            : [],
         )
 
         /*
@@ -1014,6 +1069,74 @@ function ActivityModal({
         </section>
 
         {/* ================================= */}
+        {/* TAMBIÉN EN OTROS GRUPOS */}
+        {/* ================================= */}
+
+        {canAddToOtherGroups && (
+          <section className="mt-5">
+            <p className="mb-2 text-sm font-bold text-zinc-600">
+              También cargar en
+            </p>
+
+            <div className="flex flex-wrap gap-2">
+              {otherGroups.length > 1 && (
+                <button
+                  type="button"
+                  aria-pressed={allExtraSelected}
+                  onClick={() =>
+                    setExtraGroupIds(
+                      allExtraSelected
+                        ? []
+                        : otherGroups.map(
+                            (group) => group.id,
+                          ),
+                    )
+                  }
+                  className={`min-h-11 rounded-full px-4 text-sm font-bold transition active:scale-95 ${
+                    allExtraSelected
+                      ? 'bg-violet-500 text-white'
+                      : 'bg-zinc-100 text-zinc-600'
+                  }`}
+                >
+                  Todos
+                </button>
+              )}
+
+              {otherGroups.map((group) => {
+                const selected =
+                  extraGroupIds.includes(group.id)
+
+                return (
+                  <button
+                    key={group.id}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() =>
+                      toggleExtraGroup(group.id)
+                    }
+                    className={`flex min-h-11 max-w-full items-center gap-1.5 rounded-full px-4 text-sm font-bold transition active:scale-95 ${
+                      selected
+                        ? 'bg-violet-100 text-violet-700 ring-2 ring-violet-400'
+                        : 'bg-zinc-100 text-zinc-600'
+                    }`}
+                  >
+                    {selected && (
+                      <Check
+                        size={15}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="truncate">
+                      {group.name}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* ================================= */}
         {/* DETALLES (OPCIONALES, PLEGADOS) */}
         {/* ================================= */}
 
@@ -1282,6 +1405,50 @@ function ActivityModal({
       </div>
     </div>
   )
+}
+
+/*
+ * ========================================
+ * OTROS GRUPOS: ÚLTIMA ELECCIÓN
+ * ========================================
+ */
+
+const EXTRA_GROUPS_KEY = 'racha-extra-groups'
+
+function readExtraGroups(
+  otherGroups: { id: string }[],
+) {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(EXTRA_GROUPS_KEY) ??
+        '[]',
+    )
+
+    return Array.isArray(saved)
+      ? saved.filter(
+          (id): id is string =>
+            typeof id === 'string' &&
+            otherGroups.some(
+              (group) => group.id === id,
+            ),
+        )
+      : []
+  } catch {
+    return []
+  }
+}
+
+function saveExtraGroups(ids: string[]) {
+  try {
+    localStorage.setItem(
+      EXTRA_GROUPS_KEY,
+      JSON.stringify(ids),
+    )
+  } catch {
+    // Sin almacenamiento: no pasa nada.
+  }
+
+  return ids
 }
 
 export default ActivityModal

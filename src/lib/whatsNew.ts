@@ -10,9 +10,9 @@
 
 export const WHATS_NEW = [
   {
-    emoji: '🧘',
-    title: 'Menos cosas a la vez',
-    text: 'Números muestra un bloque por vez, los Desafíos van al grano y Movimientos se ve en una línea: tocás para ver más.',
+    emoji: '👥',
+    title: 'Cargá en varios grupos',
+    text: 'Al sumar tu actividad de hoy, elegí en qué otros grupos querés que cuente (o en todos).',
   },
 ]
 

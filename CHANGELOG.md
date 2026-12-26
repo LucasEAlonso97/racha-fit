@@ -2,6 +2,12 @@
 
 Todas las versiones de Racha. La más nueva arriba.
 
+## 3.7.0 — Diciembre 2026
+
+- 👥 **Cargar en varios grupos:** al sumar la actividad de hoy aparece "También cargar en" con tus otros grupos (y "Todos"). Recuerda la última elección. Solo para hoy (un día pasado gastaría un comodín por grupo).
+- La foto se comparte entre los grupos: si borrás la actividad en uno, la foto sigue en los demás.
+- Opcional: `supabase/migrations/20261226120000_aviso_sin_duplicados.sql` para que quien está en varios de esos grupos reciba un solo aviso.
+
 ## 3.6.0 — Diciembre 2026
 
 **Menos estímulo, más claro:**
