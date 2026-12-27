@@ -49,6 +49,7 @@ type ActivityRow = {
   id: string
   user_id: string
   activity_date: string
+  created_at?: string | null
   type: string
   duration: number
   recovered_with_wildcard: boolean
@@ -107,6 +108,7 @@ const ACTIVITY_COLUMNS = `
   id,
   user_id,
   activity_date,
+  created_at,
   type,
   duration,
   recovered_with_wildcard,
@@ -596,6 +598,7 @@ function mapActivityRow(
     type: (customName ||
       row.type) as ActivityType,
     duration: row.duration,
+    created_at: row.created_at ?? undefined,
     recovered_with_wildcard:
       row.recovered_with_wildcard,
     reactions,

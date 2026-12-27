@@ -65,6 +65,8 @@ export type Activity = {
   id?: string
   type: ActivityType
   duration: number
+  // Cuándo se cargó (para Madrugador / Búho).
+  created_at?: string
   reactions?: ActivityReaction[]
   recovered_with_wildcard?: boolean
   photo_url?: string | null

@@ -2,6 +2,18 @@
 
 Todas las versiones de Racha. La más nueva arriba.
 
+## 3.9.0 — Diciembre 2026
+
+Requiere correr `supabase/migrations/20261227180000_mas_logros.sql`.
+
+- 🏅 **29 logros nuevos** (de 36 a 65), cada uno con su regalo según la dificultad:
+  - Deportes: Picadito y Crack del barrio (fútbol), Al agua y Pez (natación), Respirá y Zen total (yoga/pilates), Revés y Match point (pádel/tenis), Puro core y Peso pluma (funcional/calistenia), Guantes puestos (boxeo), Pista abierta (baile), Hasta la cima (escalada).
+  - Variedad: Todoterreno (3 deportes), Explorador (5), Mil caras (8).
+  - Horarios y días: Madrugador (10 antes de las 8), Búho (10 después de las 21), Ni el domingo (10 domingos), Semana completa (7 de 7).
+  - Duración: Maratónico (2 h) y Ultra (3 h).
+  - Con el grupo: Buena onda (25 reacciones dadas), Comentarista (10 comentarios), Inspirador (50 reacciones recibidas), Fotógrafo (10 fotos).
+  - Fechas: Año nuevo, vida nueva (1/1), Navidad activa (25/12), Arranque con todo (12 días en enero).
+
 ## 3.8.0 — Diciembre 2026
 
 Requiere correr `supabase/migrations/20261227120000_mascota_pausa_proposito.sql` y actualizar la función `send-scheduled-notifications`.
