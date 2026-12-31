@@ -31,6 +31,7 @@ import {
   openMemberProfile,
 } from '../lib/socialPanels'
 
+import { useBackToClose } from '../hooks/useBackToClose'
 type Props = {
   dateKey: string | null
   todayKey: string
@@ -83,6 +84,9 @@ function DayDetailModal({
   onAddComment,
   onDeleteComment,
 }: Props) {
+  // "Atrás" del celu cierra esta ventana.
+  useBackToClose(Boolean(dateKey), onClose)
+
   if (!dateKey) {
     return null
   }

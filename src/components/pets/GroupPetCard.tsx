@@ -20,6 +20,7 @@ import {
 } from '../../lib/groupPet'
 
 import { celebrate } from '../../lib/celebrate'
+import { useBackToClose } from '../../hooks/useBackToClose'
 
 import type { ActivitiesByDate, User } from '../../types'
 
@@ -197,7 +198,7 @@ function GroupPetCard({
 
           <p className="mt-1 text-xs text-zinc-500">
             {stage.next
-              ? `Le faltan ${stage.toNext} ${stage.toNext === 1 ? 'día' : 'días'} de movimiento para crecer`
+              ? `Faltan ${stage.toNext} ${stage.toNext === 1 ? 'entrenamiento' : 'entrenamientos'} del grupo para que crezca`
               : '¡Ya es adulto! 💪'}
           </p>
         </div>
@@ -244,6 +245,8 @@ function PetPicker({
   onClose: () => void
   onSaved: (pet: GroupPet) => void
 }) {
+  useBackToClose(true, onClose)
+
   const [species, setSpecies] = useState<PetSpecies>(
     current?.species ?? 'saturnino',
   )

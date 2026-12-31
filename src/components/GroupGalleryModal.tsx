@@ -30,6 +30,7 @@ import type {
   User,
 } from '../types'
 
+import { useBackToClose } from '../hooks/useBackToClose'
 type Props = {
   groupName: string
   activities: ActivitiesByDate
@@ -60,6 +61,9 @@ function GroupGalleryModal({
   currentUserId,
   onClose,
 }: Props) {
+  // "Atrás" del celu cierra esta ventana.
+  useBackToClose(true, onClose)
+
   const months = useMemo(() => {
     const byMonth = new Map<
       string,
@@ -126,8 +130,8 @@ function GroupGalleryModal({
             </p>
 
             <p className="mt-1 text-sm text-zinc-500">
-              Sumá una cuando registres
-              tu próxima actividad.
+              Agregale una foto a tu próxima
+              actividad: aparece acá.
             </p>
           </div>
         ) : (

@@ -2,6 +2,19 @@
 
 Todas las versiones de Racha. La más nueva arriba.
 
+## 3.10.0 — Diciembre 2026
+
+**Pulido de usabilidad (sin funciones nuevas):**
+- Errores claros al cargar: dicen el motivo (comodines, día pasado, grupo) y, si es algo raro, botón "Avisarnos" que manda el detalle por el buzón de sugerencias.
+- Inicio: la tarjeta "Esta semana" ya no repite tu fila (está en "Tu meta") y dice "Nadie llegó a su meta todavía" / "¡Todos llegaron!".
+- Recién llegados: "Ya podés cargar. Tu racha arranca el lunes" (antes parecía que no se podía cargar).
+- Mascota: "Faltan N entrenamientos del grupo para que crezca".
+- Cargar actividad: el botón queda fijo abajo aunque abras los detalles.
+- El botón "atrás" del celu cierra la ventana abierta (carga, perfil, día, galería, etc.) en vez de salir de la app.
+- Pantallas vacías con acción: "Todavía nadie cargó nada · ¿Arrancás vos?" con botón para cargar.
+- Mejor contraste en textos chiquitos (claro y oscuro).
+- Un solo verbo: "cargar" en vez de sumar/registrar.
+
 ## 3.9.0 — Diciembre 2026
 
 Requiere correr `supabase/migrations/20261227180000_mas_logros.sql`.

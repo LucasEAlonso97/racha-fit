@@ -148,6 +148,8 @@ export function sportPayload(
   }
 }
 
+import { submitFeedback } from '../lib/admin'
+
 export function getCreateActivityErrorMessage(
   message: string | undefined,
 ) {
@@ -157,7 +159,7 @@ export function getCreateActivityErrorMessage(
   if (
     errorMessage.includes('no_wildcards')
   ) {
-    return 'No te quedan comodines disponibles.'
+    return 'Ese día ya pasó y no te quedan comodines para recuperarlo.'
   }
 
   if (
@@ -168,14 +170,60 @@ export function getCreateActivityErrorMessage(
       'ultimos 7 dias',
     )
   ) {
-    return 'Solo podés recuperar actividades de los últimos 7 días.'
+    return 'Solo podés recuperar días de la última semana.'
   }
 
   if (errorMessage.includes('futura')) {
-    return 'No se pueden registrar actividades futuras.'
+    return 'No se pueden cargar actividades de días que todavía no llegaron.'
   }
 
-  return 'No pudimos guardar la actividad.'
+  if (
+    errorMessage.includes('row-level security') ||
+    errorMessage.includes('permission denied')
+  ) {
+    return 'No pudimos guardarla en este grupo. Revisá que sigas siendo parte.'
+  }
+
+  return 'No pudimos guardar la actividad. Probá de nuevo en un rato.'
+}
+
+/*
+ * ¿Es un error que no sabemos explicar?
+ * Ahí ofrecemos "Avisarnos", que manda el
+ * detalle técnico por el buzón de
+ * sugerencias.
+ */
+function isUnexpectedError(message: string | undefined) {
+  return getCreateActivityErrorMessage(message).startsWith(
+    'No pudimos guardar la actividad.',
+  )
+}
+
+function reportError(
+  context: string,
+  error: { code?: string; message?: string; details?: string } | null,
+) {
+  const detail = [
+    context,
+    error?.code && `código ${error.code}`,
+    error?.message,
+    error?.details,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+
+  return {
+    label: 'Avisarnos',
+    onClick: () => {
+      void submitFeedback('problem', `[Automático] ${detail}`.slice(0, 1000)).then(
+        (problem) =>
+          showToast(
+            problem ?? '¡Gracias! Ya nos llegó y lo vamos a revisar.',
+            problem ? 'error' : 'success',
+          ),
+      )
+    },
+  }
 }
 
 /*
@@ -456,6 +504,13 @@ export function useActivityActions({
         getCreateActivityErrorMessage(
           error?.message,
         ),
+        'error',
+        isUnexpectedError(error?.message)
+          ? {
+              action: reportError('Cargar actividad', error),
+              durationMs: 9000,
+            }
+          : {},
       )
 
       return false

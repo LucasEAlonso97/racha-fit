@@ -340,9 +340,13 @@ function GroupStreakCard({
           </p>
 
           <h2 className="mt-1 text-xl font-black text-zinc-800">
-            {completedMembers} de{' '}
-            {eligibleMemberProgress.length}{' '}
-            llegaron a su meta
+            {completedMembers === 0
+              ? 'Nadie llegó a su meta todavía'
+              : completedMembers === eligibleMemberProgress.length
+                ? '¡Todos llegaron a su meta!'
+                : `${completedMembers} de ${eligibleMemberProgress.length} ${
+                    completedMembers === 1 ? 'llegó' : 'llegaron'
+                  } a su meta`}
           </h2>
         </div>
 
@@ -381,7 +385,22 @@ function GroupStreakCard({
         {/* ================================= */}
 
         <div className="mt-5 space-y-3">
-          {memberProgress.map(
+          {memberProgress.every(
+            (member) => member.user.id === currentUserId,
+          ) && (
+            <p className="rounded-2xl bg-zinc-50 p-4 text-sm font-semibold text-zinc-600">
+              Por ahora estás solo en el grupo. Invitá a alguien
+              desde Perfil › Cuenta.
+            </p>
+          )}
+
+          {/* Tu fila ya está arriba, en "Tu meta". */}
+          {memberProgress
+            .filter(
+              (member) =>
+                member.user.id !== currentUserId,
+            )
+            .map(
             member => {
               const isMe =
                 member.user.id ===
@@ -558,7 +577,7 @@ function GroupStreakCard({
                           }`}
                         >
                           {!member.eligibleThisWeek
-                            ? 'Se suma a la racha el lunes'
+                            ? 'Ya puede cargar · su racha arranca el lunes'
                             : member.completed
                               ? 'Meta cumplida'
                               : member.remaining ===

@@ -26,6 +26,7 @@ import {
   showToast,
 } from '../lib/feedback'
 
+import { useBackToClose } from '../hooks/useBackToClose'
 type Props = {
   onClose: () => void
 }
@@ -62,6 +63,9 @@ const KINDS: {
 function FeedbackModal({
   onClose,
 }: Props) {
+  // "Atrás" del celu cierra esta ventana.
+  useBackToClose(true, onClose)
+
   const sheetRef =
     useSwipeToClose(onClose)
 

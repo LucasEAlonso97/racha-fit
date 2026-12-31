@@ -122,7 +122,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: 'first-activity',
     title: 'Primera actividad',
-    description: 'Registraste tu primer movimiento.',
+    description: 'Cargaste tu primera actividad.',
     metric: 'activities',
     goal: 1,
     icon: Dumbbell,
@@ -149,7 +149,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: 'ten-activities',
     title: 'Diez y contando',
-    description: 'Registraste 10 actividades.',
+    description: 'Cargaste 10 actividades.',
     metric: 'activities',
     goal: 10,
     icon: Medal,
@@ -176,7 +176,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: 'twenty-five-activities',
     title: 'No aflojás',
-    description: 'Registraste 25 actividades.',
+    description: 'Cargaste 25 actividades.',
     metric: 'activities',
     goal: 25,
     icon: Dumbbell,
@@ -212,7 +212,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: 'fifty-activities',
     title: 'Imparable',
-    description: 'Registraste 50 actividades.',
+    description: 'Cargaste 50 actividades.',
     metric: 'activities',
     goal: 50,
     icon: Medal,
@@ -230,7 +230,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: 'seventy-five-activities',
     title: 'Modo constante',
-    description: 'Registraste 75 actividades.',
+    description: 'Cargaste 75 actividades.',
     metric: 'activities',
     goal: 75,
     icon: Award,
@@ -248,7 +248,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: 'two-hundred-activities',
     title: 'Máquina',
-    description: 'Registraste 200 actividades.',
+    description: 'Cargaste 200 actividades.',
     metric: 'activities',
     goal: 200,
     icon: Crown,
@@ -374,7 +374,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: 'ten-gym',
     title: 'Modo gym',
-    description: 'Registraste 10 sesiones de Gym.',
+    description: 'Cargaste 10 sesiones de Gym.',
     metric: 'gym',
     goal: 10,
     icon: Dumbbell,
@@ -383,7 +383,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: 'twenty-five-gym',
     title: 'Fierros',
-    description: 'Registraste 25 sesiones de Gym.',
+    description: 'Cargaste 25 sesiones de Gym.',
     metric: 'gym',
     goal: 25,
     icon: Dumbbell,
@@ -392,7 +392,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: 'ten-walks',
     title: 'Paso a paso',
-    description: 'Registraste 10 caminatas.',
+    description: 'Cargaste 10 caminatas.',
     metric: 'walks',
     goal: 10,
     icon: Footprints,
@@ -401,7 +401,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: 'twenty-five-walks',
     title: 'Caminante',
-    description: 'Registraste 25 caminatas.',
+    description: 'Cargaste 25 caminatas.',
     metric: 'walks',
     goal: 25,
     icon: Footprints,
@@ -410,7 +410,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: 'ten-runs',
     title: 'A correr',
-    description: 'Registraste 10 salidas a correr.',
+    description: 'Cargaste 10 salidas a correr.',
     metric: 'runs',
     goal: 10,
     icon: Zap,
@@ -419,7 +419,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: 'twenty-five-runs',
     title: 'Corredor constante',
-    description: 'Registraste 25 salidas a correr.',
+    description: 'Cargaste 25 salidas a correr.',
     metric: 'runs',
     goal: 25,
     icon: Zap,
@@ -428,7 +428,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: 'ten-rides',
     title: 'Sobre ruedas',
-    description: 'Registraste 10 actividades en bicicleta.',
+    description: 'Cargaste 10 actividades en bicicleta.',
     metric: 'rides',
     goal: 10,
     icon: Bike,
@@ -437,7 +437,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: 'twenty-five-rides',
     title: 'A puro pedal',
-    description: 'Registraste 25 actividades en bicicleta.',
+    description: 'Cargaste 25 actividades en bicicleta.',
     metric: 'rides',
     goal: 25,
     icon: Bike,

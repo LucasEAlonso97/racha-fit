@@ -197,7 +197,7 @@ html.dark {
   --color-zinc-100: #302937;
   --color-zinc-200: #3b3443;
   --color-zinc-300: #554d5e;
-  --color-zinc-400: #8a8293;
+  --color-zinc-400: #9a92a3;
   --color-zinc-500: #aaa2b3;
   --color-zinc-600: #c3bccb;
   --color-zinc-700: #d8d2de;
@@ -315,3 +315,30 @@ html.dark .text-indigo-600 { color: var(--color-indigo-400); }
 html.dark .text-indigo-700, html.dark .text-indigo-800 { color: var(--color-indigo-300); }
 html.dark .text-lime-600 { color: var(--color-lime-400); }
 html.dark .text-lime-700, html.dark .text-lime-800 { color: var(--color-lime-300); }
+
+/*
+ * ========================================
+ * CONTRASTE
+ * ========================================
+ *
+ * Los grises y lilas más claros se usaban
+ * para textos chiquitos y se leían poco
+ * sobre blanco. En modo claro se oscurecen
+ * un tono (en oscuro ya se ajustan arriba).
+ */
+html:not(.dark) .text-zinc-400 {
+  color: var(--color-zinc-500);
+}
+
+html:not(.dark) .text-violet-400 {
+  color: var(--color-violet-600);
+}
+
+html:not(.dark) .text-pink-400 {
+  color: var(--color-pink-600);
+}
+
+html:not(.dark) .text-orange-400 {
+  color: var(--color-orange-600);
+}
+

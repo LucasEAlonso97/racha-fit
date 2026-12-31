@@ -48,6 +48,7 @@ import type {
   Mood,
 } from '../types'
 
+import { useBackToClose } from '../hooks/useBackToClose'
 const MAX_PHOTO_MB = 15
 
 type Props = {
@@ -139,6 +140,9 @@ function ActivityModal({
   customSports = [],
   favoriteSports = [],
 }: Props) {
+  // "Atrás" del celu cierra esta ventana.
+  useBackToClose(open, onClose)
+
   const sheetRef =
     useSwipeToClose(onClose)
 
@@ -722,8 +726,8 @@ function ActivityModal({
                 : usesWildcard
                   ? '🃏 Recuperar día'
                   : isPastDay
-                    ? 'Agregar actividad'
-                    : 'Sumar actividad'}
+                    ? 'Cargar actividad'
+                    : 'Cargar actividad'}
             </p>
 
             <h2 className="text-2xl font-black text-zinc-800">
@@ -1274,7 +1278,7 @@ function ActivityModal({
               }`}
             >
               <Camera size={18} />
-              Sumar una foto
+              Agregar una foto
 
               <input
                 type="file"
@@ -1328,6 +1332,11 @@ function ActivityModal({
         {/* GUARDAR */}
         {/* ================================= */}
 
+        {/*
+          * Fijo abajo: siempre a la vista aunque
+          * abras los detalles (nota, foto...).
+          */}
+        <div className="sticky -bottom-[calc(1.5rem+env(safe-area-inset-bottom))] z-10 -mx-5 mt-4 bg-white px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-3">
         <button
           type="button"
           onClick={() =>
@@ -1338,7 +1347,7 @@ function ActivityModal({
             deleting ||
             duration <= 0
           }
-          className={`mt-6 flex w-full items-center justify-center gap-2 rounded-2xl py-4 font-bold text-white transition active:scale-[0.98] disabled:opacity-50 ${
+          className={`flex w-full items-center justify-center gap-2 rounded-2xl py-4 font-bold text-white transition active:scale-[0.98] disabled:opacity-50 ${
             usesWildcard
               ? 'bg-amber-500 shadow-lg shadow-amber-100'
               : 'bg-violet-500 shadow-lg shadow-violet-200'
@@ -1358,11 +1367,12 @@ function ActivityModal({
           ) : usesWildcard ? (
             '🃏 Usar comodín y guardar'
           ) : isPastDay ? (
-            'Agregar actividad'
+            'Cargar actividad'
           ) : (
-            'Sumar actividad'
+            'Cargar actividad'
           )}
         </button>
+        </div>
 
         {/* ================================= */}
         {/* ELIMINAR */}
