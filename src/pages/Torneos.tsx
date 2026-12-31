@@ -116,20 +116,18 @@ type TournamentHistoryItem = {
  * ========================================
  */
 
-function formatDate(
-  date: string | null,
-) {
-  if (!date) {
-    return ''
+
+/*
+ * "2026-12-30" -> "30/12"
+ */
+function shortDate(dateKey: string | null) {
+  if (!dateKey) {
+    return '—'
   }
 
-  const [
-    year,
-    month,
-    day,
-  ] = date.split('-')
+  const [, month, day] = dateKey.slice(0, 10).split('-')
 
-  return `${day}/${month}/${year}`
+  return `${day}/${month}`
 }
 
 const SHORT_MONTHS = [
@@ -1953,81 +1951,39 @@ function Torneos({
         </header>
         )}
 
-        <section className="relative overflow-hidden rounded-[30px] bg-gradient-to-br from-violet-500 via-fuchsia-500 to-orange-400 shadow-lg shadow-fuchsia-200">
-          <div className="p-6">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-xs font-bold tracking-[0.16em] text-white/80">
-                  DESAFÍO REVELADO
-                </p>
-
-                <div className="mt-3 text-5xl">
-                  {
-                    tournament
-                      .challenge
-                      .emoji
-                  }
-                </div>
+        <section className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-violet-500 via-fuchsia-500 to-orange-400 shadow-sm">
+          <div className="p-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/20 text-3xl">
+                {tournament.challenge.emoji}
               </div>
 
-              <div className="rounded-full bg-white/20 px-3 py-2 text-xs font-bold text-white">
-                {tournament.mode ===
-                'two_vs_two'
-                  ? '2 VS 2'
-                  : 'TODOS VS TODOS'}
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] font-bold tracking-wider text-white/80">
+                  {tournament.mode === 'two_vs_two'
+                    ? 'DESAFÍO · 2 VS 2'
+                    : 'DESAFÍO · TODOS VS TODOS'}
+                </p>
+
+                <h2 className="truncate text-lg font-black leading-tight text-white">
+                  {tournament.challenge.name}
+                </h2>
+
+                <p className="text-xs font-bold text-white/90">
+                  {shortDate(tournament.starts_on)} → {shortDate(tournament.ends_on)}
+                </p>
               </div>
             </div>
 
-            <h2 className="mt-5 text-2xl font-black text-white">
-              {
-                tournament
-                  .challenge
-                  .name
-              }
-            </h2>
-
-            {tournament.auto_selected && (
-              <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-bold text-white">
-                ⏳ La carta se eligió sola
-                (pasaron 48 h)
-              </p>
-            )}
-
-            <p className="mt-2 text-sm font-semibold leading-relaxed text-white/90">
-              {
-                tournament
-                  .challenge
-                  .description
-              }
+            <p className="mt-3 text-sm font-semibold leading-snug text-white/90">
+              {tournament.challenge.description}
             </p>
 
-            <div className="mt-5 flex items-center justify-between rounded-2xl bg-white/20 px-4 py-3">
-              <div>
-                <p className="text-xs font-bold uppercase text-white/70">
-                  Empieza
-                </p>
-
-                <p className="mt-1 text-xs font-bold text-white">
-                  {formatDate(
-                    tournament.starts_on,
-                  )}
-                </p>
-              </div>
-
-              <div className="h-8 w-px bg-white/20" />
-
-              <div className="text-right">
-                <p className="text-xs font-bold uppercase text-white/70">
-                  Termina
-                </p>
-
-                <p className="mt-1 text-xs font-bold text-white">
-                  {formatDate(
-                    tournament.ends_on,
-                  )}
-                </p>
-              </div>
-            </div>
+            {tournament.auto_selected && (
+              <p className="mt-2 text-xs font-semibold text-white/75">
+                ⏳ La carta se eligió sola (pasaron 48 h)
+              </p>
+            )}
           </div>
         </section>
 
@@ -2219,14 +2175,14 @@ function Torneos({
                       key={
                         participant.user_id
                       }
-                      className={`flex items-center justify-between rounded-2xl px-3 py-3 ${
+                      className={`flex items-center justify-between rounded-2xl px-2.5 py-2 ${
                         isLeader
                           ? 'bg-amber-50'
                           : 'bg-zinc-50'
                       }`}
                     >
                       <div className="flex min-w-0 items-center gap-3">
-                        <div className="w-8 text-center text-lg">
+                        <div className="w-6 text-center text-base">
                           {getPositionLabel(
                             position,
                           )}
@@ -2263,7 +2219,7 @@ function Torneos({
                         </div>
                       </div>
 
-                      <p className="text-lg font-black text-zinc-800">
+                      <p className="text-base font-black text-zinc-800">
                         {
                           participant.score
                         }{' '}
@@ -2287,7 +2243,7 @@ function Torneos({
           onClick={() =>
             setDetailsOpen((open) => !open)
           }
-          className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-white py-3.5 text-sm font-bold text-violet-600 shadow-sm transition active:scale-[0.98]"
+          className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-white py-3 text-sm font-bold text-violet-600 shadow-sm transition active:scale-[0.98]"
         >
           {detailsOpen
             ? 'Ocultar reglas y premio'

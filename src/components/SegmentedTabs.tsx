@@ -91,11 +91,11 @@ function SegmentedTabs<T extends string>({
 
             {(tab.badge ?? 0) > 0 && (
               <span
-                className={`absolute -right-1 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-orange-500 px-1 text-xs font-bold text-white ${
+                className={`absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-orange-500 ${
                   many ? 'ring-2 ring-[#fffaf7]' : ''
                 }`}
               >
-                {tab.badge}
+                <span className="sr-only">{tab.badge} sin ver</span>
               </span>
             )}
           </button>

@@ -32,6 +32,43 @@ const sizes = {
   lg: 'h-14 w-14 text-base',
 }
 
+/*
+ * La foto se muestra recién cuando terminó
+ * de cargar; mientras, un círculo gris (así
+ * el iPhone no la dibuja a medias).
+ */
+function AvatarPhoto({
+  src,
+  name,
+  size,
+  onError,
+}: {
+  src: string
+  name: string
+  size: NonNullable<Props['size']>
+  onError: () => void
+}) {
+  const [loaded, setLoaded] = useState(false)
+
+  return (
+    <span
+      className={`${sizes[size]} relative inline-flex shrink-0 overflow-hidden rounded-full border-2 border-white bg-zinc-200 shadow-sm`}
+    >
+      <img
+        src={src}
+        alt={name}
+        title={name}
+        decoding="async"
+        onLoad={() => setLoaded(true)}
+        onError={onError}
+        className={`h-full w-full object-cover transition-opacity duration-200 ${
+          loaded ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+    </span>
+  )
+}
+
 function AvatarImage({
   user,
   size = 'md',
@@ -50,14 +87,12 @@ function AvatarImage({
     !imageFailed
   ) {
     return (
-      <img
+      <AvatarPhoto
+        key={user.avatar}
         src={user.avatar}
-        alt={user.name}
-        title={user.name}
-        onError={() =>
-          setImageFailed(true)
-        }
-        className={`${sizes[size]} rounded-full border-2 border-white object-cover shadow-sm`}
+        name={user.name}
+        size={size}
+        onError={() => setImageFailed(true)}
       />
     )
   }

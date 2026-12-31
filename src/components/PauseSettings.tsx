@@ -91,7 +91,7 @@ function PauseSettings({ userId }: Props) {
   }
 
   return (
-    <section className="mt-5 rounded-[24px] bg-white p-4 shadow-sm">
+    <section className="my-4 rounded-[24px] bg-white p-4 shadow-sm">
       <h2 className="text-lg font-black text-zinc-800">
         Modo pausa
       </h2>

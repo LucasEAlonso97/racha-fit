@@ -317,9 +317,9 @@ function WeightPanel({
 
         <form
           onSubmit={handleSave}
-          className="mt-4 flex flex-wrap items-end gap-3"
+          className="mt-4 grid grid-cols-2 items-end gap-3"
         >
-          <label className="flex min-w-0 flex-1 flex-col gap-1">
+          <label className="flex min-w-0 flex-col gap-1">
             <span className="text-xs font-bold text-zinc-500">
               Peso (kg)
             </span>
@@ -339,7 +339,7 @@ function WeightPanel({
             />
           </label>
 
-          <label className="flex w-36 flex-col gap-1">
+          <label className="flex min-w-0 flex-col gap-1">
             <span className="text-xs font-bold text-zinc-500">
               Fecha
             </span>
@@ -353,7 +353,7 @@ function WeightPanel({
                     todayKey,
                 )
               }
-              className="h-12 w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3 text-base text-zinc-800 outline-none focus:border-violet-400"
+              className="time-input block h-12 w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3 text-base font-bold text-zinc-800 outline-none focus:border-violet-400"
             />
           </label>
 
@@ -362,7 +362,7 @@ function WeightPanel({
             disabled={
               saving || !value.trim()
             }
-            className="h-12 w-full rounded-2xl bg-violet-500 text-base font-bold text-white transition active:scale-[0.98] disabled:opacity-50"
+            className="col-span-2 h-12 w-full rounded-2xl bg-violet-500 text-base font-bold text-white transition active:scale-[0.98] disabled:opacity-50"
           >
             {saving
               ? 'Guardando…'

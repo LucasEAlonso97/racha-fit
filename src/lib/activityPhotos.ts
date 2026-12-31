@@ -23,15 +23,16 @@ const JPEG_QUALITY = 0.8
  * celu pesan 3-8 MB y para verla en la app
  * alcanza con ~200 KB.
  */
-async function compressImage(
+export async function compressImage(
   file: File,
+  maxSide = MAX_SIDE_PX,
 ): Promise<Blob> {
   const bitmap =
     await createImageBitmap(file)
 
   const scale = Math.min(
     1,
-    MAX_SIDE_PX /
+    maxSide /
       Math.max(
         bitmap.width,
         bitmap.height,
