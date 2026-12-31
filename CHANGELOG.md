@@ -2,6 +2,12 @@
 
 Todas las versiones de Racha. La más nueva arriba.
 
+## 3.12.2 — Diciembre 2026
+
+- Calendario: las dos tarjetas de explicación del final se reemplazan por una línea arriba, bajo el mes ("Tocá un día para ver el detalle"), con una ⓘ que explica que varias actividades en un día cuentan una vez.
+- Peso: la fecha queda centrada en su caja en iPhone.
+- Ranking: "Esta semana" y "Rachas personales" son desplegables (la primera abierta, la segunda cerrada; se recuerda cómo los dejaste). Cerrados muestran un resumen: "Vas 1° de 4" y "Tu récord: 21 días".
+
 ## 3.12.1 — Diciembre 2026
 
 **Arreglos de lo que se veía en el celu:**

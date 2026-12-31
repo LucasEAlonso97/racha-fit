@@ -2,6 +2,7 @@ import {
   useState,
 } from 'react'
 
+import InfoTip from '../components/InfoTip'
 import {
   ArrowLeft,
   ChevronLeft,
@@ -338,6 +339,15 @@ function Calendar({
                 calendarYear
               }
             </h2>
+
+            {/*
+              * La ayuda va arriba, donde se ve
+              * (antes eran dos tarjetas al final).
+              */}
+            <p className="mt-0.5 flex items-center justify-center gap-1 text-xs font-semibold text-zinc-500">
+              Tocá un día para ver el detalle
+              <InfoTip text="Podés cargar varias actividades en un mismo día. El día cuenta una sola vez para la racha." />
+            </p>
 
             {!isCurrentMonth && (
               <button
@@ -694,38 +704,6 @@ function Calendar({
         </div>
       </section>
 
-      {/* ================================= */}
-      {/* INFO */}
-      {/* ================================= */}
-
-      <section className="mt-5 rounded-[25px] bg-violet-100 p-4">
-        <p className="font-bold text-violet-700">
-          👥 Calendario del grupo
-        </p>
-
-        <p className="mt-1 text-sm text-violet-500">
-          Tocá cualquier día
-          para ver todas las
-          actividades del grupo
-        </p>
-      </section>
-
-      {/* ================================= */}
-      {/* ACLARACIÓN MULTIACTIVIDAD */}
-      {/* ================================= */}
-
-      <section className="mt-3 rounded-[25px] bg-orange-50 p-4">
-        <p className="font-bold text-orange-600">
-          🏋️ + 🚶 + 🚲
-        </p>
-
-        <p className="mt-1 text-sm text-orange-500">
-          Podés hacer varias
-          actividades en un mismo
-          día. El día sigue contando
-          una sola vez para la racha.
-        </p>
-      </section>
     </div>
   )
 }

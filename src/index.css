@@ -198,7 +198,21 @@ button:disabled {
 
 .time-input::-webkit-date-and-time-value {
   min-width: 0;
+  margin: 0;
   text-align: center;
+}
+
+/*
+ * En iPhone el texto de la fecha queda
+ * pegado arriba: con el alto de la caja
+ * como alto de línea queda centrado.
+ */
+input.time-input[type='date'],
+input.time-input[type='time'] {
+  display: block;
+  padding-top: 0;
+  padding-bottom: 0;
+  line-height: 2.75rem;
 }
 
 /*
