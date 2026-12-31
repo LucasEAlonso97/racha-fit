@@ -2,6 +2,7 @@ import {
   useState,
 } from 'react'
 
+import { useSwipeTabs } from '../hooks/useSwipeTabs'
 import Achievements from '../components/Achievements'
 import PeriodSummary from '../components/PeriodSummary'
 import PersonalStats from '../components/PersonalStats'
@@ -77,12 +78,14 @@ function Progreso({
       'summary' | 'chart' | 'year' | 'group'
     >('summary')
 
+  const swipe = useSwipeTabs(['calendar', 'achievements', 'stats', 'weight'] as const, tab, onChangeTab)
+
   const [chartToday] = useState(
     () => new Date(),
   )
 
   return (
-    <>
+    <div {...swipe}>
       <div className="mx-auto w-full max-w-md px-5 pt-8">
         <h1 className="mb-4 text-3xl font-black text-zinc-800">
           Tu progreso
@@ -210,7 +213,7 @@ function Progreso({
           )}
         </div>
       )}
-    </>
+    </div>
   )
 }
 

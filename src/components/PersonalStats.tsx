@@ -235,7 +235,7 @@ function PersonalStats({
       {/* ESTADÍSTICAS */}
       {/* ================================= */}
 
-      <section className="mb-5 rounded-[28px] bg-white p-5 shadow-sm">
+      <section className="mb-4 rounded-[24px] bg-white p-4 shadow-sm">
         <div className="grid grid-cols-3 rounded-2xl bg-zinc-100 p-1">
           <button
             type="button"

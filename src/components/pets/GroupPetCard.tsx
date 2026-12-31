@@ -3,7 +3,7 @@ import {
   useState,
 } from 'react'
 
-import { LoaderCircle, X } from 'lucide-react'
+import { LoaderCircle, Pencil, X } from 'lucide-react'
 
 import PetArt, { type PetSpecies } from './PetArt'
 
@@ -109,7 +109,7 @@ function GroupPetCard({
         <button
           type="button"
           onClick={() => setPicking(true)}
-          className="mb-5 flex w-full items-center gap-4 rounded-[28px] bg-white p-4 text-left shadow-sm transition active:scale-[0.99]"
+          className="mb-5 flex w-full items-center gap-4 rounded-[24px] bg-white p-4 text-left shadow-sm transition active:scale-[0.99]"
         >
           <div className="flex -space-x-6" aria-hidden="true">
             {PET_SPECIES.slice(0, 3).map((species) => (
@@ -152,7 +152,7 @@ function GroupPetCard({
   const info = PET_INFO[pet.species]
 
   return (
-    <section className="mb-5 rounded-[28px] bg-white p-4 shadow-sm">
+    <section className="mb-4 rounded-[24px] bg-white p-4 shadow-sm">
       <div className="flex items-center gap-3">
         <button
           type="button"
@@ -164,7 +164,8 @@ function GroupPetCard({
             species={pet.species}
             stage={stage.stage}
             mood={mood}
-            size={112}
+            size={92}
+            fit
             title={`${pet.name}, ${info.what}`}
           />
         </button>
@@ -182,10 +183,11 @@ function GroupPetCard({
 
             <button
               type="button"
+              aria-label="Cambiar mascota"
               onClick={() => setPicking(true)}
-              className="min-h-11 shrink-0 px-1 text-xs font-bold text-violet-600"
+              className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-zinc-400 transition active:bg-zinc-100"
             >
-              Cambiar
+              <Pencil size={16} />
             </button>
           </div>
 

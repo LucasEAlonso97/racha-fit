@@ -10,6 +10,11 @@
 
 export const WHATS_NEW = [
   {
+    emoji: '✨',
+    title: 'Más prolija',
+    text: 'Pantallas más compactas, menos scroll en Perfil y podés deslizar con el dedo para cambiar de pestaña.',
+  },
+  {
     emoji: '⚡',
     title: 'Cargar es más rápido',
     text: 'Elegí Hoy o Ayer sin ir al calendario, repetí lo de la última vez en un toque y buscá deportes.',

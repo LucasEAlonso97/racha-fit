@@ -83,7 +83,7 @@ function GroupWeeklyGoal({
             OBJETIVO DE LA BANDA
           </p>
 
-          <h2 className="mt-1 text-xl font-black text-zinc-800">
+          <h2 className="mt-1 text-lg font-black leading-tight text-zinc-800">
             {completed
               ? 'Objetivo cumplido 🏆'
               : 'Todos sumamos'}

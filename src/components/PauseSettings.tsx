@@ -91,7 +91,7 @@ function PauseSettings({ userId }: Props) {
   }
 
   return (
-    <section className="mt-5 rounded-[28px] bg-white p-5 shadow-sm">
+    <section className="mt-5 rounded-[24px] bg-white p-4 shadow-sm">
       <h2 className="text-lg font-black text-zinc-800">
         Modo pausa
       </h2>
@@ -119,7 +119,7 @@ function PauseSettings({ userId }: Props) {
             type="button"
             onClick={() => void finish()}
             disabled={saving}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-100 py-3 font-bold text-zinc-700 transition active:scale-[0.98] disabled:opacity-50"
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-100 py-3 font-bold text-zinc-600 transition active:scale-[0.98] disabled:opacity-50"
           >
             {saving && (
               <LoaderCircle size={17} className="animate-spin" />

@@ -31,15 +31,15 @@ function ThemePicker() {
   }
 
   return (
-    <div className="mb-5">
-      <p className="mb-2 font-bold text-zinc-800">
+    <div className="flex min-h-14 items-center justify-between gap-3 py-2">
+      <p className="font-bold text-zinc-800">
         Tema
       </p>
 
       <div
         role="radiogroup"
         aria-label="Tema de la app"
-        className="grid grid-cols-3 gap-1 rounded-2xl bg-zinc-100 p-1"
+        className="grid grid-cols-3 gap-0.5 rounded-xl bg-zinc-100 p-0.5"
       >
         {OPTIONS.map((option) => {
           const selected =
@@ -54,7 +54,7 @@ function ThemePicker() {
               onClick={() =>
                 choose(option.id)
               }
-              className={`rounded-xl px-2 py-2.5 text-sm font-bold transition ${
+              className={`min-h-9 rounded-lg px-2.5 text-xs font-bold transition ${
                 selected
                   ? 'bg-white text-violet-600 shadow-sm'
                   : 'text-zinc-500'

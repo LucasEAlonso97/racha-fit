@@ -262,7 +262,7 @@ function Achievements({
    */
 
   return (
-    <section className="mb-5 rounded-[28px] bg-white p-5 shadow-sm">
+    <section className="mb-4 rounded-[24px] bg-white p-4 shadow-sm">
       {/* HEADER */}
 
       <div className="mb-5">
@@ -272,7 +272,7 @@ function Achievements({
               TUS LOGROS
             </p>
 
-            <h2 className="mt-1 text-xl font-black text-zinc-800">
+            <h2 className="mt-1 text-lg font-black leading-tight text-zinc-800">
               Lo que ya conseguiste
             </h2>
 
@@ -505,7 +505,7 @@ function Achievements({
             onClick={() =>
               setShowAllUnlocked(true)
             }
-            className="w-full rounded-2xl bg-violet-50 py-3 text-sm font-bold text-violet-600 transition active:scale-[0.98]"
+            className="w-full rounded-2xl bg-violet-100 py-3 text-sm font-bold text-violet-600 transition active:scale-[0.98]"
           >
             Ver todos los que conseguiste ({unlockedCount})
           </button>
@@ -518,7 +518,7 @@ function Achievements({
             onClick={() =>
               setShowLocked((open) => !open)
             }
-            className="w-full rounded-2xl bg-zinc-50 py-3 text-sm font-bold text-zinc-600 transition active:scale-[0.98]"
+            className="w-full rounded-2xl bg-zinc-100 py-3 text-sm font-bold text-zinc-600 transition active:scale-[0.98]"
           >
             {showLocked
               ? 'Ocultar los que faltan'

@@ -2,6 +2,23 @@
 
 Todas las versiones de Racha. La más nueva arriba.
 
+## 3.12.0 — Diciembre 2026
+
+**Más prolija (sin funciones nuevas):**
+- Inicio: las caras del grupo ya no se pisan; quien llegó a su meta lleva un tilde verde (antes era un anillo que se cortaba).
+- Inicio: "Esta semana" más compacto; "Empujar 👊" es un botoncito al lado de cada persona.
+- Inicio: tu meta se pone verde cuando la cumplís.
+- Mascota: el dibujo se ve más grande y "Cambiar" pasa a un lápiz.
+- Perfil › Cuenta: mucho menos scroll. Grupo en una tarjeta chica (código, "Invitar" con el menú de compartir del celu, "Otro grupo", engranaje para administrar); Tema, Avisos (plegados), sugerencias, novedades y cerrar sesión como renglones.
+- Perfil: la pestaña "Perfil" ahora se llama "Yo", y el lápiz solo aparece ahí.
+- Barra de abajo: un puntito en vez de números.
+- Tarjetas con menos relleno y títulos más chicos y parejos.
+- Botones secundarios con un solo estilo.
+- Deslizar con el dedo cambia de pestaña (Inicio, Grupo, Progreso y Perfil).
+- Arriba de todo (iPhone): fondo sólido detrás de la hora y la batería, sin contenido borroso por debajo.
+- Cargar un día que no es hoy también vibra (Android).
+- Si el celu tiene "Reducir movimiento", no hay animaciones ni festejos animados.
+
 ## 3.11.0 — Diciembre 2026
 
 **Más fácil de usar (sin funciones nuevas):**

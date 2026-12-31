@@ -150,7 +150,7 @@ function WeeklySummary({
           TU SEMANA
         </p>
 
-        <h2 className="mt-1 text-xl font-black text-zinc-800">
+        <h2 className="mt-1 text-lg font-black leading-tight text-zinc-800">
           Así venís 💪
         </h2>
       </div>

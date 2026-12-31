@@ -111,7 +111,7 @@ function YearlyGoalCard({
   }
 
   return (
-    <section className="mt-5 rounded-[28px] bg-white p-5 shadow-sm">
+    <section className="mt-5 rounded-[24px] bg-white p-4 shadow-sm">
       <p className="text-xs font-bold tracking-wider text-violet-600">
         {readOnly
           ? `PROPÓSITO ${year} DE ${(name ?? '').toUpperCase()}`

@@ -65,6 +65,44 @@ body {
     );
 }
 
+/*
+ * Franja de la hora y la batería (iPhone):
+ * fondo sólido, así lo que scrollea no se ve
+ * borroso por debajo.
+ */
+#root {
+  padding-top: env(safe-area-inset-top);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: env(safe-area-inset-top);
+  background: #fff7fb;
+  pointer-events: none;
+}
+
+html.dark body::before {
+  background: var(--racha-bg);
+}
+
+/*
+ * "Reducir movimiento" del celu: sin
+ * animaciones largas ni rebotes.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 button {
   cursor: pointer;
 }

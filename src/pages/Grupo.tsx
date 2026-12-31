@@ -2,6 +2,7 @@ import type {
   ReactNode,
 } from 'react'
 
+import { useSwipeTabs } from '../hooks/useSwipeTabs'
 import RankingPanel from '../components/RankingPanel'
 import SegmentedTabs from '../components/SegmentedTabs'
 
@@ -51,8 +52,10 @@ function Grupo({
   onChangeTab,
   challenges,
 }: Props) {
+  const swipe = useSwipeTabs(['ranking', 'tournament'] as const, tab, onChangeTab)
+
   return (
-    <>
+    <div {...swipe}>
       <div className="mx-auto w-full max-w-md px-5 pt-8">
         <h1 className="mb-4 truncate text-3xl font-black text-zinc-800">
           {group.name}
@@ -103,7 +106,7 @@ function Grupo({
           />
         </div>
       )}
-    </>
+    </div>
   )
 }
 
