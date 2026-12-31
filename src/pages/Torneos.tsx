@@ -559,7 +559,7 @@ function TournamentHistory({
   }
 
   return (
-    <section className="mt-6 rounded-[28px] bg-white p-5 shadow-sm">
+    <section className="mt-6 rounded-[24px] bg-white p-4 shadow-sm">
       <button
         type="button"
         aria-expanded={expanded}
@@ -1602,7 +1602,7 @@ function Torneos({
           />
         )}
 
-        <section className="mt-5 rounded-[28px] bg-white p-5 shadow-sm">
+        <section className="mt-5 rounded-[24px] bg-white p-4 shadow-sm">
           <div className="flex items-center gap-2">
             <Trophy
               size={19}
@@ -2033,7 +2033,7 @@ function Torneos({
 
         {tournament.mode ===
         'two_vs_two' ? (
-          <section className="mt-5 rounded-[28px] bg-white p-5 shadow-sm">
+          <section className="mt-5 rounded-[24px] bg-white p-4 shadow-sm">
             <div className="flex items-center gap-2">
               <Swords
                 size={20}
@@ -2179,7 +2179,7 @@ function Torneos({
             </div>
           </section>
         ) : (
-          <section className="mt-5 rounded-[28px] bg-white p-5 shadow-sm">
+          <section className="mt-5 rounded-[24px] bg-white p-4 shadow-sm">
             <div className="flex items-center gap-2">
               <Users
                 size={20}
@@ -2303,7 +2303,7 @@ function Torneos({
 
         {detailsOpen && (
           <>
-        <section className="mt-5 rounded-[28px] bg-white p-5 shadow-sm">
+        <section className="mt-5 rounded-[24px] bg-white p-4 shadow-sm">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-100 text-xl">
               🎯
@@ -2515,14 +2515,14 @@ function Torneos({
         )}
       </section>
 
-      <section className="rounded-[28px] bg-white p-5 shadow-sm">
+      <section className="rounded-[24px] bg-white p-4 shadow-sm">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-xs font-bold tracking-wider text-zinc-500">
               ELEGÍ UNA CARTA
             </p>
 
-            <h2 className="mt-1 text-xl font-black text-zinc-800">
+            <h2 className="mt-1 text-lg font-black leading-tight text-zinc-800">
               Nadie sabe qué hay
               atrás 👀
             </h2>

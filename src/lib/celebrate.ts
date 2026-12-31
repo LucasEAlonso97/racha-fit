@@ -44,6 +44,13 @@ export function celebrate(
 ) {
   vibrate([25, 50, 45])
 
+  // "Reducir movimiento": solo la vibración.
+  if (
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  ) {
+    return
+  }
+
   burst = {
     id: nextId++,
     emoji,

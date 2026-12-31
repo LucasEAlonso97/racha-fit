@@ -539,6 +539,9 @@ export function useActivityActions({
 
     if (dateKey === todayKey) {
       celebrate()
+    } else {
+      // Otro día: sin festejo, pero que se sienta.
+      tapFeedback()
     }
 
     // Para ofrecer los avisos justo después (NotificationPrompt).

@@ -283,7 +283,7 @@ function YearHeatmap({
     : null
 
   return (
-    <section className="mb-5 rounded-[28px] bg-white p-5 shadow-sm">
+    <section className="mb-4 rounded-[24px] bg-white p-4 shadow-sm">
       <div className="flex items-center justify-between gap-3">
         <div>
           <p className="text-xs font-bold tracking-wider text-violet-500">

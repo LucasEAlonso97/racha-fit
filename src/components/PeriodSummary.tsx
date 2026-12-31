@@ -196,7 +196,7 @@ function PeriodSummary({
     <div className="space-y-5 pb-5">
       {/* SELECTOR DE PERÍODO */}
 
-      <section className="rounded-[28px] bg-white p-4 shadow-sm">
+      <section className="rounded-[24px] bg-white p-4 shadow-sm">
         <div className="grid grid-cols-2 rounded-2xl bg-zinc-100 p-1">
           {(
             [
@@ -328,7 +328,7 @@ function PeriodSummary({
 
       {/* EL GRUPO */}
 
-      <section className="rounded-[28px] bg-white p-5 shadow-sm">
+      <section className="rounded-[24px] bg-white p-4 shadow-sm">
         <h2 className="text-lg font-black text-zinc-800">
           La banda
         </h2>

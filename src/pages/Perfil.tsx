@@ -5,6 +5,7 @@ import {
   useState,
 } from 'react'
 
+import { useSwipeTabs } from '../hooks/useSwipeTabs'
 import {
   Camera,
   Check,
@@ -19,8 +20,9 @@ import {
   Pencil,
   Plus,
   Settings,
+  Share2,
+  ChevronRight,
   Target,
-  Users,
   X,
 } from 'lucide-react'
 
@@ -38,6 +40,7 @@ import PauseSettings from '../components/PauseSettings'
 import YearlyGoalCard from '../components/YearlyGoalCard'
 import { useRememberedState } from '../hooks/useRememberedState'
 import SegmentedTabs from '../components/SegmentedTabs'
+import { buildInviteLink } from '../lib/pendingInvite'
 
 type ProfileTab =
   | 'me'
@@ -68,6 +71,10 @@ import type {
   Profile,
   User,
 } from '../types'
+
+
+// Pestañas por las que se puede deslizar.
+const PROFILE_SWIPE_TABS = ['me', 'goal', 'account'] as const
 
 type Props = {
   whatsNewUnseen: boolean
@@ -419,12 +426,59 @@ function Perfil({
    * ========================================
    */
 
+  const [codeCopied, setCodeCopied] =
+    useState(false)
+
+  const [linkCopied, setLinkCopied] =
+    useState(false)
+
+  /*
+   * Invitar: el menú de compartir del celu
+   * (WhatsApp, etc.) con el link directo.
+   * Si no hay, se copia el link.
+   */
+  const shareInvite =
+    async () => {
+      const link = buildInviteLink(
+        group.invite_code,
+        currentUser.id,
+      )
+
+      try {
+        if (navigator.share) {
+          await navigator.share({
+            title: 'Racha',
+            text: `Sumate a "${group.name}" en Racha 💪`,
+            url: link,
+          })
+
+          return
+        }
+
+        await navigator.clipboard.writeText(link)
+        setLinkCopied(true)
+        window.setTimeout(() => setLinkCopied(false), 1800)
+      } catch (error) {
+        if (
+          error instanceof DOMException &&
+          error.name === 'AbortError'
+        ) {
+          return
+        }
+
+        console.error('No se pudo compartir:', error)
+      }
+    }
+
   const copyInviteCode =
     async () => {
       try {
         await navigator.clipboard.writeText(
           group.invite_code,
         )
+
+        setCodeCopied(true)
+        window.setTimeout(() => setCodeCopied(false), 1800)
       } catch (
         error
       ) {
@@ -725,13 +779,15 @@ function Perfil({
    * Pestaña elegida: cada sección del
    * perfil vive en la suya.
    */
+  const swipe = useSwipeTabs(PROFILE_SWIPE_TABS, profileTab, setProfileTab)
+
   return (
-    <div className="mx-auto w-full max-w-md px-5 pt-8">
+    <div {...swipe} className="mx-auto w-full max-w-md px-5 pt-8">
       {/* ================================= */}
       {/* HEADER */}
       {/* ================================= */}
 
-      <header className="mb-7">
+      <header className="mb-5">
         <div className="flex items-start justify-between">
           <div>
             <h1 className="text-3xl font-black text-zinc-800">
@@ -739,8 +795,9 @@ function Perfil({
             </h1>
           </div>
 
-          {!editing ? (
+          {profileTab !== 'me' ? null : !editing ? (
             <button
+              aria-label="Editar perfil"
               type="button"
               onClick={() =>
                 setEditing(
@@ -757,6 +814,7 @@ function Perfil({
             </button>
           ) : (
             <button
+              aria-label="Cancelar edición"
               type="button"
               onClick={
                 cancelEditing
@@ -776,7 +834,7 @@ function Perfil({
       <div className="mb-5">
         <SegmentedTabs
           tabs={[
-            { id: 'me', label: 'Perfil' },
+            { id: 'me', label: 'Yo' },
             { id: 'goal', label: 'Meta' },
             { id: 'account', label: 'Cuenta' },
           ]}
@@ -865,7 +923,7 @@ function Perfil({
       {/* OBJETIVO SEMANAL */}
       {/* ================================= */}
 
-      <section className="mb-5 overflow-hidden rounded-[28px] bg-white shadow-sm">
+      <section className="mb-4 overflow-hidden rounded-[24px] bg-white shadow-sm">
         <div className="p-5">
           <div className="flex items-start justify-between">
             <div>
@@ -873,7 +931,7 @@ function Perfil({
                 TU OBJETIVO
               </p>
 
-              <h2 className="mt-1 flex items-center gap-1 text-xl font-black text-zinc-800">
+              <h2 className="mt-1 flex items-center gap-1 text-lg font-black leading-tight text-zinc-800">
                 Días por semana
                 <InfoTip
                   text={`Tu meta en ${group.name}. En cada grupo podés tener una distinta.`}
@@ -1023,7 +1081,7 @@ function Perfil({
       {/* COMODINES */}
       {/* ================================= */}
 
-      <section className="mb-5 overflow-hidden rounded-[28px] bg-white shadow-sm">
+      <section className="mb-4 overflow-hidden rounded-[24px] bg-white shadow-sm">
         <div className="bg-gradient-to-br from-amber-50 to-orange-50 p-5">
           <div className="flex items-start gap-4">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-3xl shadow-sm">
@@ -1077,7 +1135,7 @@ function Perfil({
       {/* ================================= */}
 
       {editing && (
-        <section className="mb-5 rounded-[28px] bg-white p-5 shadow-sm">
+        <section className="mb-4 rounded-[24px] bg-white p-4 shadow-sm">
           <p className="text-xs font-bold tracking-wider text-zinc-500">
             ELEGÍ TU DIBU
           </p>
@@ -1277,141 +1335,80 @@ function Perfil({
       {profileTab === 'account' && (
       <>
       {/* ================================= */}
-      {/* GRUPO ACTIVO */}
+      {/* TU GRUPO (compacto) */}
       {/* ================================= */}
 
-      <section className="mb-5 rounded-[28px] bg-white p-5 shadow-sm">
-        <div className="flex items-center justify-between">
-          <p className="text-xs font-bold tracking-wider text-zinc-500">
-            GRUPO ACTIVO
-          </p>
-
-          <span className="rounded-full bg-green-50 px-3 py-1 text-xs font-bold text-green-600">
-            ACTIVO
-          </span>
-        </div>
-
-        <div className="mt-3 flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-100 text-violet-600">
-            <Flame
-              size={
-                25
-              }
-            />
+      <section className="mb-4 rounded-[24px] bg-white p-4 shadow-sm">
+        <div className="flex items-center gap-3">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-violet-100 text-violet-600">
+            <Flame size={22} />
           </div>
 
           <div className="min-w-0 flex-1">
             <h3 className="truncate font-bold text-zinc-800">
-              {
-                group.name
-              }
+              {group.name}
             </h3>
-
-            <div className="mt-1 flex items-center gap-1 text-sm text-zinc-500">
-              <Users
-                size={
-                  14
-                }
-              />
-
-              {
-                memberCount
-              }{' '}
-              {memberCount ===
-              1
-                ? 'integrante'
-                : 'integrantes'}
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-5 rounded-2xl bg-zinc-50 p-4">
-          <p className="text-xs font-bold text-zinc-500">
-            CÓDIGO DE INVITACIÓN
-          </p>
-
-          <div className="mt-2 flex items-center justify-between gap-3">
-            <span className="truncate text-xl font-black tracking-[0.15em] text-zinc-800">
-              {
-                group.invite_code
-              }
-            </span>
 
             <button
               type="button"
-              onClick={
-                copyInviteCode
-              }
-              title="Copiar código"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-600"
+              onClick={() => void copyInviteCode()}
+              aria-label={`Copiar código ${group.invite_code}`}
+              className="mt-0.5 flex max-w-full items-center gap-1 text-left text-xs text-zinc-500"
             >
-              <Copy
-                size={
-                  18
-                }
-              />
+              <span className="shrink-0">
+                {'Código '}
+                <span className="font-bold tracking-wider text-zinc-700">
+                  {group.invite_code}
+                </span>
+              </span>
+              {codeCopied ? (
+                <Check size={12} className="shrink-0 text-green-600" />
+              ) : (
+                <Copy size={12} className="shrink-0" />
+              )}
+              <span className="min-w-0 truncate">
+                {' · '}{memberCount}{' '}
+                {memberCount === 1 ? 'integrante' : 'integrantes'}
+              </span>
             </button>
           </div>
 
-          <p className="mt-2 text-xs text-zinc-500">
-            Compartilo con alguien
-            para sumarlo a este
-            grupo.
-          </p>
+          <button
+            type="button"
+            aria-label="Administrar grupo"
+            onClick={() => setGroupManagementOpen(true)}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-zinc-500 transition active:bg-zinc-100"
+          >
+            <Settings size={19} />
+          </button>
         </div>
 
-        <button
-          type="button"
-          onClick={() =>
-            setGroupModalOpen(
-              true,
-            )
-          }
-          className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-violet-100 py-3.5 font-bold text-violet-600 transition active:scale-[0.98]"
-        >
-          <Plus
-            size={
-              18
-            }
-          />
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => void shareInvite()}
+            className="flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-violet-500 text-sm font-bold text-white transition active:scale-[0.98]"
+          >
+            <Share2 size={16} />
+            {linkCopied ? 'Link copiado' : 'Invitar'}
+          </button>
 
-          Crear o unirme a otro
-          grupo
-        </button>
-
-        <button
-          type="button"
-          onClick={() =>
-            setGroupManagementOpen(
-              true,
-            )
-          }
-          className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-100 py-3.5 font-bold text-zinc-600 transition active:scale-[0.98]"
-        >
-          <Settings
-            size={
-              18
-            }
-          />
-
-          Administrar grupo
-        </button>
+          <button
+            type="button"
+            onClick={() => setGroupModalOpen(true)}
+            className="flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-violet-100 text-sm font-bold text-violet-600 transition active:scale-[0.98]"
+          >
+            <Plus size={16} />
+            Otro grupo
+          </button>
+        </div>
       </section>
 
-      </>
-      )}
-
-      {profileTab === 'account' && (
-      <>
       {/* ================================= */}
-      {/* CUENTA */}
+      {/* CUENTA: renglones */}
       {/* ================================= */}
 
-      <section className="rounded-[28px] bg-white p-5 shadow-sm">
-        <p className="mb-4 text-xs font-bold tracking-wider text-zinc-500">
-          CUENTA
-        </p>
-
+      <section className="rounded-[24px] bg-white px-4 py-1 shadow-sm">
         <ThemePicker />
 
         <NotificationSettings
@@ -1425,24 +1422,24 @@ function Perfil({
           onClick={() =>
             setFeedbackOpen(true)
           }
-          className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-violet-50 py-3.5 font-bold text-violet-600 transition active:scale-[0.98]"
+          className="flex min-h-14 w-full items-center gap-3 border-t border-zinc-100 py-2 text-left font-bold text-zinc-800"
         >
-          <MessageCircleHeart
-            size={18}
-          />
-          Sugerir o reportar algo
+          <MessageCircleHeart size={18} className="shrink-0 text-violet-500" />
+          <span className="flex-1">Sugerir o reportar algo</span>
+          <ChevronRight size={18} className="shrink-0 text-zinc-400" />
         </button>
 
         <button
           type="button"
           onClick={onOpenWhatsNew}
-          className="relative mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-50 py-3.5 font-bold text-zinc-700 transition active:scale-[0.98]"
+          className="flex min-h-14 w-full items-center gap-3 border-t border-zinc-100 py-2 text-left font-bold text-zinc-800"
         >
-          <Sparkles size={18} />
-          Qué hay de nuevo
+          <Sparkles size={18} className="shrink-0 text-violet-500" />
+          <span className="flex-1">Qué hay de nuevo</span>
           {whatsNewUnseen && (
             <span className="h-2.5 w-2.5 rounded-full bg-orange-500" />
           )}
+          <ChevronRight size={18} className="shrink-0 text-zinc-400" />
         </button>
 
         {isAdmin && (
@@ -1451,33 +1448,26 @@ function Perfil({
             onClick={() =>
               setAdminOpen(true)
             }
-            className="relative mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-900 py-3.5 font-bold text-white transition active:scale-[0.98]"
+            className="flex min-h-14 w-full items-center gap-3 border-t border-zinc-100 py-2 text-left font-bold text-zinc-800"
           >
-            <BarChart3 size={18} />
-            Panel de admin
-
+            <BarChart3 size={18} className="shrink-0 text-violet-500" />
+            <span className="flex-1">Panel de admin</span>
             {adminUnread > 0 && (
-              <span className="absolute right-3 top-1/2 flex h-5 min-w-5 -translate-y-1/2 items-center justify-center rounded-full bg-orange-500 px-1.5 text-xs font-bold">
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-orange-500 px-1.5 text-xs font-bold text-white">
                 {adminUnread}
               </span>
             )}
+            <ChevronRight size={18} className="shrink-0 text-zinc-400" />
           </button>
         )}
 
         <button
           type="button"
-          onClick={
-            onLogout
-          }
-          className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-red-50 py-3.5 font-bold text-red-500 transition active:scale-[0.98]"
+          onClick={onLogout}
+          className="flex min-h-14 w-full items-center gap-3 border-t border-zinc-100 py-2 text-left font-bold text-red-500"
         >
-          <LogOut
-            size={
-              18
-            }
-          />
-
-          Cerrar sesión
+          <LogOut size={18} className="shrink-0" />
+          <span className="flex-1">Cerrar sesión</span>
         </button>
       </section>
 

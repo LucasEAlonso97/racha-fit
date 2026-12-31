@@ -131,7 +131,7 @@ function RankingPanel({
 
   return (
     <>
-          <section className="mb-5 rounded-[28px] bg-white p-5 shadow-sm">
+          <section className="mb-4 rounded-[24px] bg-white p-4 shadow-sm">
             <div className="mb-5 flex items-center gap-2">
               <Trophy
                 size={
@@ -248,7 +248,7 @@ function RankingPanel({
             </div>
           </section>
 
-          <section className="mb-5 rounded-[28px] bg-white p-5 shadow-sm">
+          <section className="mb-4 rounded-[24px] bg-white p-4 shadow-sm">
             <h2 className="text-lg font-black text-zinc-800">
               Rachas personales
             </h2>

@@ -272,7 +272,7 @@ function WeightPanel({
 
   if (entries === null) {
     return (
-      <section className="rounded-[28px] bg-white p-5 text-center shadow-sm">
+      <section className="rounded-[24px] bg-white p-4 text-center shadow-sm">
         <p className="font-bold text-zinc-800">
           Todavía no está disponible
         </p>
@@ -300,7 +300,7 @@ function WeightPanel({
   return (
     <div className="space-y-4">
       {/* CARGAR */}
-      <section className="rounded-[28px] bg-white p-5 shadow-sm">
+      <section className="rounded-[24px] bg-white p-4 shadow-sm">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-lg font-black text-zinc-800">
             Tu peso
@@ -383,7 +383,7 @@ function WeightPanel({
 
       {/* RESUMEN Y GRÁFICO */}
       {latest && (
-        <section className="rounded-[28px] bg-white p-5 shadow-sm">
+        <section className="rounded-[24px] bg-white p-4 shadow-sm">
           <div className="grid grid-cols-3 gap-2">
             <div className="rounded-2xl bg-violet-50 p-3">
               <p className="text-xs font-bold text-zinc-500">
@@ -476,7 +476,7 @@ function WeightPanel({
 
       {/* HISTORIAL */}
       {recent.length > 0 && (
-        <section className="rounded-[28px] bg-white p-5 shadow-sm">
+        <section className="rounded-[24px] bg-white p-4 shadow-sm">
           <button
             type="button"
             aria-expanded={historyOpen}
@@ -539,7 +539,7 @@ function WeightPanel({
               onClick={() =>
                 setShowAll((open) => !open)
               }
-              className="mt-2 w-full rounded-2xl bg-zinc-50 py-2.5 text-sm font-bold text-violet-600"
+              className="mt-2 w-full rounded-2xl bg-zinc-100 py-2.5 text-sm font-bold text-zinc-600"
             >
               {showAll
                 ? 'Ver menos'

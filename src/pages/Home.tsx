@@ -4,6 +4,7 @@ import {
   useState,
 } from 'react'
 
+import { useSwipeTabs } from '../hooks/useSwipeTabs'
 import {
   Bell,
   ChevronDown,
@@ -71,6 +72,10 @@ import type {
   ReactionEmoji,
   User,
 } from '../types'
+
+
+// Pestañas por las que se puede deslizar.
+const HOME_SWIPE_TABS = ['week', 'feed'] as const
 
 type Props = {
   // Editar o borrar una actividad propia.
@@ -233,6 +238,8 @@ function Home({
       'feed',
     ])
 
+  const swipe = useSwipeTabs(HOME_SWIPE_TABS, homeTab, changeHomeTab)
+
   function changeHomeTab(tab: HomeTab) {
     setHomeTab(tab)
     setNotificationsOpen(tab === 'news')
@@ -302,6 +309,9 @@ function Home({
       currentUserId,
       today,
     )
+
+  const goalReached =
+    weekActivityCount >= weeklyGoal
 
   const weeklyProgress =
     Math.min(
@@ -515,12 +525,12 @@ streakEligibleFrom:
    */
 
   return (
-    <div className="mx-auto w-full max-w-md px-5 pt-8">
+    <div {...swipe} className="mx-auto w-full max-w-md px-5 pt-8">
       {/* ================================= */}
       {/* HEADER */}
       {/* ================================= */}
 
-      <header className="mb-7">
+      <header className="mb-5">
         <div className="mb-2 flex items-center justify-between">
           <div>
             <p className="text-sm font-bold capitalize text-violet-500">
@@ -662,14 +672,14 @@ streakEligibleFrom:
       {/* META PERSONAL */}
       {/* ================================= */}
 
-      <section className="mb-5 rounded-[28px] bg-white p-5 shadow-sm">
+      <section className="mb-4 rounded-[24px] bg-white p-4 shadow-sm">
         <div className="mb-3">
           <div>
             <p className="text-xs font-bold tracking-wider text-zinc-500">
               TU META ESTA SEMANA
             </p>
 
-            <h2 className="mt-1 text-xl font-black text-zinc-800">
+            <h2 className="mt-1 text-lg font-black text-zinc-800">
               {
                 weekActivityCount
               }{' '}
@@ -683,9 +693,9 @@ streakEligibleFrom:
 
         </div>
 
-        <div className="h-3 overflow-hidden rounded-full bg-violet-100">
+        <div className={`h-3 overflow-hidden rounded-full ${goalReached ? 'bg-green-100' : 'bg-violet-100'}`}>
           <div
-            className="h-full rounded-full bg-violet-500 transition-all duration-500"
+            className={`h-full rounded-full transition-all duration-500 ${goalReached ? 'bg-green-500' : 'bg-violet-500'}`}
             style={{
               width:
                 `${weeklyProgress}%`,
@@ -694,7 +704,7 @@ streakEligibleFrom:
         </div>
 
         <div className="mt-3 flex items-center justify-between gap-3">
-          <p className="text-sm font-semibold text-violet-600">
+          <p className={`text-sm font-semibold ${goalReached && !myPause ? 'text-green-600' : 'text-violet-600'}`}>
             {myPause
               ? `${PAUSE_EMOJI[myPause.kind]} En pausa hasta el ${formatPauseDate(myPause.ends_on)}: tu racha está a salvo`
               : joinedThisWeek
@@ -743,7 +753,7 @@ streakEligibleFrom:
       {/* NOVEDADES */}
       {/* ================================= */}
 
-      <section className="mb-5 overflow-hidden rounded-[28px] bg-white shadow-sm">
+      <section className="mb-4 overflow-hidden rounded-[24px] bg-white shadow-sm">
         <button
           type="button"
           onClick={() =>
@@ -1068,7 +1078,7 @@ streakEligibleFrom:
                     onClick={() =>
                       void onMarkSocialNotificationsRead()
                     }
-                    className="mt-3 w-full rounded-2xl bg-violet-50 py-3 text-sm font-bold text-violet-600 transition active:scale-[0.98]"
+                    className="mt-3 w-full rounded-2xl bg-violet-100 py-3 text-sm font-bold text-violet-600 transition active:scale-[0.98]"
                   >
                     Marcar como
                     vistas
@@ -1103,7 +1113,7 @@ streakEligibleFrom:
       {/* ACTIVIDAD RECIENTE */}
       {/* ================================= */}
 
-      <section className="mb-5 rounded-[28px] bg-white p-5 shadow-sm">
+      <section className="mb-4 rounded-[24px] bg-white p-4 shadow-sm">
         <div className="mb-5 flex items-center justify-between">
           <div>
             <p className="text-xs font-bold tracking-wider text-zinc-500">
@@ -1120,7 +1130,7 @@ streakEligibleFrom:
             onClick={
               openGroupGallery
             }
-            className="flex items-center gap-2 rounded-2xl bg-violet-50 px-3 py-2.5 text-xs font-bold text-violet-600 transition active:scale-95"
+            className="flex items-center gap-2 rounded-2xl bg-violet-100 px-3 py-2.5 text-xs font-bold text-violet-600 transition active:scale-95"
           >
             <Images
               size={

@@ -7,6 +7,7 @@ import {
   Bell,
   BellRing,
   Check,
+  ChevronDown,
   Clock3,
   LoaderCircle,
   Save,
@@ -94,6 +95,8 @@ function NotificationSettings({
    * PUSH
    * ========================================
    */
+
+  const [open, setOpen] = useState(false)
 
   const [
     enabled,
@@ -586,21 +589,16 @@ function NotificationSettings({
     loading
   ) {
     return (
-      <section className="rounded-[24px] bg-white p-5 shadow-sm">
-        <div className="flex items-center gap-3">
-          <LoaderCircle
-            size={
-              20
-            }
-            className="animate-spin text-violet-500"
-          />
+      <div className="flex min-h-14 items-center gap-3 border-t border-zinc-100 py-3">
+        <LoaderCircle
+          size={20}
+          className="animate-spin text-violet-500"
+        />
 
-          <p className="text-sm font-bold text-zinc-500">
-            Verificando
-            notificaciones...
-          </p>
-        </div>
-      </section>
+        <p className="text-sm font-bold text-zinc-500">
+          Verificando avisos...
+        </p>
+      </div>
     )
   }
 
@@ -608,46 +606,69 @@ function NotificationSettings({
    * ========================================
    * UI
    * ========================================
+   *
+   * Plegado: solo el renglón con el estado.
+   * Si no están activados, el botón para
+   * activarlos queda siempre a la vista.
    */
 
   return (
-    <section className="rounded-[24px] bg-white p-5 shadow-sm">
-      {/* HEADER */}
-
-      <div className="flex items-start gap-4">
-        <div
-          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${
+    <div className="border-t border-zinc-100 py-1">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((current) => !current)}
+        className="flex min-h-14 w-full items-center gap-3 py-2 text-left"
+      >
+        <span
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
             enabled
               ? 'bg-violet-100 text-violet-600'
               : 'bg-zinc-100 text-zinc-500'
           }`}
         >
-          {enabled ? (
-            <BellRing
-              size={
-                22
-              }
-            />
+          {enabled ? <BellRing size={18} /> : <Bell size={18} />}
+        </span>
+
+        <span className="min-w-0 flex-1">
+          <span className="block font-bold text-zinc-800">
+            Avisos
+          </span>
+          <span className="block text-xs text-zinc-500">
+            {enabled
+              ? `Activados · recordatorio ${time1}`
+              : 'Desactivados en este celu'}
+          </span>
+        </span>
+
+        <ChevronDown
+          size={18}
+          className={`shrink-0 text-zinc-400 transition ${open ? 'rotate-180' : ''}`}
+        />
+      </button>
+
+      {!enabled && !open && (
+        <button
+          type="button"
+          onClick={handleEnable}
+          disabled={activating || !supported}
+          className="mb-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-violet-500 py-3 font-bold text-white transition active:scale-[0.98] disabled:opacity-50"
+        >
+          {activating ? (
+            <LoaderCircle size={18} className="animate-spin" />
           ) : (
-            <Bell
-              size={
-                22
-              }
-            />
+            <Bell size={18} />
           )}
-        </div>
+          {activating ? 'Activando...' : 'Activar en este celu'}
+        </button>
+      )}
 
-        <div className="min-w-0 flex-1">
-          <p className="font-bold text-zinc-800">
-            Notificaciones
-          </p>
-        </div>
-      </div>
-
+      {open && (
+      <div className="pb-4">
       {/* ESTADO */}
 
       {enabled ? (
-        <div className="mt-4 rounded-2xl bg-emerald-50 px-4 py-3">
+        <div className="mt-1 rounded-2xl bg-emerald-50 px-4 py-3">
           <div className="flex items-center gap-2">
             <Smartphone
               size={
@@ -677,7 +698,7 @@ function NotificationSettings({
             activating ||
             !supported
           }
-          className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-violet-500 py-3.5 font-bold text-white transition active:scale-[0.98] disabled:opacity-50"
+          className="mt-1 flex w-full items-center justify-center gap-2 rounded-2xl bg-violet-500 py-3.5 font-bold text-white transition active:scale-[0.98] disabled:opacity-50"
         >
           {activating ? (
             <>
@@ -834,7 +855,9 @@ function NotificationSettings({
           </p>
         </div>
       )}
-    </section>
+      </div>
+      )}
+    </div>
   )
 }
 

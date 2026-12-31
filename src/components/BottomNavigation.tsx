@@ -105,15 +105,16 @@ function NavTab({
           }
         />
 
-        {badge > 0 && (
-          <span className="absolute -right-2.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-orange-500 px-1 text-xs font-bold leading-none text-white ring-2 ring-white">
-            {badge}
+        {/*
+          * Siempre un puntito, sin número: avisa
+          * que hay algo sin gritar.
+          */}
+        {badge !== 0 && (
+          <span className="absolute -right-1 -top-0.5 h-2.5 w-2.5 rounded-full bg-orange-500 ring-2 ring-white">
+            <span className="sr-only">
+              {badge > 0 ? `${badge} sin ver` : 'Hay novedades'}
+            </span>
           </span>
-        )}
-
-        {/* -1 = puntito sin número (por ejemplo, novedades de la app) */}
-        {badge < 0 && (
-          <span className="absolute -right-1 -top-0.5 h-2.5 w-2.5 rounded-full bg-orange-500 ring-2 ring-white" />
         )}
       </span>
 

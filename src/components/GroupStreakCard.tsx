@@ -325,21 +325,21 @@ function GroupStreakCard({
    */
 
   return (
-    <section className="mb-5 overflow-hidden rounded-[28px] bg-white shadow-sm">
+    <section className="mb-4 overflow-hidden rounded-[24px] bg-white shadow-sm">
       <button
         type="button"
         aria-expanded={expanded}
         onClick={() =>
           setExpanded((current) => !current)
         }
-        className="flex w-full items-center gap-3 p-5 text-left"
+        className="flex w-full items-center gap-3 p-4 text-left"
       >
         <div className="min-w-0 flex-1">
           <p className="text-xs font-bold tracking-wider text-violet-500">
             ESTA SEMANA
           </p>
 
-          <h2 className="mt-1 text-xl font-black text-zinc-800">
+          <h2 className="mt-1 text-lg font-black leading-tight text-zinc-800">
             {completedMembers === 0
               ? 'Nadie llegó a su meta todavía'
               : completedMembers === eligibleMemberProgress.length
@@ -350,26 +350,34 @@ function GroupStreakCard({
           </h2>
         </div>
 
-        <div className="flex shrink-0 -space-x-2">
+        <div className="flex shrink-0 items-center -space-x-1.5 pt-2">
           {memberProgress
             .slice(0, 4)
             .map((member) => (
               <span
                 key={member.user.id}
-                className={`rounded-full ring-2 ${
-                  member.remaining === 0
-                    ? 'ring-green-400'
-                    : 'ring-white'
-                }`}
+                className="relative flex"
               >
                 <UserAvatar
                   user={member.user}
                   size="sm"
                 />
+                {member.remaining === 0 && member.eligibleThisWeek && (
+                  <span
+                    aria-label="Llegó a su meta"
+                    className="absolute -bottom-1 -right-0.5 z-10 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-white bg-green-500 text-white"
+                  >
+                    <Check size={8} strokeWidth={4} />
+                  </span>
+                )}
               </span>
             ))}
+          {memberProgress.length > 4 && (
+            <span className="relative flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-zinc-100 text-[10px] font-bold text-zinc-600">
+              +{memberProgress.length - 4}
+            </span>
+          )}
         </div>
-
         <ChevronDown
           size={20}
           className={`shrink-0 text-zinc-500 transition ${
@@ -379,12 +387,12 @@ function GroupStreakCard({
       </button>
 
       {expanded && (
-        <div className="px-5 pb-5">
+        <div className="px-4 pb-4">
         {/* ================================= */}
         {/* PERSONAS DEL GRUPO */}
         {/* ================================= */}
 
-        <div className="mt-5 space-y-3">
+        <div className="mt-1 space-y-2">
           {memberProgress.every(
             (member) => member.user.id === currentUserId,
           ) && (
@@ -447,7 +455,7 @@ function GroupStreakCard({
                   key={
                     member.user.id
                   }
-                  className={`rounded-[20px] p-3.5 transition ${
+                  className={`rounded-[20px] p-3 transition ${
                     !member.eligibleThisWeek
                       ? 'bg-white/60 ring-1 ring-violet-100'
                       : isLastPending
@@ -591,78 +599,41 @@ function GroupStreakCard({
                             HOY ✓
                           </span>
                         )}
+
+                        {nudgeAvailable && (
+                          <button
+                            type="button"
+                            disabled={alreadySent || sending}
+                            aria-label={`Mandarle un empujón a ${member.user.name}`}
+                            onClick={() =>
+                              void handleNudge(member.user.id)
+                            }
+                            className={`-my-2 flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-bold transition active:scale-95 ${
+                              alreadySent
+                                ? 'text-zinc-500'
+                                : 'bg-violet-100 text-violet-600'
+                            }`}
+                          >
+                            {sending ? (
+                              <LoaderCircle size={13} className="animate-spin" />
+                            ) : alreadySent ? (
+                              <>
+                                <Check size={13} strokeWidth={3} />
+                                Enviado
+                              </>
+                            ) : (
+                              <>
+                                <Send size={13} />
+                                Empujar 👊
+                              </>
+                            )}
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>
 
-                  {/* ================================= */}
-                  {/* EMPUJÓN */}
-                  {/* ================================= */}
-
-                  {nudgeAvailable && (
-                    <button
-                      type="button"
-                      disabled={
-                        alreadySent ||
-                        sending
-                      }
-                      onClick={() =>
-                        void handleNudge(
-                          member.user.id,
-                        )
-                      }
-                      className={`mt-3 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold transition active:scale-[0.98] ${
-                        alreadySent
-                          ? 'bg-zinc-100 text-zinc-500'
-                          : isLastPending
-                            ? 'bg-pink-500 text-white'
-                            : 'bg-violet-100 text-violet-600'
-                      }`}
-                    >
-                      {sending ? (
-                        <>
-                          <LoaderCircle
-                            size={
-                              15
-                            }
-                            className="animate-spin"
-                          />
-
-                          Mandando...
-                        </>
-                      ) : alreadySent ? (
-                        <>
-                          <Check
-                            size={
-                              15
-                            }
-                          />
-
-                          Empujón enviado 👊
-                        </>
-                      ) : isLastPending ? (
-                        <>
-                          <Send
-                            size={
-                              15
-                            }
-                          />
-
-                          Dale, te necesitamos 👊
-                        </>
-                      ) : (
-                        <>
-                          <Send
-                            size={
-                              15
-                            }
-                          />
-
-                          Dale, faltás vos 👊
-                        </>
-                      )}
-                    </button>
-                  )}
+                  
                 </div>
               )
             },

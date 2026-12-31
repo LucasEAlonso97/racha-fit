@@ -39,6 +39,7 @@ type ArtProps = {
   stage: PetStage
   mood: PetMood
   size?: number
+  fit?: boolean
   title?: string
 }
 
@@ -489,13 +490,23 @@ function PetArt({
   mood,
   size = 160,
   title,
+  fit = false,
 }: ArtProps) {
   const Art = SPECIES_ART[species]
   const scale = STAGE_SCALE[stage]
 
+  /*
+   * fit: recorta el aire alrededor para que
+   * una cría no quede chiquita en su caja.
+   */
+  const side = 240 * scale
+  const viewBox = fit
+    ? `${120 - side / 2} ${224 - side} ${side} ${side}`
+    : '0 0 240 240'
+
   return (
     <svg
-      viewBox="0 0 240 240"
+      viewBox={viewBox}
       width={size}
       height={size}
       role="img"

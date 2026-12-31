@@ -776,7 +776,7 @@ const shareInviteLink =
                 disabled={
                   saving
                 }
-                className="flex-1 rounded-2xl bg-zinc-100 py-3 text-sm font-bold text-zinc-500"
+                className="flex-1 rounded-2xl bg-zinc-100 py-3 text-sm font-bold text-zinc-600"
               >
                 Cancelar
               </button>
@@ -1025,7 +1025,7 @@ const shareInviteLink =
             onClick={() =>
               setShowQr(true)
             }
-            className="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-violet-50 py-3 text-sm font-bold text-violet-600 transition active:scale-[0.98]"
+            className="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-violet-100 py-3 text-sm font-bold text-violet-600 transition active:scale-[0.98]"
           >
             <QrCode size={18} />
             Mostrar QR

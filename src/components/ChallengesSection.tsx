@@ -324,7 +324,7 @@ function ChallengeCard({
     <button
       type="button"
       onClick={onOpen}
-      className="block w-full rounded-[28px] bg-white p-4 text-left shadow-sm transition active:scale-[0.99]"
+      className="block w-full rounded-[24px] bg-white p-4 text-left shadow-sm transition active:scale-[0.99]"
     >
       <div className="flex items-start gap-3">
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-500 text-2xl">
