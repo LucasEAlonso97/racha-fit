@@ -311,6 +311,8 @@ html.dark .border-white,
 html.dark .ring-white { border-color: var(--racha-surface); --tw-ring-color: var(--racha-surface); }
 html.dark .to-white { --tw-gradient-to: var(--racha-surface); }
 
+html.dark .ring-\[\#fffaf7\] { --tw-ring-color: var(--racha-bg); }
+
 /* Fondos que eran grises oscuros siguen oscuros. */
 html.dark .bg-zinc-900 { background-color: #3b3345; }
 html.dark .bg-zinc-800 { background-color: #332c3c; }

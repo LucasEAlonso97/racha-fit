@@ -50,7 +50,7 @@ function ConsistencyProgress({
     thisWeek >= goal
 
   return (
-    <div className="border-t border-amber-100 px-5 py-4">
+    <div className="border-t border-amber-100 px-4 py-3">
       <div className="flex items-center justify-between gap-3">
         <p className="text-xs font-bold tracking-wider text-amber-600">
           COMODÍN POR CONSTANCIA

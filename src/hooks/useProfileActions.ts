@@ -3,6 +3,7 @@ import type {
   SetStateAction,
 } from 'react'
 
+import { compressImage } from '../lib/activityPhotos'
 import {
   clearAllCaches,
 } from '../lib/localCache'
@@ -123,15 +124,28 @@ export function useProfileActions({
       const avatarPath =
         `${currentUserId}/avatar`
 
+      /*
+       * Achicada a 400 px: las fotos del celu
+       * pesan varios MB y el iPhone las dibujaba
+       * a medias en las listas.
+       */
+      let avatarBlob: Blob = avatarFile
+
+      try {
+        avatarBlob = await compressImage(avatarFile, 400)
+      } catch (error) {
+        console.warn('No se pudo achicar el avatar:', error)
+      }
+
       const { error: uploadError } =
         await supabase.storage
           .from('avatars')
           .upload(
             avatarPath,
-            avatarFile,
+            avatarBlob,
             {
               upsert: true,
-              contentType: avatarFile.type,
+              contentType: avatarBlob.type || avatarFile.type,
               cacheControl: '3600',
             },
           )

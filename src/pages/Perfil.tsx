@@ -1082,9 +1082,9 @@ function Perfil({
       {/* ================================= */}
 
       <section className="mb-4 overflow-hidden rounded-[24px] bg-white shadow-sm">
-        <div className="bg-gradient-to-br from-amber-50 to-orange-50 p-5">
-          <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-3xl shadow-sm">
+        <div className="bg-gradient-to-br from-amber-50 to-orange-50 p-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-2xl shadow-sm">
               🃏
             </div>
 
@@ -1097,12 +1097,12 @@ function Perfil({
               </p>
 
               <div className="mt-1 flex items-end gap-2">
-                <span className="text-3xl font-black text-zinc-800">
+                <span className="text-2xl font-black leading-none text-zinc-800">
                   {wildcardBalance ??
                     '—'}
                 </span>
 
-                <span className="mb-1 text-sm font-bold text-zinc-500">
+                <span className="text-sm font-bold text-zinc-500">
                   {wildcardBalance ===
                   1
                     ? 'disponible'

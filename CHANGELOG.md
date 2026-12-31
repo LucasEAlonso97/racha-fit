@@ -2,6 +2,16 @@
 
 Todas las versiones de Racha. La más nueva arriba.
 
+## 3.12.1 — Diciembre 2026
+
+**Arreglos de lo que se veía en el celu:**
+- Perfil › Yo: el propósito ya no queda pegado a los comodines; "Editar" pasa a un lápiz y la tarjeta de comodines es más chica.
+- Grupo › Desafíos: la tarjeta del desafío es mucho más compacta (emoji, nombre, fechas y descripción) y la tabla de puntos también.
+- Grupo › Ranking: filas más chicas y "Rachas personales" compacto.
+- Peso: la fecha ya no se sale de la pantalla en iPhone.
+- Fotos de perfil: se achican al subirlas (400 px) y se muestran recién cuando cargaron enteras.
+- Pestaña Logros: un puntito en vez del número.
+
 ## 3.12.0 — Diciembre 2026
 
 **Más prolija (sin funciones nuevas):**

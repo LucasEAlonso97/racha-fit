@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-import { LoaderCircle } from 'lucide-react'
+import { LoaderCircle, Pencil } from 'lucide-react'
 
 import {
   getGoalYear,
@@ -111,12 +111,25 @@ function YearlyGoalCard({
   }
 
   return (
-    <section className="mt-5 rounded-[24px] bg-white p-4 shadow-sm">
-      <p className="text-xs font-bold tracking-wider text-violet-600">
-        {readOnly
-          ? `PROPÓSITO ${year} DE ${(name ?? '').toUpperCase()}`
-          : `TU PROPÓSITO ${year}`}
-      </p>
+    <section className="my-4 rounded-[24px] bg-white p-4 shadow-sm">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs font-bold tracking-wider text-violet-600">
+          {readOnly
+            ? `PROPÓSITO ${year} DE ${(name ?? '').toUpperCase()}`
+            : `TU PROPÓSITO ${year}`}
+        </p>
+
+        {!readOnly && goal && !editing && (
+          <button
+            type="button"
+            aria-label="Editar propósito"
+            onClick={() => setEditing(true)}
+            className="-my-3 -mr-2 flex h-11 w-11 items-center justify-center rounded-full text-zinc-400 transition active:bg-zinc-100"
+          >
+            <Pencil size={15} />
+          </button>
+        )}
+      </div>
 
       {editing ? (
         <div className="mt-2">
@@ -152,12 +165,13 @@ function YearlyGoalCard({
       ) : (
         goal && (
           <div className="mt-2">
-            <p className="text-xl font-black leading-snug text-zinc-800">
+            <p className="text-lg font-black leading-snug text-zinc-800">
               “{goal.goal}”
             </p>
 
+            {(readOnly || goal.cheers > 0) && (
             <div className="mt-3 flex items-center justify-between gap-3">
-              {readOnly ? (
+              {readOnly && (
                 <button
                   type="button"
                   aria-pressed={goal.cheeredByMe}
@@ -170,14 +184,6 @@ function YearlyGoalCard({
                 >
                   💪 {goal.cheeredByMe ? 'Lo alentaste' : 'Alentar'}
                 </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setEditing(true)}
-                  className="min-h-11 text-sm font-bold text-violet-600"
-                >
-                  Editar
-                </button>
               )}
 
               {goal.cheers > 0 && (
@@ -187,6 +193,7 @@ function YearlyGoalCard({
                 </span>
               )}
             </div>
+            )}
           </div>
         )
       )}

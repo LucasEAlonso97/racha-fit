@@ -132,10 +132,10 @@ function RankingPanel({
   return (
     <>
           <section className="mb-4 rounded-[24px] bg-white p-4 shadow-sm">
-            <div className="mb-5 flex items-center gap-2">
+            <div className="mb-3 flex items-center gap-2">
               <Trophy
                 size={
-                  22
+                  20
                 }
                 className="text-yellow-500"
               />
@@ -145,7 +145,7 @@ function RankingPanel({
               </h2>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2">
               {ranking.map(
                 (
                   item,
@@ -165,14 +165,14 @@ function RankingPanel({
                       key={
                         item.user.id
                       }
-                      className={`flex items-center gap-3 rounded-2xl p-3 ${
+                      className={`flex items-center gap-2.5 rounded-2xl px-2.5 py-2 ${
                         item.user.id ===
                         currentUserId
                           ? 'bg-violet-50'
                           : 'bg-zinc-50'
                       }`}
                     >
-                      <div className="w-8 text-center text-xl">
+                      <div className="w-6 text-center text-base">
                         {item.pause
                           ? PAUSE_EMOJI[item.pause.kind]
                           : medals[
@@ -201,7 +201,7 @@ function RankingPanel({
 
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <p className="truncate font-bold text-zinc-800">
+                          <p className="truncate text-sm font-bold text-zinc-800">
                             {item.user.id ===
                             currentUserId
                               ? 'Vos'
@@ -209,7 +209,7 @@ function RankingPanel({
                           </p>
 
                           {completed && !item.pause && (
-                            <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-bold text-green-600">
+                            <span className="rounded-full bg-green-100 px-1.5 py-0.5 text-[10px] font-bold text-green-600">
                               META ✓
                             </span>
                           )}
@@ -219,20 +219,20 @@ function RankingPanel({
                           userId={
                             item.user.id
                           }
-                          className="mt-1"
+                          className="mt-0.5"
                         />
 
-                        <p className="mt-0.5 text-xs text-zinc-500">
+                        <p className="text-xs text-zinc-500">
                           {item.pause
                             ? `${PAUSE_LABEL[item.pause.kind]} hasta el ${formatPauseDate(item.pause.ends_on)}`
-                            : `${item.weekDays}/${goal} días esta semana`}
+                            : `${item.weekDays}/${goal} días`}
                         </p>
                       </div>
 
-                      <div className="flex items-center gap-1 font-bold text-orange-500">
+                      <div className="flex items-center gap-1 text-sm font-bold text-orange-500">
                         <Flame
                           size={
-                            18
+                            16
                           }
                           className="fill-orange-400"
                         />
@@ -253,7 +253,7 @@ function RankingPanel({
               Rachas personales
             </h2>
 
-            <div className="mt-5 space-y-4">
+            <div className="mt-3 space-y-2">
               {ranking.map(
                 (
                   item,
@@ -262,7 +262,7 @@ function RankingPanel({
                     key={
                       item.user.id
                     }
-                    className="flex items-center gap-4"
+                    className="flex items-center gap-3"
                   >
                     <button
                       type="button"
@@ -278,19 +278,19 @@ function RankingPanel({
                         user={
                           item.user
                         }
-                        size="lg"
+                        size="md"
                       />
                     </button>
 
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-bold text-zinc-800">
+                      <p className="truncate text-sm font-bold text-zinc-800">
                         {item.user.id ===
                         currentUserId
                           ? 'Vos'
                           : item.user.name}
                       </p>
 
-                      <p className="mt-1 text-sm text-zinc-500">
+                      <p className="text-xs text-zinc-500">
                         Récord:{' '}
                         {
                           item.bestStreak
@@ -302,10 +302,10 @@ function RankingPanel({
                       </p>
                     </div>
 
-                    <div className="rounded-2xl bg-orange-50 px-3 py-2 text-center">
-                      <p className="text-xl">
+                    <div className="flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-1">
+                      <span className="text-sm">
                         🔥
-                      </p>
+                      </span>
 
                       <p className="text-xs font-bold text-orange-500">
                         {
