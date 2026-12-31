@@ -1,6 +1,7 @@
 import {
   Flame,
   Trophy,
+  ChevronDown,
 } from 'lucide-react'
 
 import {
@@ -15,6 +16,7 @@ import type {
 } from '../types'
 
 import Nickname from './Nickname'
+import { useRememberedState } from '../hooks/useRememberedState'
 import UserAvatar from './UserAvatar'
 
 import {
@@ -129,10 +131,28 @@ function RankingPanel({
     '🥉',
   ]
 
+  /*
+   * Desplegables (para no tener que scrollear).
+   * Se recuerda cómo los dejaste.
+   */
+  const [weekOpen, setWeekOpen] =
+    useRememberedState('rank-week', 'open', ['open', 'closed'])
+  const [streaksOpen, setStreaksOpen] =
+    useRememberedState('rank-streaks', 'closed', ['open', 'closed'])
+
+  const myPosition =
+    ranking.findIndex((item) => item.user.id === currentUserId) + 1
+  const me = ranking.find((item) => item.user.id === currentUserId)
+
   return (
     <>
           <section className="mb-4 rounded-[24px] bg-white p-4 shadow-sm">
-            <div className="mb-3 flex items-center gap-2">
+            <button
+              type="button"
+              aria-expanded={weekOpen === 'open'}
+              onClick={() => setWeekOpen(weekOpen === 'open' ? 'closed' : 'open')}
+              className="flex min-h-11 w-full items-center gap-2 text-left"
+            >
               <Trophy
                 size={
                   20
@@ -140,12 +160,24 @@ function RankingPanel({
                 className="text-yellow-500"
               />
 
-              <h2 className="text-lg font-black text-zinc-800">
+              <h2 className="flex-1 text-lg font-black text-zinc-800">
                 Esta semana
               </h2>
-            </div>
 
-            <div className="space-y-2">
+              {weekOpen === 'closed' && myPosition > 0 && (
+                <span className="text-xs font-bold text-zinc-500">
+                  Vas {myPosition}° de {ranking.length}
+                </span>
+              )}
+
+              <ChevronDown
+                size={18}
+                className={`shrink-0 text-zinc-400 transition ${weekOpen === 'open' ? 'rotate-180' : ''}`}
+              />
+            </button>
+
+            {weekOpen === 'open' && (
+            <div className="mt-2 space-y-2">
               {ranking.map(
                 (
                   item,
@@ -246,14 +278,34 @@ function RankingPanel({
                 },
               )}
             </div>
+            )}
           </section>
 
           <section className="mb-4 rounded-[24px] bg-white p-4 shadow-sm">
-            <h2 className="text-lg font-black text-zinc-800">
-              Rachas personales
-            </h2>
+            <button
+              type="button"
+              aria-expanded={streaksOpen === 'open'}
+              onClick={() => setStreaksOpen(streaksOpen === 'open' ? 'closed' : 'open')}
+              className="flex min-h-11 w-full items-center gap-2 text-left"
+            >
+              <h2 className="flex-1 text-lg font-black text-zinc-800">
+                Rachas personales
+              </h2>
 
-            <div className="mt-3 space-y-2">
+              {streaksOpen === 'closed' && me && (
+                <span className="text-xs font-bold text-zinc-500">
+                  Tu récord: {me.bestStreak} {me.bestStreak === 1 ? 'día' : 'días'}
+                </span>
+              )}
+
+              <ChevronDown
+                size={18}
+                className={`shrink-0 text-zinc-400 transition ${streaksOpen === 'open' ? 'rotate-180' : ''}`}
+              />
+            </button>
+
+            {streaksOpen === 'open' && (
+            <div className="mt-2 space-y-2">
               {ranking.map(
                 (
                   item,
@@ -321,6 +373,7 @@ function RankingPanel({
                 ),
               )}
             </div>
+            )}
           </section>
     </>
   )
