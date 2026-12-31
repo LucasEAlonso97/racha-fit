@@ -10,9 +10,9 @@
 
 export const WHATS_NEW = [
   {
-    emoji: '🏅',
-    title: '29 logros nuevos',
-    text: 'Fútbol, natación, yoga, pádel y más; Madrugador, Búho, Semana completa, Maratónico, y especiales como Año nuevo, vida nueva.',
+    emoji: '⚡',
+    title: 'Cargar es más rápido',
+    text: 'Elegí Hoy o Ayer sin ir al calendario, repetí lo de la última vez en un toque y buscá deportes.',
   },
 ]
 

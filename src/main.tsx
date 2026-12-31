@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
 import './index.css'
+import { registerVisitDay } from './lib/installPrompt'
 import {
   applyTheme,
   watchSystemTheme,
@@ -40,6 +41,7 @@ if (sentryDsn) {
 }
 
 applyTheme()
+registerVisitDay()
 watchSystemTheme()
 
 createRoot(

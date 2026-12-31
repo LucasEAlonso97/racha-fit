@@ -23,6 +23,7 @@ import InstallBanner from '../components/InstallBanner'
 import ShowMoreButton from '../components/ShowMoreButton'
 import SegmentedTabs from '../components/SegmentedTabs'
 import GroupPetCard from '../components/pets/GroupPetCard'
+import { useRememberedState } from '../hooks/useRememberedState'
 import YearlyGoalPrompt from '../components/YearlyGoalPrompt'
 import { usePauses } from '../lib/pauses'
 import {
@@ -72,6 +73,8 @@ import type {
 } from '../types'
 
 type Props = {
+  // Editar o borrar una actividad propia.
+  onEditActivity?: (dateKey: string, activityId: string) => void
   // Ir a Perfil (por ejemplo, a escribir el propósito).
   onOpenProfile?: () => void
   groupId: string
@@ -127,6 +130,7 @@ type HomeTab =
   | 'news'
 
 function Home({
+  onEditActivity,
   onOpenProfile,
   groupId,
   wildcardBalance,
@@ -223,7 +227,11 @@ function Home({
     useState<string | null>(null)
 
   const [homeTab, setHomeTab] =
-    useState<HomeTab>('week')
+    // Novedades (la campanita) no se recuerda.
+    useRememberedState<HomeTab>('home', 'week', [
+      'week',
+      'feed',
+    ])
 
   function changeHomeTab(tab: HomeTab) {
     setHomeTab(tab)
@@ -1294,6 +1302,25 @@ streakEligibleFrom:
                           </div>
                         )}
 
+                        <div className="mt-2 flex flex-wrap gap-2">
+                        {isMe &&
+                          activity.id &&
+                          !activity.pending &&
+                          onEditActivity && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                onEditActivity(
+                                  dateKey,
+                                  activity.id!,
+                                )
+                              }
+                              className="rounded-xl bg-white px-3 py-2 text-xs font-bold text-zinc-700 shadow-sm"
+                            >
+                              Editar o borrar
+                            </button>
+                          )}
+
                         <button
                           type="button"
                           onClick={() =>
@@ -1301,7 +1328,7 @@ streakEligibleFrom:
                               dateKey,
                             )
                           }
-                          className="mt-2 rounded-xl bg-white px-3 py-2 text-xs font-bold text-violet-600 shadow-sm"
+                          className="rounded-xl bg-white px-3 py-2 text-xs font-bold text-violet-600 shadow-sm"
                         >
                           {(activity.comments?.length ?? 0) > 0
                             ? `Ver ${activity.comments!.length} ${
@@ -1311,6 +1338,7 @@ streakEligibleFrom:
                               }`
                             : 'Comentar'}
                         </button>
+                        </div>
                       </div>
                     )}
                   </article>

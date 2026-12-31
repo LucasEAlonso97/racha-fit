@@ -171,3 +171,46 @@ export function dismissInstall() {
     // Sin storage: no pasa nada.
   }
 }
+
+/*
+ * ========================================
+ * ¿YA ES MOMENTO DE OFRECER INSTALAR?
+ * ========================================
+ *
+ * Recién desde el segundo día distinto que
+ * se abre la app: el primer día ya hay
+ * bastante para entender.
+ */
+
+const VISIT_DAYS_KEY = 'racha-visit-days'
+
+export function registerVisitDay() {
+  try {
+    const today = new Date().toISOString().slice(0, 10)
+    const days: string[] = JSON.parse(
+      localStorage.getItem(VISIT_DAYS_KEY) ?? '[]',
+    )
+
+    if (!days.includes(today)) {
+      localStorage.setItem(
+        VISIT_DAYS_KEY,
+        JSON.stringify([...days, today].slice(-10)),
+      )
+    }
+  } catch {
+    // Sin almacenamiento: no pasa nada.
+  }
+}
+
+export function isInstallMoment() {
+  try {
+    const days: string[] = JSON.parse(
+      localStorage.getItem(VISIT_DAYS_KEY) ?? '[]',
+    )
+
+    return days.length >= 2
+  } catch {
+    return true
+  }
+}
+
