@@ -36,6 +36,7 @@ import { formatDateKey } from '../utils/date'
 import ThemePicker from '../components/ThemePicker'
 import PauseSettings from '../components/PauseSettings'
 import YearlyGoalCard from '../components/YearlyGoalCard'
+import { useRememberedState } from '../hooks/useRememberedState'
 import SegmentedTabs from '../components/SegmentedTabs'
 
 type ProfileTab =
@@ -182,7 +183,11 @@ function Perfil({
   )
 
   const [profileTab, setProfileTab] =
-    useState<ProfileTab>('me')
+    useRememberedState<ProfileTab>('profile', 'me', [
+      'me',
+      'goal',
+      'account',
+    ])
 
   const [adminOpen, setAdminOpen] =
     useState(false)

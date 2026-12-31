@@ -41,6 +41,8 @@ import ChallengesSection from './components/ChallengesSection'
 import DayDetailModal from './components/DayDetailModal'
 import GroupHeader from './components/GroupHeader'
 import { shouldShowRewards } from './utils/rewards'
+import NotificationPrompt from './components/NotificationPrompt'
+import { useRememberedState } from './hooks/useRememberedState'
 import { loadPauses, usePauses } from './lib/pauses'
 import MegaphoneBanner from './components/MegaphoneBanner'
 import MilestoneCelebration from './components/MilestoneCelebration'
@@ -283,11 +285,20 @@ function RachaApp({
    * Pestaña elegida dentro de Grupo y de
    * Progreso.
    */
+  // Se recuerdan: al volver, te deja donde estabas.
   const [groupTab, setGroupTab] =
-    useState<GroupTab>('ranking')
+    useRememberedState<GroupTab>('group', 'ranking', [
+      'ranking',
+      'tournament',
+    ])
 
   const [progressTab, setProgressTab] =
-    useState<ProgressTab>('calendar')
+    useRememberedState<ProgressTab>('progress', 'calendar', [
+      'calendar',
+      'achievements',
+      'stats',
+      'weight',
+    ])
 
   /*
    * REGALOS DE LOGROS
@@ -926,6 +937,9 @@ function RachaApp({
       {view === 'home' && (
         <Home
           onOpenProfile={() => setView('profile')}
+          onEditActivity={(dateKey, activityId) =>
+            openActivityModal(dateKey, activityId)
+          }
           groupId={activeGroup.id}
           wildcardBalance={wildcardBalance}
           activities={activities}
@@ -1122,6 +1136,7 @@ function RachaApp({
         lastActivity={
           activityModal.lastActivity
         }
+        onChangeDate={activityModal.changeDate}
         customSports={customSports}
         favoriteSports={favoriteSports}
         onClose={activityModal.close}
@@ -1137,6 +1152,10 @@ function RachaApp({
             name: group.name,
           }))}
       />
+
+      {currentUserId && (
+        <NotificationPrompt userId={currentUserId} />
+      )}
 
       {showWhatsNew && (
         <WhatsNewModal

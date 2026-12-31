@@ -541,6 +541,9 @@ export function useActivityActions({
       celebrate()
     }
 
+    // Para ofrecer los avisos justo después (NotificationPrompt).
+    window.dispatchEvent(new Event('racha:activity-saved'))
+
     /*
      * También en otros grupos (solo hoy: un
      * día pasado gastaría un comodín por

@@ -205,7 +205,17 @@ function App() {
         setLoading(false)
       }
 
-      if (!navigator.onLine) {
+      /*
+       * Abrir más rápido: si el token
+       * guardado todavía vale un rato, se
+       * entra al toque con eso (Supabase lo
+       * sigue renovando por detrás).
+       */
+      const stillValid =
+        (stored.expires_at ?? 0) * 1000 >
+        Date.now() + 60_000
+
+      if (!navigator.onLine || stillValid) {
         enterWithStored()
       } else {
         fallbackTimer = window.setTimeout(

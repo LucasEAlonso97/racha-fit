@@ -2,6 +2,18 @@
 
 Todas las versiones de Racha. La más nueva arriba.
 
+## 3.11.0 — Diciembre 2026
+
+**Más fácil de usar (sin funciones nuevas):**
+- Cargar: "Hoy · Ayer" arriba (sin ir al calendario; si ayer gasta comodín, lo avisa ahí).
+- Cargar: "Lo mismo que la última vez" guarda en un toque.
+- Cargar: buscador en "Más deportes".
+- Movimientos: en tus actividades, "Editar o borrar" directo.
+- Avisos: se ofrecen justo después de cargar tu actividad (una sola vez), en vez de esconderlos en Perfil.
+- Instalar la app: se ofrece recién desde el segundo día que entrás.
+- La app recuerda en qué pestaña estabas (Inicio, Grupo, Progreso y Perfil).
+- Abre más rápido: si la sesión guardada sigue vigente, entra al toque y la renueva por detrás.
+
 ## 3.10.0 — Diciembre 2026
 
 **Pulido de usabilidad (sin funciones nuevas):**

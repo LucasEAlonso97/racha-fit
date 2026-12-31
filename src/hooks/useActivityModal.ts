@@ -55,6 +55,13 @@ export function useActivityModal({
     setIsOpen(true)
   }
 
+  // Hoy / Ayer dentro del modal.
+  const changeDate = (dateKey: string) => {
+    if (!editingActivityId) {
+      setEditingDate(dateKey)
+    }
+  }
+
   const close = () => {
     setIsOpen(false)
     setEditingActivityId(null)
@@ -110,5 +117,6 @@ export function useActivityModal({
     usesWildcard,
     open,
     close,
+    changeDate,
   }
 }

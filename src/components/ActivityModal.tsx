@@ -92,6 +92,12 @@ type Props = {
   lastActivity?: Activity | null
 
   /*
+   * Cambiar entre hoy y ayer sin ir al
+   * calendario (solo al cargar algo nuevo).
+   */
+  onChangeDate?: (dateKey: string) => void
+
+  /*
    * Deportes propios de la persona (más
    * recientes primero).
    */
@@ -137,6 +143,7 @@ function ActivityModal({
   onDelete,
   otherGroups = [],
   lastActivity = null,
+  onChangeDate,
   customSports = [],
   favoriteSports = [],
 }: Props) {
@@ -211,6 +218,10 @@ function ActivityModal({
    * 6 deportes, atajos de duración y
    * guardar. El resto se abre si se pide.
    */
+  // Buscador de "Más deportes".
+  const [sportQuery, setSportQuery] =
+    useState('')
+
   const [showAllSports, setShowAllSports] =
     useState(false)
 
@@ -394,6 +405,31 @@ function ActivityModal({
       (option): option is (typeof sportOptions)[number] =>
         Boolean(option),
     )
+
+  const yesterdayKey = (() => {
+    const [y, m, d] = todayKey.split('-').map(Number)
+    const date = new Date(y, m - 1, d - 1)
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+  })()
+
+  const canPickDay =
+    Boolean(onChangeDate) &&
+    !activity?.id &&
+    (dateKey === todayKey || dateKey === yesterdayKey)
+
+  const normalize = (value: string) =>
+    value
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+
+  const visibleSports = showAllSports
+    ? sportOptions.filter((option) =>
+        normalize(String(option.name)).includes(
+          normalize(sportQuery.trim()),
+        ),
+      )
+    : quickSports
 
   const isPastDay =
     dateKey <
@@ -765,6 +801,71 @@ function ActivityModal({
         </div>
 
         {/* ================================= */}
+        {/* HOY / AYER */}
+        {/* ================================= */}
+
+        {canPickDay && (
+          <div
+            role="radiogroup"
+            aria-label="Día"
+            className="mb-4 grid grid-cols-2 gap-1 rounded-2xl bg-zinc-100 p-1"
+          >
+            {[
+              { key: todayKey, label: 'Hoy' },
+              { key: yesterdayKey, label: 'Ayer' },
+            ].map((option) => (
+              <button
+                key={option.key}
+                type="button"
+                role="radio"
+                aria-checked={dateKey === option.key}
+                onClick={() => onChangeDate?.(option.key)}
+                disabled={saving}
+                className={`rounded-xl py-2.5 text-sm font-bold transition ${
+                  dateKey === option.key
+                    ? 'bg-white text-violet-600 shadow-sm'
+                    : 'text-zinc-500'
+                }`}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* ================================= */}
+        {/* LO MISMO QUE LA ÚLTIMA VEZ */}
+        {/* ================================= */}
+
+        {!activity?.id &&
+          lastActivity &&
+          !usesWildcard && (
+            <button
+              type="button"
+              onClick={() =>
+                void handleSave(
+                  lastActivity.type,
+                  lastActivity.duration,
+                )
+              }
+              disabled={saving || deleting}
+              className="mb-5 flex w-full items-center gap-3 rounded-2xl bg-violet-50 px-4 py-3 text-left transition active:scale-[0.98] disabled:opacity-50"
+            >
+              <span className="text-2xl" aria-hidden="true">
+                {getActivityEmoji(lastActivity.type)}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-black text-violet-700">
+                  Lo mismo que la última vez
+                </span>
+                <span className="block truncate text-xs font-semibold text-zinc-600">
+                  {lastActivity.type} · {lastActivity.duration} min · se guarda directo
+                </span>
+              </span>
+            </button>
+          )}
+
+        {/* ================================= */}
         {/* COMODÍN */}
         {/* ================================= */}
 
@@ -784,11 +885,29 @@ function ActivityModal({
         {/* ================================= */}
 
         <section>
+          {showAllSports && (
+            <label className="mb-3 block">
+              <span className="sr-only">Buscar deporte</span>
+              <input
+                type="search"
+                value={sportQuery}
+                onChange={(event) =>
+                  setSportQuery(event.target.value)
+                }
+                placeholder="Buscar deporte…"
+                className="h-12 w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 text-base text-zinc-800 outline-none focus:border-violet-400"
+              />
+            </label>
+          )}
+
+          {showAllSports && visibleSports.length === 0 && (
+            <p className="mb-2 text-center text-sm text-zinc-500">
+              No está en la lista. Elegí "Otra" y escribilo.
+            </p>
+          )}
+
           <div className="grid grid-cols-3 gap-2">
-            {(showAllSports
-              ? sportOptions
-              : quickSports
-            ).map((option) => {
+            {visibleSports.map((option) => {
               const selected =
                 selectedType ===
                 option.name
@@ -832,11 +951,12 @@ function ActivityModal({
 
           <button
             type="button"
-            onClick={() =>
+            onClick={() => {
               setShowAllSports(
                 (current) => !current,
               )
-            }
+              setSportQuery('')
+            }}
             className="mt-2 w-full rounded-xl py-2 text-sm font-semibold text-violet-600"
           >
             {showAllSports

@@ -20,6 +20,7 @@ import {
   canPromptInstall,
   dismissInstall,
   isIos,
+  isInstallMoment,
   isRunningInstalled,
   promptInstall,
   subscribeInstall,
@@ -66,6 +67,7 @@ function InstallBanner() {
   if (
     hidden ||
     installedNow ||
+    !isInstallMoment() ||
     (!canPrompt && !ios)
   ) {
     return null
