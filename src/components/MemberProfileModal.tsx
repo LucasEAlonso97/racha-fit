@@ -49,6 +49,7 @@ import type {
 
 import YearlyGoalCard from './YearlyGoalCard'
 
+import { useBackToClose } from '../hooks/useBackToClose'
 type Props = {
   groupId: string
   user: User
@@ -86,6 +87,9 @@ function MemberProfileModal({
   today,
   onClose,
 }: Props) {
+  // "Atrás" del celu cierra esta ventana.
+  useBackToClose(true, onClose)
+
   const sheetRef =
     useSwipeToClose(onClose)
 

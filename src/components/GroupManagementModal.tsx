@@ -42,6 +42,7 @@ import type {
 
 import UserAvatar from './UserAvatar'
 
+import { useBackToClose } from '../hooks/useBackToClose'
 type Props = {
   open: boolean
   group: Group
@@ -73,6 +74,9 @@ function GroupManagementModal({
   onLeftGroup,
   onMemberRemoved,
 }: Props) {
+  // "Atrás" del celu cierra esta ventana.
+  useBackToClose(open, onClose)
+
   const sheetRef =
     useSwipeToClose(onClose)
 

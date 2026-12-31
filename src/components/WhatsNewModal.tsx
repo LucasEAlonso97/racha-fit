@@ -5,6 +5,7 @@ import {
   WHATS_NEW,
 } from '../lib/whatsNew'
 
+import { useBackToClose } from '../hooks/useBackToClose'
 /*
  * ========================================
  * NOVEDADES DE LA VERSIÓN
@@ -20,6 +21,9 @@ type Props = {
 function WhatsNewModal({
   onClose,
 }: Props) {
+  // "Atrás" del celu cierra esta ventana.
+  useBackToClose(true, onClose)
+
   const sheetRef =
     useSwipeToClose(onClose)
 

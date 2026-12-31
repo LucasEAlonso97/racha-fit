@@ -202,6 +202,15 @@ function Home({
    * sección vive en su pestaña, abierta.
    */
   // Movimientos: cuál está desplegado.
+  // Recién llegado: su racha arranca el lunes.
+  const myEligibleFrom = users.find(
+    (user) => user.id === currentUserId,
+  )?.streakEligibleFrom
+  const joinedThisWeek = Boolean(
+    myEligibleFrom &&
+      myEligibleFrom > formatDateKey(today),
+  )
+
   // Modo pausa (vacaciones o lesión).
   const pauses = usePauses()
   const myPause = getActivePause(
@@ -680,6 +689,8 @@ streakEligibleFrom:
           <p className="text-sm font-semibold text-violet-600">
             {myPause
               ? `${PAUSE_EMOJI[myPause.kind]} En pausa hasta el ${formatPauseDate(myPause.ends_on)}: tu racha está a salvo`
+              : joinedThisWeek
+              ? 'Ya podés cargar. Tu racha arranca el lunes'
               : weekActivityCount >=
             weeklyGoal
               ? 'Tu parte ya está hecha ✓'
@@ -1332,11 +1343,21 @@ streakEligibleFrom:
           </div>
         ) : (
           <div className="rounded-2xl bg-zinc-50 px-4 py-6 text-center">
-            <p className="font-bold text-zinc-600">
-              Todavía está
-              tranquilo por acá
+            <p className="font-bold text-zinc-700">
+              Todavía nadie cargó nada
             </p>
 
+            <p className="mt-1 text-sm text-zinc-500">
+              ¿Arrancás vos?
+            </p>
+
+            <button
+              type="button"
+              onClick={() => onAddActivity()}
+              className="mt-3 rounded-2xl bg-violet-500 px-5 py-3 text-sm font-bold text-white transition active:scale-[0.98]"
+            >
+              Cargar actividad
+            </button>
           </div>
         )}
       </section>

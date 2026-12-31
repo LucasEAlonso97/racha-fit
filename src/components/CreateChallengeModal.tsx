@@ -26,6 +26,7 @@ import {
   monthNames,
 } from '../utils/date'
 
+import { useBackToClose } from '../hooks/useBackToClose'
 type Props = {
   today: Date
   onClose: () => void
@@ -58,6 +59,9 @@ function CreateChallengeModal({
   onClose,
   onCreate,
 }: Props) {
+  // "Atrás" del celu cierra esta ventana.
+  useBackToClose(true, onClose)
+
   const sheetRef =
     useSwipeToClose(onClose)
 

@@ -16,6 +16,7 @@ import {
   useSwipeToClose,
 } from '../hooks/useSwipeToClose'
 
+import { useBackToClose } from '../hooks/useBackToClose'
 type Props = {
   link: string
   groupName: string
@@ -42,6 +43,9 @@ function InviteQrModal({
   inviteCode,
   onClose,
 }: Props) {
+  // "Atrás" del celu cierra esta ventana.
+  useBackToClose(true, onClose)
+
   const sheetRef =
     useSwipeToClose(onClose)
 

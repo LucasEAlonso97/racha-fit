@@ -22,6 +22,7 @@ import type {
   Group,
 } from '../types'
 
+import { useBackToClose } from '../hooks/useBackToClose'
 type Mode =
   | 'create'
   | 'join'
@@ -43,6 +44,9 @@ function AddGroupModal({
   onClose,
   onReady,
 }: Props) {
+  // "Atrás" del celu cierra esta ventana.
+  useBackToClose(open, onClose)
+
   const [
     mode,
     setMode,
