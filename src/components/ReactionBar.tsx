@@ -69,7 +69,7 @@ function ReactionBar({
     }
 
   return (
-    <div className="mt-3 flex flex-wrap gap-2">
+    <div className="mt-3 flex flex-wrap gap-1.5">
       {reactionOptions.map(
         (emoji) => {
           const count =
@@ -101,7 +101,7 @@ function ReactionBar({
                   loadingEmoji,
                 )
               }
-              className={`flex min-w-[45px] items-center justify-center gap-1 rounded-full border px-2.5 py-1.5 text-sm font-bold transition active:scale-95 disabled:opacity-60 ${
+              className={`flex h-8 min-w-[38px] items-center justify-center gap-1 rounded-full border px-2 text-[13px] font-bold transition active:scale-95 disabled:opacity-60 ${
                 selected
                   ? 'border-violet-400 bg-violet-100 text-violet-700'
                   : 'border-zinc-100 bg-white text-zinc-500'

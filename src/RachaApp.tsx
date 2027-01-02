@@ -327,16 +327,64 @@ function RachaApp({
     )
 
   /*
-   * Al entrar a Progreso con regalos para
-   * reclamar, se abre directo en Logros.
+   * Puntito de regalos: solo si se puede
+   * reclamar algo (los comodines topean en 6)
+   * y hay regalos que todavía no viste. Al
+   * entrar a Logros se apaga hasta que
+   * aparezca uno nuevo.
+   */
+  const seenKey = `racha-claimable-seen-${currentUserId}`
+
+  const [seenClaimable, setSeenClaimable] =
+    useState(() => {
+      try {
+        return Number(localStorage.getItem(seenKey) ?? 0) || 0
+      } catch {
+        return 0
+      }
+    })
+
+  const canClaimMore = (wildcardBalance ?? 0) < 6
+
+  const claimBadge =
+    canClaimMore && claimableAchievements > seenClaimable
+      ? claimableAchievements
+      : 0
+
+  const markClaimableSeen = () => {
+    setSeenClaimable(claimableAchievements)
+
+    try {
+      localStorage.setItem(seenKey, String(claimableAchievements))
+    } catch {
+      // Sin almacenamiento: no pasa nada.
+    }
+  }
+
+  const changeProgressTab = (tab: ProgressTab) => {
+    if (tab === 'achievements') {
+      markClaimableSeen()
+    }
+
+    setProgressTab(tab)
+  }
+
+  /*
+   * Al entrar a Progreso con regalos nuevos
+   * para reclamar, se abre directo en Logros.
    */
   const changeView = (next: View) => {
     if (
       next === 'progress' &&
       view !== 'progress' &&
-      claimableAchievements > 0
+      claimBadge > 0
     ) {
-      setProgressTab('achievements')
+      changeProgressTab('achievements')
+    } else if (
+      next === 'progress' &&
+      progressTab === 'achievements'
+    ) {
+      markClaimableSeen()
     }
 
     setView(next)
@@ -1016,7 +1064,7 @@ function RachaApp({
               currentUser={currentUser}
               today={today}
               tab={progressTab}
-              onChangeTab={setProgressTab}
+              onChangeTab={changeProgressTab}
               onSelectDate={setSelectedDate}
               giftsEnabled={
                 achievementClaims.available
@@ -1025,7 +1073,7 @@ function RachaApp({
                 achievementClaims.claimed
               }
               claimableCount={
-                claimableAchievements
+                claimBadge
               }
               onClaimAchievement={
                 claimAchievement
@@ -1085,7 +1133,7 @@ function RachaApp({
         view={view}
         onChangeView={changeView}
         badges={{
-          progress: claimableAchievements,
+          progress: claimBadge,
           profile: whatsNewUnseen ? -1 : 0,
         }}
         onAddActivity={() =>

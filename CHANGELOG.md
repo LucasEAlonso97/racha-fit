@@ -4,7 +4,12 @@ Todas las versiones de Racha. La más nueva arriba.
 
 ## 3.12.3 — Enero 2027
 
-- Arreglo: desde el detalle de un día (calendario), "Agregar otra actividad" y el lápiz de editar abrían la carga y se cerraba sola al instante.
+- Arreglo: desde el detalle de un día (calendario), "Agregar otra actividad" y el lápiz de editar abrían la carga y se cerraba sola al instante. El mismo arreglo cubre pasar del perfil de alguien a la galería.
+- Detalle del día: quienes no se movieron van en un solo renglón con sus caritas (antes una tarjeta grande por persona). Reacciones más chicas.
+- Calendario: como mucho 2 lugares por día (una cara + "+N"), sin coronas, para que no se pisen.
+- Logros: el puntito solo aparece si podés reclamar algo (los comodines topean en 6) y se apaga al entrar a Logros hasta que haya un regalo nuevo.
+- Barra de abajo: menos espacio vacío debajo en iPhone.
+- Arriba: "TU RACHA · grupo" pasa a un renglón finito (🔥 Team Fitness).
 
 ## 3.12.2 — Diciembre 2026
 

@@ -148,8 +148,8 @@ function BottomNavigation({
   )
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-zinc-100 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
-      <div className="mx-auto grid max-w-md grid-cols-5 items-center px-2 py-1.5">
+    <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-zinc-100 bg-white/95 pb-[max(0.25rem,calc(env(safe-area-inset-bottom)-1rem))] backdrop-blur">
+      <div className="mx-auto grid max-w-md grid-cols-5 items-center px-2 pt-1.5 pb-0.5">
         {LEFT.map(renderTab)}
 
         <div className="flex justify-center">

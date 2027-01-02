@@ -581,43 +581,30 @@ function Calendar({
                   {/* AVATARES */}
                   {/* ================================= */}
 
-                  <div className="mt-1 flex min-h-8 justify-center">
-                    <div className="flex -space-x-3">
+                  {/*
+                    * Hasta 2 caras (sin corona) y el resto
+                    * como número, así no se pisan.
+                    */}
+                  <div className="mt-1 flex min-h-7 items-center justify-center">
+                    <div className="flex -space-x-2">
                       {activeUsers
-                        .slice(
-                          0,
-                          3,
-                        )
-                        .map(
-                          (
-                            user,
-                          ) => (
-                            <UserAvatar
-                              key={
-                                user.id
-                              }
-                              user={
-                                user
-                              }
-                              size="sm"
-                            />
-                          ),
-                        )}
+                        .slice(0, activeUsers.length > 2 ? 1 : 2)
+                        .map((user) => (
+                          <UserAvatar
+                            key={user.id}
+                            user={user}
+                            size="sm"
+                            plain
+                          />
+                        ))}
+
+                      {activeUsers.length > 2 && (
+                        <span className="relative flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-violet-100 text-[10px] font-black text-violet-600">
+                          +{activeUsers.length - 1}
+                        </span>
+                      )}
                     </div>
                   </div>
-
-                  {/* ================================= */}
-                  {/* MÁS USUARIOS */}
-                  {/* ================================= */}
-
-                  {activeUsers.length >
-                    3 && (
-                    <span className="mt-0.5 text-xs font-bold text-violet-400">
-                      +
-                      {activeUsers.length -
-                        3}
-                    </span>
-                  )}
 
                   {/* ================================= */}
                   {/* VARIAS ACTIVIDADES */}
