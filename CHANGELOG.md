@@ -2,6 +2,10 @@
 
 Todas las versiones de Racha. La más nueva arriba.
 
+## 3.12.3 — Enero 2027
+
+- Arreglo: desde el detalle de un día (calendario), "Agregar otra actividad" y el lápiz de editar abrían la carga y se cerraba sola al instante.
+
 ## 3.12.2 — Diciembre 2026
 
 - Calendario: las dos tarjetas de explicación del final se reemplazan por una línea arriba, bajo el mes ("Tocá un día para ver el detalle"), con una ⓘ que explica que varias actividades en un día cuentan una vez.
