@@ -14,6 +14,8 @@ import type {
 type Props = {
   user: User
   size?: 'sm' | 'md' | 'lg'
+  // Sin corona (lugares chicos como el calendario).
+  plain?: boolean
 }
 
 /*
@@ -110,7 +112,7 @@ function AvatarImage({
 function UserAvatar(props: Props) {
   const { crowned } = useGroupPerks()
 
-  if (!crowned.has(props.user.id)) {
+  if (props.plain || !crowned.has(props.user.id)) {
     return <AvatarImage {...props} />
   }
 

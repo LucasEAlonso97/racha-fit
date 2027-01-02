@@ -51,24 +51,21 @@ function GroupSwitcher({
         onClick={() =>
           setOpen(true)
         }
-        className="min-w-0 text-left"
+        aria-label={`Tu racha: ${activeGroup.name}${groups.length > 1 ? '. Cambiar de grupo' : ''}`}
+        className="flex min-h-9 min-w-0 items-center gap-1.5 text-left"
       >
-        <p className="text-xs font-bold tracking-wider text-zinc-500">
-          TU RACHA
+        <span className="text-sm leading-none">🔥</span>
+
+        <p className="truncate text-sm font-bold text-zinc-800">
+          {activeGroup.name}
         </p>
 
-        <div className="mt-0.5 flex items-center gap-1">
-          <p className="truncate font-bold text-zinc-800">
-  {activeGroup.name}
-</p>
-
-          {groups.length > 1 && (
-            <ChevronDown
-              size={16}
-              className="shrink-0 text-zinc-500"
-            />
-          )}
-        </div>
+        {groups.length > 1 && (
+          <ChevronDown
+            size={15}
+            className="shrink-0 text-zinc-500"
+          />
+        )}
       </button>
 
       {open && (

@@ -123,6 +123,14 @@ function DayDetailModal({
       currentUserId
     ] ?? []
 
+  const activeUsers = users.filter(
+    (user) => (dayActivities[user.id] ?? []).length > 0,
+  )
+
+  const idleUsers = users.filter(
+    (user) => (dayActivities[user.id] ?? []).length === 0,
+  )
+
   const totalActivities =
     Object.values(
       dayActivities,
@@ -326,8 +334,8 @@ function DayDetailModal({
         {/* USUARIOS */}
         {/* ================================= */}
 
-        <div className="space-y-4">
-          {users.map(
+        <div className="space-y-3">
+          {activeUsers.map(
             (user) => {
               const userActivities =
                 dayActivities[
@@ -370,7 +378,7 @@ function DayDetailModal({
                         user={
                           user
                         }
-                        size="lg"
+                        size="md"
                       />
                     </button>
 
@@ -389,7 +397,7 @@ function DayDetailModal({
                         )}
                       </div>
 
-                      <p className="mt-1 text-xs font-semibold text-zinc-500">
+                      <p className="text-xs font-semibold text-zinc-500">
                         {hasActivities
                           ? `${
                               userActivities.length
@@ -409,7 +417,7 @@ function DayDetailModal({
                   {/* ================================= */}
 
                   {hasActivities && (
-                    <div className="mt-4 space-y-3">
+                    <div className="mt-3 space-y-3">
                       {userActivities.map(
                         (
                           activity,
@@ -572,6 +580,34 @@ function DayDetailModal({
             },
           )}
         </div>
+
+        {/*
+          * Los que no se movieron: un solo
+          * renglón con las caritas (antes una
+          * tarjeta grande por persona).
+          */}
+        {idleUsers.length > 0 && (
+          <div className="mt-3 flex items-center gap-3 rounded-[20px] bg-zinc-50 px-4 py-3">
+            <p className="shrink-0 text-xs font-bold text-zinc-500">
+              Sin actividad
+            </p>
+
+            <div className="flex min-w-0 flex-wrap gap-1.5">
+              {idleUsers.map((user) => (
+                <button
+                  key={user.id}
+                  type="button"
+                  aria-label={`Ver perfil de ${user.id === currentUserId ? 'vos' : user.name}`}
+                  onClick={() => openMemberProfile(user.id)}
+                  className="flex min-h-9 items-center gap-1.5 rounded-full bg-white py-0.5 pl-0.5 pr-2.5 text-xs font-bold text-zinc-600 transition active:scale-95"
+                >
+                  <UserAvatar user={user} size="sm" />
+                  {user.id === currentUserId ? 'Vos' : user.name.split(' ')[0]}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* ================================= */}
         {/* HOY */}

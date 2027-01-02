@@ -35,8 +35,8 @@ function GroupHeader({
   onOpenWildcards,
 }: Props) {
   return (
-    <div className="mx-auto w-full max-w-md px-5 pt-4">
-      <div className="flex items-center justify-between rounded-2xl bg-white px-4 py-3 shadow-sm">
+    <div className="mx-auto w-full max-w-md px-5 pt-3">
+      <div className="flex min-h-11 items-center justify-between rounded-2xl bg-white py-1 pl-3.5 pr-1 shadow-sm">
         <GroupSwitcher
           groups={groups}
           activeGroup={activeGroup}
@@ -48,7 +48,7 @@ function GroupHeader({
             type="button"
             onClick={onOpenWildcards}
             aria-label={`Tenés ${wildcardBalance} comodines`}
-            className="ml-3 flex shrink-0 items-center gap-1.5 rounded-xl bg-amber-50 px-3 py-2 text-sm font-bold text-amber-700 transition active:scale-95"
+            className="ml-3 flex min-h-9 shrink-0 items-center gap-1.5 rounded-xl bg-amber-50 px-2.5 text-sm font-bold text-amber-700 transition active:scale-95"
           >
             <span className="text-base leading-none">
               🃏
